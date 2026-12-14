@@ -1,7 +1,7 @@
 # Guide de démarrage
 
 Ce guide t'accompagne de l'installation à ta première routine. Compte environ une heure, téléchargements compris.
-Pour le détail de chaque réglage, voir le [README](../README.md).
+Pour le détail de chaque réglage, voir le [mode d'emploi complet](MANUEL.md).
 
 > **Rien n'est jamais envoyé à ta place.** LMAgent prépare des brouillons de mails et des lettres : tu relis et
 > tu envoies toi-même.
@@ -13,7 +13,7 @@ Pour le détail de chaque réglage, voir le [README](../README.md).
 | Quoi | Pourquoi | Obligatoire ? |
 |---|---|---|
 | **Windows 10 ou 11** | LMAgent est une application Windows | oui |
-| **LM Studio** et le modèle `qwen/qwen3.5-9b` | c'est l'IA qui écrit les lettres et les relances, sur ton PC (rien ne part sur Internet) | oui |
+| **LM Studio** et un modèle (`qwen/qwen3.5-9b` par défaut, ou celui de ton choix) | c'est l'IA qui écrit les lettres et les relances, sur ton PC (rien ne part sur Internet) | oui |
 | Une **carte graphique** (NVIDIA, AMD, Intel Arc) | le modèle écrit beaucoup plus vite. Sans carte dédiée : le NPU des processeurs Intel Core Ultra, sinon le processeur (lent) | conseillé |
 | Une **messagerie** : Outlook classique **ou** Gmail | les brouillons y sont déposés, les réponses y sont lues | oui |
 | Un **jeton La Bonne Alternance** (gratuit) | pour trouver des entreprises qui recrutent en alternance autour de chez toi | conseillé |
@@ -37,7 +37,8 @@ Excel n'est **pas** nécessaire : le tableau de suivi se consulte dans l'interfa
    L'installation se fait pour ton compte, sans droits administrateur. Windows peut afficher « éditeur inconnu » :
    l'installeur n'est pas signé, clique sur « Informations complémentaires » puis « Exécuter quand même ».
 2. **LM Studio** : installe-le depuis [lmstudio.ai](https://lmstudio.ai), ouvre-le une fois, puis dans l'onglet
-   de recherche des modèles télécharge **`qwen/qwen3.5-9b`**. Tu n'as rien d'autre à faire : LMAgent ouvre
+   de recherche des modèles télécharge un modèle : **`qwen/qwen3.5-9b`** par défaut, ou celui de ton choix (indique
+   son identifiant dans l'assistant de premier lancement). Tu n'as rien d'autre à faire : LMAgent ouvre
    LM Studio, charge le modèle et le décharge tout seul à chaque routine.
    *(Avec la tour : LM Studio s'installe sur la tour, pas sur ton PC.)*
 
@@ -181,7 +182,7 @@ Le Planificateur de tâches de Windows la lance chaque jour. Ton PC doit être a
 
 | Problème | Solution |
 |---|---|
-| « Le modèle ne répond pas » | vérifie que LM Studio est installé et que le modèle `qwen/qwen3.5-9b` est téléchargé |
+| « Le modèle ne répond pas » | vérifie que LM Studio est installé et que le modèle choisi (Paramètres → Modèle et tour) est téléchargé |
 | Outlook ne répond pas | ouvre l'Outlook classique, connecte-toi, attends la fin de la synchronisation, puis relance la routine |
 | Gmail refuse la connexion | utilise un mot de passe d'application (étape 4), pas ton mot de passe Google |
 | Le tableau ne s'enregistre pas | ferme le fichier s'il est ouvert dans Excel |
