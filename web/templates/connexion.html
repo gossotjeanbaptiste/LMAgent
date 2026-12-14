@@ -11,7 +11,7 @@
 <body class="page-connexion">
 <!-- Premier lancement : création du compte ; ensuite : connexion -->
 <form class="carte connexion" id="formulaire" onsubmit="envoyer(event)" novalidate>
-  <h1><img src="{{ url_for('static', filename='logo.png') }}" alt="LMAgent" width="96" height="96"></h1>
+  <h1><img src="{{ url_for('static', filename='logo-wide.png') }}" alt="LMAgent" height="56"></h1>
   {% if creation %}
   <p class="doux">Premier lancement : choisis l'identifiant et le mot de passe qui protégeront l'interface.</p>
   {% else %}

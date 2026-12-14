@@ -202,26 +202,18 @@ def logo(monkeypatch, tmp_path):
 
 class TestLogo:
     def test_carre_et_banniere(self, logo):
-        from PIL import Image
         carre = logo.carre()
         assert carre.size == (256, 256) and carre.mode == "RGBA"
         assert carre.getpixel((0, 0))[3] == 0                 # coins arrondis transparents
-        assert carre.getpixel((128, 128))[3] == 255
+        assert carre.getpixel((128, 30))[:3] == logo.VIOLET[:3]
         b = logo.banniere()
         assert b.size[1] == 128 and b.size[0] > 256
 
-    def test_couleurs_du_texte(self, logo):
-        img = logo.carre()
-        couleurs = {img.getpixel((x, y)) for x in range(0, 256, 2) for y in range(150, 230, 2)}   # zone du texte
+    def test_couleurs(self, logo):
         proche = lambda c, ref: all(abs(a - b) < 12 for a, b in zip(c[:3], ref[:3]))  # noqa: E731
-        assert any(proche(c, logo.BLEU_LM) for c in couleurs)
-        assert any(proche(c, logo.VIOLET_AGENT) for c in couleurs)
-
-    def test_sans_les_logos_optionnels(self, logo, monkeypatch):
-        vrai = logo.charger
-        monkeypatch.setattr(logo, "charger", lambda nom, h: vrai(nom, h) if nom == "python.png" else None)
-        assert logo.carre().size == (256, 256)          # badge de l'agent à la place
-
-    def test_badge(self, logo):
-        b = logo.badge(64)
-        assert b.size == (64, 64) and b.getpixel((32, 32))[3] == 255
+        carre = logo.carre()
+        couleurs = {carre.getpixel((x, y)) for x in range(0, 256, 2) for y in range(0, 256, 2)}
+        assert any(proche(c, logo.BLANC) for c in couleurs) and any(proche(c, logo.LILAS) for c in couleurs)
+        b = logo.banniere()
+        texte = {b.getpixel((x, y)) for x in range(b.size[0] // 2, b.size[0], 2) for y in range(30, 100, 2)}
+        assert any(proche(c, logo.LILAS_TEXTE) for c in texte)

@@ -1,4 +1,4 @@
-<p align="center"><img src="web/static/logo.png" alt="LMAgent" width="160"></p>
+<p align="center"><img src="web/static/logo-wide.png" alt="LMAgent" width="300"></p>
 
 # lm_agent
 

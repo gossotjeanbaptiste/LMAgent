@@ -7,6 +7,7 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## 1.9 — une interface plus vivante
 
+- **1.9.8** (14/12/2026) — Nouveau logo : une enveloppe et une étincelle aux couleurs de l'interface.
 - **1.9.7** (14/12/2026) — Page Suivi : bouton « 📤 Exporter (.xlsx) » qui télécharge ton tableau de suivi tel quel.
 - **1.9.6** (12/12/2026) — Rapport rédigé par l'IA : il échouait sur 30 jours ou plus (trop de candidatures données
   au modèle) et l'ancien rapport réapparaissait ; il est de nouveau rédigé quelle que soit la période.
