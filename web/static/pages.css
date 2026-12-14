@@ -73,6 +73,9 @@
 .liste-cartes .groupe { break-inside: avoid; display: inline-block; width: 100%; }   /* un groupe reste dans sa colonne */
 .liste-cartes > .carte { margin-bottom: 12px; }
 .liste-cartes.sans-groupes > .carte { margin-bottom: 0; }
+.titre-page { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.titre-page .a-droite { margin-left: auto; }
+.titre-page button { font-size: 13px; font-weight: 400; padding: 4px 10px; }
 .entete-carte { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .entete-carte h2 { margin: 0; font-size: 16px; }
 .entete-carte .doux { font-size: 13px; }

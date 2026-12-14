@@ -5,11 +5,10 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## À venir (pas encore publié)
 
-- Nouveau README de présentation (fonctionnalités, installation en 3 étapes, questions fréquentes) ; le mode d'emploi
-  détaillé passe dans `docs/MANUEL.md`, à jour : modèle au choix, export du tableau de suivi, page FAQ, nouveau nom du dépôt.
-
 ## 1.9 — une interface plus vivante
 
+- **1.9.10** (14/12/2026) — Page Suivi : l'export devient un petit bouton « 📤 Exporter » à droite du titre ; nouveau
+  mode d'emploi complet (`docs/MANUEL.md`).
 - **1.9.9** (14/12/2026) — Mises à jour : le dépôt des versions s'appelle maintenant LMAgent (l'ancien nom, gardé dans
   tes réglages, est remplacé tout seul).
 - **1.9.8** (14/12/2026) — Nouveau logo : une enveloppe et une étincelle aux couleurs de l'interface.
