@@ -15,6 +15,7 @@ from .mot_de_passe import mot_de_passe  # noqa: E402,F401
 from .statut import statut  # noqa: E402,F401
 from .ajouter_au_suivi import ajouter_au_suivi  # noqa: E402,F401
 from .importer_suivi import importer_suivi  # noqa: E402,F401
+from .exporter_suivi import exporter_suivi  # noqa: E402,F401
 from .fiche_entreprise import fiche_entreprise  # noqa: E402,F401
 from .ecrire import ecrire  # noqa: E402,F401
 from .regenerer import regenerer  # noqa: E402,F401

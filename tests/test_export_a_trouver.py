@@ -73,3 +73,14 @@ def test_telechargement(client, deux_a_trouver, page_postuler):
 def test_connexion_exigee(anonyme, deux_a_trouver):
     r = anonyme.get("/api/a_trouver/export")
     assert r.status_code in (302, 401, 403) and "Pixelo" not in r.get_data(as_text=True)
+
+
+def test_export_du_suivi(client, tableau):
+    """« 📤 Exporter le tableau de suivi » (page Suivi) : le fichier tel quel, 404 s'il n'existe pas encore."""
+    assert client.get("/api/suivi/export").status_code == 404
+    tableau.add(**{"Entreprise": "Pixelo", "Statut": "Brouillon"})
+    tableau.save()
+    r = client.get("/api/suivi/export")
+    assert r.status_code == 200 and "attachment" in r.headers["Content-Disposition"]
+    assert r.data == open(tableau.path, "rb").read()
+    assert "/api/suivi/export" in client.get("/suivi").get_data(as_text=True)
