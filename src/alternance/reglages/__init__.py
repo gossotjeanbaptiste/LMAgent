@@ -238,7 +238,7 @@ REGLAGES = [
     _r("Mises à jour", G, "mises_a_jour_auto", "Installer automatiquement les mises à jour", "oui_non", True,
        "Version installée : au lancement (puis toutes les 6 h), la dernière version publiée est installée sans rien demander."),
     _r("Mises à jour", G, "mises_a_jour_depot", "Dépôt GitHub des versions publiées", "texte",
-       "gossotjeanbaptiste/agent-alternance"),
+       "gossotjeanbaptiste/LMAgent"),
     # --- tour (branche main seulement)
     *[_r("Tour", G, f"tour.{c}", l, t, d, a, tour=True) for c, l, t, d, a in (
         ("mac", "Adresse MAC (Ethernet) de la tour", "texte", "", "Pour le Wake-on-LAN."),

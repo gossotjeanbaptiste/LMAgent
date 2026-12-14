@@ -18,7 +18,8 @@ from version import __version__
 
 
 API = "https://api.github.com/repos/{depot}/releases/latest"
-DEPOT_DEFAUT = "gossotjeanbaptiste/agent-alternance"
+DEPOT_DEFAUT = "gossotjeanbaptiste/LMAgent"
+ANCIEN_DEPOT = "gossotjeanbaptiste/agent-alternance"   # nom d'avant le 14/12/2026, encore dans des config.json
 INTERVALLE_H = 6
 # dernière recherche de nouveauté (annoncer / rafraichir), lue par le bandeau des pages : rien n'est installé
 DISPONIBLE = {"verifie": None, "disponible": False, "version": "", "msi": "", "page": "", "nouveautes": 0,

@@ -150,6 +150,11 @@ class TestReglages:
         self.ecrire({"mises_a_jour_auto": False, "mises_a_jour_depot": "autre/depot"})
         assert mise_a_jour.reglages() == (False, "autre/depot")
 
+    def test_ancien_nom_du_depot(self):
+        """Dépôt public renommé le 14/12/2026 : l'ancien nom gardé dans config.json vise le nouveau."""
+        self.ecrire({"mises_a_jour_depot": mise_a_jour.ANCIEN_DEPOT})
+        assert mise_a_jour.reglages() == (True, "gossotjeanbaptiste/LMAgent")
+
     def test_au_demarrage_desactive(self, github, installee):
         self.ecrire({"mises_a_jour_auto": False})
         assert mise_a_jour.au_demarrage(journal=lambda m: None) is False

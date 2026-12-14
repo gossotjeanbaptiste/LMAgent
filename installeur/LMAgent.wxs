@@ -17,7 +17,7 @@
 
     <Icon Id="icone" SourceFile="$(var.Dist)\_internal\web\static\favicon.ico" />
     <Property Id="ARPPRODUCTICON" Value="icone" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/gossotjeanbaptiste/agent-alternance" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/gossotjeanbaptiste/LMAgent" />
 
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="DossierPrograms" Name="Programs">

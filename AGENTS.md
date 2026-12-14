@@ -184,7 +184,7 @@ où en est le projet.
 
 ## Où on en est (14/12/2026)
 
-Dernière version publiée : **1.9.8** (historique dans `docs/CHANGELOG.md`). Depuis la 1.2 : interface refaite (tableau de bord, Paramètres par catégories, thème clair / sombre), rapport rédigé par le modèle (pour soi ou pour l'école), extension Chrome pour les formulaires La Bonne Alternance (autres navigateurs si Chrome est absent), routines suivies en direct et programmables à plusieurs heures, import d'un tableau de suivi tenu ailleurs, export des candidatures sans adresse pour une IA et import des adresses qu'elle a trouvées, entreprises proches qui ne recrutent pas forcément (Annuaire des entreprises de l'État), question avant de mettre la tour en veille en quittant, interface animée (verre, cascade, transitions ; 1.9), **tout `src/` en une fonction par fichier** (lancement : `python src`).
+Dernière version publiée : **1.9.9** (historique dans `docs/CHANGELOG.md`). Depuis la 1.2 : interface refaite (tableau de bord, Paramètres par catégories, thème clair / sombre), rapport rédigé par le modèle (pour soi ou pour l'école), extension Chrome pour les formulaires La Bonne Alternance (autres navigateurs si Chrome est absent), routines suivies en direct et programmables à plusieurs heures, import d'un tableau de suivi tenu ailleurs, export des candidatures sans adresse pour une IA et import des adresses qu'elle a trouvées, entreprises proches qui ne recrutent pas forcément (Annuaire des entreprises de l'État), question avant de mettre la tour en veille en quittant, interface animée (verre, cascade, transitions ; 1.9), **tout `src/` en une fonction par fichier** (lancement : `python src`).
 
 Fait et en service auparavant : installeur, mises à jour automatiques, icône, routines (dont Mails
 reçus et Réponses La Bonne Alternance, annulables, planifiables), pages À postuler / Écartées (tri, recherche,
@@ -202,7 +202,7 @@ Pistes ouvertes, non demandées :
 
 ## Dépôt public
 
-Une copie anonymisée existe sur un dépôt public (remote `public`), branche `main` (l'ancienne `local-simple` y reste
+Une copie anonymisée existe sur un dépôt public (remote `public`, `gossotjeanbaptiste/LMAgent` — `agent-alternance` jusqu'au 14/12/2026 : `mise_a_jour.reglages` remplace cet ancien nom, `ANCIEN_DEPOT`, s'il est resté dans `config.json`), branche `main` (l'ancienne `local-simple` y reste
 figée, dépréciée, plus jamais publiée), **sans historique privé** : chaque publication est un nouveau commit
 (`git commit-tree main^{tree} -p public/main`) avec un message rédigé pour l'occasion. Ne publier **que sur demande**,
 après avoir vérifié l'arborescence
