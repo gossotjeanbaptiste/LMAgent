@@ -13,6 +13,21 @@
 <script>document.documentElement.classList.add("effets"); document.documentElement.style.setProperty("--t", -(Date.now() / 1000 % 880) + "s");</script>
 </head>
 <body class="page-{{ page }}">
+<!-- écran d'ouverture (une fois par onglet) : le logo large (comme logo-wide.png) se pose, l'enveloppe se dessine, l'étincelle s'allume, le nom
+     puis l'accroche apparaissent, puis l'écran s'efface (~2,2 s) et la page entre en cascade ; un clic ou une touche le passe (effets.js) -->
+<div class="intro" aria-hidden="true">
+  <div class="intro-logo"><svg viewBox="0 0 120 120"><g class="tuile"><rect width="120" height="120" rx="28" fill="#534ab7"/>
+    <g fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect class="enveloppe" x="22" y="40" width="72" height="52" rx="9" pathLength="1"/>
+      <path class="rabat" d="M27 46 58 68 89 46" pathLength="1"/></g>
+    <path class="etincelle" d="M92 9Q92 27 110 27Q92 27 92 45Q92 27 74 27Q92 27 92 9Z" fill="#cecbf6"/></g></svg>
+    <span class="intro-nom">LM<span>Agent</span></span></div>
+  <span class="intro-slogan">Ta recherche d'alternance en pilote automatique.</span>
+</div>
+<script>{# déjà vue dans cet onglet, ou mouvement réduit : retirée avant le premier affichage #}
+if (sessionStorage.getItem("lmagent-intro") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".intro").remove();
+else { sessionStorage.setItem("lmagent-intro", "1"); document.documentElement.classList.add("intro-en-cours"); }
+</script>
 <div id="progression" aria-hidden="true"></div>
 <nav>
   <!-- Logo horizontal (static/logo-wide.png, généré par outils/generer_logo.py) ; le texte alt reste pour les lecteurs d'écran -->

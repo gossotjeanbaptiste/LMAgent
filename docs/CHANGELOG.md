@@ -5,6 +5,11 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## À venir (pas encore publié)
 
+## 2.0 — LMAgent fait son entrée
+
+- **2.0.0** (14/12/2026) — Écran d'ouverture au lancement : le logo se construit, l'accroche apparaît, puis la page
+  arrive (une fois par onglet ; un clic ou une touche le passe, absent si Windows réduit les animations).
+
 ## 1.9 — une interface plus vivante
 
 - **1.9.10** (14/12/2026) — Page Suivi : l'export devient un petit bouton « 📤 Exporter » à droite du titre ; nouveau

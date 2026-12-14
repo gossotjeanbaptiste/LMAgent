@@ -141,4 +141,19 @@ function suivreNavigation() {
 }
 
 if (typeof module !== "undefined") module.exports = { lireChiffre, ecrireChiffre, lienInterne, etapesTrace };
-else { lancerEffets(); suivreNavigation(); relierDisques(); }
+else {
+  suivreNavigation(); relierDisques();
+  // écran d'ouverture (base.html) : la page et ses effets démarrent quand il commence à s'effacer (elle entre pendant
+  // le fondu ; il est encore opaque quand les chiffres sont remis à 0), ou tout de suite sur un clic ou une touche
+  const intro = document.querySelector(".intro");
+  if (!intro) lancerEffets();
+  else {
+    let parti = false;
+    const demarrer = () => { if (parti) return; parti = true; document.documentElement.classList.remove("intro-en-cours"); lancerEffets(); };
+    const finir = () => { if (!intro.isConnected) return; demarrer(); intro.remove(); removeEventListener("keydown", finir); };
+    intro.addEventListener("animationstart", e => { if (e.target === intro) demarrer(); });
+    intro.addEventListener("animationend", e => { if (e.target === intro) finir(); });
+    intro.addEventListener("click", finir);
+    addEventListener("keydown", finir);
+  }
+}

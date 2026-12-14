@@ -278,12 +278,41 @@ details.groupe[open]::details-content { opacity: 1; }
   transition: height .25s var(--ease-out), opacity .2s ease, content-visibility .25s allow-discrete; }
 .en-colonnes details.groupe[open]::details-content { height: auto; }
 
+/* écran d'ouverture (base.html, une fois par onglet) : le logo large se pose, sa tuile aussi, l'enveloppe et son rabat se dessinent,
+   l'étincelle s'allume, le nom puis l'accroche montent, puis le logo grossit un peu et l'écran s'efface ; la page attend dessous
+   (intro-en-cours : sa cascade et ses effets sont en pause) et entre ensuite. Retiré en mouvement réduit. */
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px;
+  background: radial-gradient(40vmax 40vmax at 50% 45%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), var(--fond);
+  cursor: pointer; animation: intro-part .45s var(--ease-out) 1.75s forwards; }
+/* logo large dessiné comme outils/generer_logo.py (banniere) : bandeau violet nuit, tuile, « LM » blanc, « Agent » lilas */
+.intro-logo { display: flex; align-items: center; gap: 14px; padding: 18px 30px 18px 18px; border-radius: 26px; background: #26215c;
+  box-shadow: 0 24px 60px -18px rgb(83 74 183 / .55); animation: logo-pose .5s var(--ease-out) backwards, intro-zoom .45s var(--ease-out) 1.75s forwards; }
+.intro svg { width: 84px; height: 84px; overflow: visible; }
+.intro .tuile { transform-box: view-box; transform-origin: 60px 60px; animation: tuile-pose .55s var(--ease-out) .1s backwards; }
+.intro .enveloppe, .intro .rabat { stroke-dasharray: 1 1; animation: trace .5s var(--ease-out) .35s backwards; }
+.intro .rabat { animation-delay: .6s; animation-duration: .35s; }
+.intro .etincelle { transform-box: view-box; transform-origin: 92px 27px; animation: etincelle .5s var(--ease-out) .85s backwards; }
+.intro-nom { font-family: "Segoe UI", system-ui, sans-serif; font-size: 53px; font-weight: 700; line-height: 1; color: #fff;
+  animation: intro-nom-glisse .5s var(--ease-out) .5s backwards; }
+.intro-nom span { color: #afa9ec; }
+.intro-slogan { font-size: 17px; color: var(--doux); animation: intro-nom .5s var(--ease-out) 1s backwards; }
+@keyframes tuile-pose { from { opacity: 0; transform: scale(.6) rotate(-8deg); } }
+@keyframes trace { from { stroke-dashoffset: 1; } }
+@keyframes etincelle { from { opacity: 0; transform: scale(.3) rotate(-90deg); } }
+@keyframes intro-nom { from { opacity: 0; transform: translateY(10px); } }
+@keyframes intro-nom-glisse { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes logo-pose { from { opacity: 0; transform: scale(.92); } }
+@keyframes intro-zoom { to { transform: scale(1.12); } }
+@keyframes intro-part { to { opacity: 0; visibility: hidden; } }
+html.intro-en-cours main, html.intro-en-cours main * { animation-play-state: paused !important; }
+
 @media (prefers-reduced-motion: reduce) {   /* tout est coupé : la page s'affiche directement dans son état final */
   *, *::before, *::after { animation: none !important; transition: none !important; }
   button.en-cours::after, .depot.en-cours::after { transform: none; }   /* reflet immobile : l'action en cours reste visible */
+  .intro { display: none; }
 }
 @media print {
-  body::before, body::after, .carte::after { display: none; }
+  body::before, body::after, .carte::after, .intro { display: none; }
   .carte, nav { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; background: var(--carte); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

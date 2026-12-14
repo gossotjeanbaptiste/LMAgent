@@ -87,6 +87,21 @@ def test_glissement_de_l_onglet_ecrit_en_ligne_sans_bloquer_l_affichage(client):
     assert ONGLET_JS.read_text(encoding="utf-8").strip() in script
 
 
+
+def test_ecran_d_ouverture(client):
+    """Écran d'ouverture : dans la page avant le menu, retiré avant le premier affichage s'il a déjà été vu dans
+    l'onglet ou en mouvement réduit (sinon l'écran, figé, cacherait la page), jamais imprimé."""
+    h = client.get("/").get_data(as_text=True)
+    assert h.index('<div class="intro"') < h.index("<nav>")
+    script = h.split('<div class="intro"')[1].split("<nav>")[0]
+    assert 'sessionStorage.getItem("lmagent-intro")' in script and "prefers-reduced-motion: reduce" in script
+    css = (EFFETS_JS.parent / "style.css").read_text(encoding="utf-8")
+    reduit = css.split("@media (prefers-reduced-motion: reduce)")[-1].split("\n}")[0]
+    assert ".intro { display: none; }" in reduit and ", .intro { display: none; }" in css.split("@media print")[-1]
+    js = EFFETS_JS.read_text(encoding="utf-8")
+    assert 'querySelector(".intro")' in js and "lancerEffets();" in js
+
+
 ACTIONS_JS = EFFETS_JS.parent / "actions.js"
 ESSAI_CLICS = """
 const vm = require("vm"), fs = require("fs");
