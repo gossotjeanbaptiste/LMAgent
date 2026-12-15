@@ -2,7 +2,8 @@
 
 - Le compte est gardé dans alternance/donnees/acces_interface.json (non versionné) : mot de passe haché
   (werkzeug, jamais en clair) et clé secrète des sessions (pour rester connecté après un redémarrage).
-- Mot de passe oublié : supprimer ce fichier, la page de création du compte revient au prochain affichage.
+- Mot de passe oublié : « Mot de passe oublié… » dans le menu de l'icône près de l'horloge (reinitialiser), ou supprimer
+  ce fichier à la main : la page de création du compte revient au prochain affichage.
 - Tentatives répétées : après 5 échecs, une attente qui double à chaque nouvel échec (30 s, 60 s…).
 """
 import time  # noqa: F401  (lu par les fonctions du paquet)
@@ -26,3 +27,4 @@ from .creer_compte import creer_compte  # noqa: E402,F401
 from .attente_restante import attente_restante  # noqa: E402,F401
 from .verifier import verifier  # noqa: E402,F401
 from .changer_mot_de_passe import changer_mot_de_passe  # noqa: E402,F401
+from .reinitialiser import reinitialiser  # noqa: E402,F401

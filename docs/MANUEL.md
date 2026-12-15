@@ -93,7 +93,9 @@ existante ; il reste accessible depuis Paramètres.
 **Connexion** : au premier lancement, l'interface te demande de créer un identifiant et un mot de passe
 (8 caractères minimum) ; ensuite, il faut se connecter (case « Rester connecté 30 jours » possible).
 Bouton **Se déconnecter** en haut à droite, mot de passe modifiable dans **Paramètres**.
-Mot de passe oublié : supprime `alternance/donnees/acces_interface.json`, la page de création revient.
+Mot de passe oublié : clic droit sur l'icône près de l'horloge → **Mot de passe oublié…**, puis choisis un nouvel
+identifiant et un nouveau mot de passe (le reste ne change pas). Sans l'icône : supprime `acces_interface.json` du
+dossier de données (`alternance/donnees/` depuis le code), la page de création revient.
 
 | Page | Ce qu'on y fait |
 |---|---|

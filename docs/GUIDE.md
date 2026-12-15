@@ -186,7 +186,7 @@ Le Planificateur de tâches de Windows la lance chaque jour. Ton PC doit être a
 | Outlook ne répond pas | ouvre l'Outlook classique, connecte-toi, attends la fin de la synchronisation, puis relance la routine |
 | Gmail refuse la connexion | utilise un mot de passe d'application (étape 4), pas ton mot de passe Google |
 | Le tableau ne s'enregistre pas | ferme le fichier s'il est ouvert dans Excel |
-| Mot de passe de l'interface oublié | supprime `%APPDATA%\LMAgent\donnees\acces_interface.json` : la page de création du compte revient |
+| Mot de passe de l'interface oublié | clic droit sur l'icône près de l'horloge → « Mot de passe oublié… », puis choisis un nouveau compte (sans l'icône : supprime `%APPDATA%\LMAgent\donnees\acces_interface.json`) |
 | Une page semble ancienne après une mise à jour | quitte LMAgent (⏻ ou l'icône près de l'horloge), relance-le, puis Ctrl+F5 |
 
 Tes données (configuration, tableau, profil, journaux) sont dans **`%APPDATA%\LMAgent\`**. Les mises à jour et la

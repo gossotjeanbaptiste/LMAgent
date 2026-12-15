@@ -27,14 +27,19 @@
   <label class="champ">Confirme le mot de passe
     <input id="confirmation" type="password" autocomplete="new-password" required>
   </label>
-  <p class="doux" style="font-size:12px">Au moins {{ longueur_min }} caractères. Mot de passe oublié : supprime
-    <code>alternance/donnees/acces_interface.json</code>, cette page reviendra.</p>
+  <p class="doux" style="font-size:12px">Au moins {{ longueur_min }} caractères.</p>
   {% endif %}
   <label class="champ" style="display:flex;gap:8px;align-items:center">
     <input id="rester" type="checkbox" style="width:auto"> Rester connecté 30 jours sur ce PC
   </label>
   <p id="erreur" class="erreur-texte" role="alert"></p>
   <div class="actions"><button class="principal" type="submit">{{ 'Créer le compte' if creation else 'Se connecter' }}</button></div>
+  {% if not creation %}
+  <details class="oublie doux"><summary>Mot de passe oublié ?</summary>
+    <p>Clic droit sur l'icône LMAgent près de l'horloge (flèche ^ si elle est cachée), puis
+      <b>Mot de passe oublié…</b> : tu choisiras un nouvel identifiant et un nouveau mot de passe.
+      Ton tableau et tes réglages ne changent pas.</p></details>
+  {% endif %}
 </form>
 <script>
 const JETON = document.querySelector('meta[name="jeton"]').content;

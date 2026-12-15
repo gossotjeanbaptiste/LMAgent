@@ -61,7 +61,7 @@ def test_menu_ouvrir_et_quitter(faux_pystray, monkeypatch):
     icone = icone_tache.demarrer("http://127.0.0.1:8765", LOGO)
     assert icone is icone_tache.ICONE["objet"] and faux_pystray["run"] == 1
     assert faux_pystray["titre"] == "LMAgent"
-    ouvrir, quitter = faux_pystray["menu"]
+    ouvrir, _, quitter = faux_pystray["menu"]
     assert ouvrir.default and "Ouvrir" in ouvrir.texte and "Quitter" in quitter.texte
     ouvrir.action()
     assert ouverts == ["http://127.0.0.1:8765"]
@@ -70,6 +70,37 @@ def test_menu_ouvrir_et_quitter(faux_pystray, monkeypatch):
     assert veilles == ["veille"]                                # « Quitter LMAgent », réponse oui : tour en veille
     assert faux_pystray["ordre"] == ["cachée", "arrêtée"]      # retirée AVANT la fermeture du processus
     assert icone.visible is False
+
+
+def test_mot_de_passe_oublie(faux_pystray, monkeypatch):
+    import auth
+    ouverts, reponses = [], iter([False, True])
+    monkeypatch.setattr(icone_tache.webbrowser, "open", ouverts.append)
+    monkeypatch.setattr(icone_tache, "_confirmer", lambda titre, texte: next(reponses))
+    auth.creer_compte("camille", "un-long-mot", "un-long-mot")
+    icone_tache.demarrer("http://x", LOGO)
+    oubli = faux_pystray["menu"][1]
+    assert "Mot de passe oublié" in oubli.texte
+    oubli.action()                                       # « Non » : rien ne change
+    assert auth.compte_existe() and not ouverts
+    oubli.action()                                       # « Oui » : compte de côté, page de création ouverte
+    assert not auth.compte_existe() and ouverts == ["http://x"]
+
+
+def test_fenetres_du_menu_dans_un_fil_a_part(faux_pystray, monkeypatch):
+    """Ouverte dans le fil de l'icône, la fenêtre Windows s'affichait mais ignorait les clics."""
+    faits, fils = [], []
+    monkeypatch.setattr(icone_tache, "reinitialiser_acces", lambda url: faits.append(url))
+    monkeypatch.setattr(icone_tache, "quitter", lambda **k: faits.append(k))
+    icone_tache.demarrer("http://x", LOGO)
+    monkeypatch.setattr(icone_tache.threading, "Thread", lambda target, daemon: types.SimpleNamespace(
+        start=lambda: fils.append(target)))
+    for option in faux_pystray["menu"][1:]:
+        option.action()
+    assert not faits and len(fils) == 2                  # rien dans le fil de l'icône
+    for fil in fils:
+        fil()
+    assert faits == ["http://x", {"par_l_utilisateur": True}]
 
 
 def test_sans_pystray(monkeypatch):

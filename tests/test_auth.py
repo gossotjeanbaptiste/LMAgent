@@ -216,3 +216,34 @@ class TestConnexion:
         for ident in ("pli-signature", "pli-signature-mails", "pli-interdits", "pli-mot-de-passe"):
             assert f'<div class="carte bloc-param" id="{ident}">' in h
         assert "Mot de passe de l'interface" in h and IDENTIFIANT in h
+
+
+# --- mot de passe oublié -------------------------------------------------------------------------------
+def test_reinitialiser_garde_l_ancien_compte_et_leve_l_attente():
+    auth.creer_compte("camille", "un-long-mot", "un-long-mot")
+    ancien = auth.FICHIER.read_text(encoding="utf-8")
+    for _ in range(auth.ESSAIS_LIBRES):
+        auth.verifier("camille", "faux")
+    assert auth.attente_restante() and auth.reinitialiser()[0]
+    assert not auth.compte_existe() and not auth.attente_restante()
+    assert auth.FICHIER.with_name("acces_interface.ancien.json").read_text(encoding="utf-8") == ancien
+    assert auth.reinitialiser()[0]                                    # deux fois de suite : pas d'erreur
+    assert auth.creer_compte("camille", "autre-long-mot", "autre-long-mot")[0]
+    assert auth._lire()["cle"] != json.loads(ancien)["cle"]           # anciennes sessions plus valables
+    assert auth.verifier("camille", "autre-long-mot")[0] and not auth.verifier("camille", "un-long-mot")[0]
+
+
+def test_reinitialiser_fichier_bloque(monkeypatch):
+    auth.creer_compte("camille", "un-long-mot", "un-long-mot")
+
+    def bloque(*a):
+        raise PermissionError("fichier utilisé")
+    monkeypatch.setattr("os.replace", bloque)
+    assert not auth.reinitialiser()[0] and auth.compte_existe()
+
+
+def test_session_ouverte_plus_valable_apres_reinitialisation(client):
+    assert client.get("/").status_code == 200
+    auth.reinitialiser()
+    assert "/connexion" in client.get("/").headers["Location"]
+    assert "Confirme le mot de passe" in client.get("/connexion").get_data(as_text=True)

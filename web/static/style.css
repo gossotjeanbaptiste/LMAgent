@@ -84,6 +84,8 @@ a { color: var(--accent); }
 .champ select { display: block; margin-top: 3px; }
 .page-connexion { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
 .connexion { width: 100%; max-width: 380px; }
+.connexion .oublie { margin-top: 14px; font-size: 13px; }
+.connexion .oublie summary { cursor: pointer; }
 .connexion h1 { display: flex; justify-content: center; margin: 4px 0 12px; }
 .erreur-texte { color: var(--erreur); min-height: 1.2em; margin: 6px 0; }
 nav .utilisateur { margin-left: auto; align-self: center; color: var(--doux); padding: 0 8px; max-width: 160px;

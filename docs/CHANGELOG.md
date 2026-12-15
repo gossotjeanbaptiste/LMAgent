@@ -7,6 +7,9 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## 2.0 — LMAgent fait son entrée
 
+- **2.0.2** (15/12/2026) — Mot de passe de l'interface oublié : « Mot de passe oublié… » dans le menu de l'icône près
+  de l'horloge permet d'en choisir un nouveau sans rien perdre ; en quittant par l'icône, la question sur la tour
+  allumée reste bien affichée.
 - **2.0.1** (15/12/2026) — Relances plus sûres : plus de brouillon de relance en double, plus de relance par mail
   quand l'entreprise demande de postuler sur son site, réponse retrouvée même si l'entreprise a plusieurs lignes, et
   import des adresses trouvées par une IA sans doublon.
