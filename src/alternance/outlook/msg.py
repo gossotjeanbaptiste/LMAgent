@@ -5,11 +5,11 @@ class Msg(dict):
         self._ns = ns
 
     def __missing__(self, k):
-        if k != "corps":
+        if k not in ("corps", "corps_entier"):   # corps : le début, assez pour une réponse
             raise KeyError(k)
         try:
-            v = (self._ns.GetItemFromID(self["id"]).Body or "")[:4000]
+            v = (self._ns.GetItemFromID(self["id"]).Body or "")
         except Exception:
             v = ""
-        self["corps"] = v
-        return v
+        self["corps"], self["corps_entier"] = v[:4000], v
+        return self[k]

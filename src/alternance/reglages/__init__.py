@@ -186,10 +186,13 @@ REGLAGES = [
        "Jamais prises pour le domaine d'une entreprise."),
     _r("Adresses mail", A, "adresses.prefixes_generiques", "Débuts d'adresse génériques (contact@, rh@…)", "liste", GENERIQUES,
        "Une adresse générique donne un mail plus formel (« Madame, Monsieur »)."),
-    # --- alertes LinkedIn
-    _r("Alertes LinkedIn", A, "alertes_linkedin.actif", "Lire les alertes emploi LinkedIn", "oui_non", True),
-    _r("Alertes LinkedIn", A, "alertes_linkedin.expediteurs", "Expéditeurs des alertes", "liste", []),
-    _r("Alertes LinkedIn", A, "alertes_linkedin.jours", "Alertes des N derniers jours", "entier", 3),
+    # --- alertes emploi (clé « alertes_linkedin » gardée : configurations existantes)
+    _r("Alertes emploi", A, "alertes_linkedin.actif", "Lire les alertes emploi reçues par mail", "oui_non", True,
+       "LinkedIn, HelloWork, Indeed, Meteojob, Welcome to the Jungle, APEC, France Travail… Crée tes alertes sur ces sites, "
+       "envoyées à la messagerie que LMAgent lit : il ne se connecte jamais à ces sites."),
+    _r("Alertes emploi", A, "alertes_linkedin.expediteurs", "Autres expéditeurs d'alertes", "liste", [],
+       "Adresses en plus des sites déjà reconnus."),
+    _r("Alertes emploi", A, "alertes_linkedin.jours", "Alertes des N derniers jours", "entier", 3),
     # --- interface
     _r("Interface", A, "interface.theme", "Thème de l'interface", "choix", "système",
        "Système : suit le thème clair ou sombre de Windows.", choix=["système", "clair", "sombre"]),

@@ -123,7 +123,7 @@ def test_journal_quand_un_site_est_ecarte(monkeypatch, tableau, messagerie, caps
          "site": "https://groupe.lu", "lien": "", "infos": "", "source": "La Bonne Alternance (Lyon)",
          "lba_postulable": False, "siret": "1"}
     monkeypatch.setattr(candidatures, "depuis_a_contacter", lambda s: [])
-    monkeypatch.setattr(candidatures, "depuis_linkedin", lambda ol: [])
+    monkeypatch.setattr(candidatures, "depuis_alertes", lambda ol: [])
     monkeypatch.setattr(candidatures, "depuis_lba", lambda: iter([o]))
     monkeypatch.setattr(candidatures, "explorer_site", lambda site, **k: {
         "site": "", "email": "", "formulaire": "", "ecarte": "site d'un autre pays (Luxembourg, .lu) : https://groupe.lu"})

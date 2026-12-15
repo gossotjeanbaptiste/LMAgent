@@ -5,7 +5,7 @@ import candidatures
 def nouvelles_candidatures(suivi, ol):
     n = candidatures.CFG["mails_par_jour"]
     candidatures.say(f"🔎 Recherche de {n} nouvelles entreprises...")
-    commun.etape("Recherche de nouvelles entreprises", "liste perso, alertes LinkedIn, La Bonne Alternance, annuaire")
+    commun.etape("Recherche de nouvelles entreprises", "liste perso, alertes emploi, La Bonne Alternance, annuaire")
     choix = candidatures._choisir(suivi, ol, n)
     if not choix:
         candidatures.say("   Aucune nouvelle entreprise trouvée : toutes celles des sources sont déjà dans le tableau ou écartées "

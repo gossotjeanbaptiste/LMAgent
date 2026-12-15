@@ -36,7 +36,7 @@ tourne **sur ton propre PC**. Toi, tu relis et tu cliques sur « Envoyer ».
 
 | | Étape | Ce que LMAgent fait |
 |---|---|---|
-| 🔎 | **Trouver** | Cherche les entreprises qui recrutent autour de tes villes (La Bonne Alternance, Annuaire des entreprises, tes alertes LinkedIn, ta propre liste), écarte celles hors de ton domaine et trouve leur adresse de contact sur leur site. |
+| 🔎 | **Trouver** | Cherche les entreprises qui recrutent autour de tes villes (La Bonne Alternance, Annuaire des entreprises, tes alertes emploi reçues par mail, ta propre liste), écarte celles hors de ton domaine et trouve leur adresse de contact sur leur site. |
 | ✍️ | **Écrire** | Rédige une lettre personnalisée pour chacune, ainsi que les réponses aux questions des formulaires La Bonne Alternance. |
 | 📥 | **Préparer** | Dépose le mail en brouillon dans **Outlook** ou **Gmail**, ou prépare le formulaire en ligne : l'extension LMAgent le préremplit dans ton navigateur. |
 | 👀 | **Suivre** | Lit les réponses dans ta messagerie et les classe toute seule : entretien, refus, demande de disponibilités, réponse positive… |

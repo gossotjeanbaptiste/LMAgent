@@ -96,7 +96,7 @@ def scenario(monkeypatch, cfg, faux_modele):
         sites = {}        # nom -> {"site", "email", "formulaire"}
 
     monkeypatch.setattr(candidatures, "depuis_a_contacter", lambda suivi: S.perso)
-    monkeypatch.setattr(candidatures, "depuis_linkedin", lambda ol: S.linkedin)
+    monkeypatch.setattr(candidatures, "depuis_alertes", lambda ol: S.linkedin)
     monkeypatch.setattr(candidatures, "depuis_lba", lambda: iter(S.lba))
     monkeypatch.setattr(annuaire, "depuis_annuaire", lambda: iter(S.annuaire))
     monkeypatch.setattr(candidatures, "trouver_site", lambda nom, lieu="": S.sites.get(nom, {}).get("site", ""))

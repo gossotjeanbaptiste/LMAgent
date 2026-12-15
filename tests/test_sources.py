@@ -160,26 +160,68 @@ class TestDepuisLba:
         assert list(sources.depuis_lba()) == []
 
 
-class TestDepuisLinkedin:
-    def test_offres_extraites(self, cfg, faux_modele, messagerie):
-        cfg["alertes_linkedin"] = {"actif": True, "expediteurs": ["jobalerts-noreply@linkedin.com"], "jours": 3}
-        recus = [{"de": "jobalerts-noreply@linkedin.com", "corps": "offres…", "date": datetime(2026, 11, 10)},
-                 {"de": "ami@exemple.fr", "corps": "salut", "date": datetime(2026, 11, 10)}]
+def alerte(de, corps="offres…", sujet="Votre alerte : 1 nouvelle offre", jour=10):
+    return {"de": de, "sujet": sujet, "corps": corps[:4000], "corps_entier": corps, "date": datetime(2026, 11, jour)}
+
+
+class TestDepuisAlertes:
+    @pytest.fixture(autouse=True)
+    def reglages_alertes(self, cfg):
+        cfg["alertes_linkedin"] = {"actif": True, "expediteurs": [], "jours": 3}
+
+    def test_offres_extraites(self, faux_modele, messagerie):
+        recus = [alerte("jobalerts-noreply@linkedin.com"), alerte("ami@exemple.fr")]
         faux_modele.reponses_json = [[{"entreprise": "Boîte", "poste": "Dev", "lieu": "Lyon"}, {"entreprise": ""}]]
-        o = sources.depuis_linkedin(messagerie(recus=recus))
+        o = sources.depuis_alertes(messagerie(recus=recus))
         assert len(o) == 1 and o[0]["entreprise"] == "Boîte" and o[0]["source"] == "LinkedIn"
         assert o[0]["lien"] == "Alerte LinkedIn du 10/11"
         assert len(faux_modele.consignes) == 1
 
     def test_inactif(self, cfg, messagerie):
         cfg["alertes_linkedin"] = {"actif": False}
-        assert sources.depuis_linkedin(messagerie()) == []
+        assert sources.depuis_alertes(messagerie()) == []
 
-    def test_alerte_illisible(self, cfg, faux_modele, messagerie):
-        cfg["alertes_linkedin"] = {"actif": True, "expediteurs": ["linkedin"], "jours": 3}
+    def test_alerte_illisible(self, faux_modele, messagerie):
         faux_modele.reponses_json = [ValueError("pas du json")]
-        recus = [{"de": "x@linkedin.com", "corps": "?", "date": datetime(2026, 11, 10)}]
-        assert sources.depuis_linkedin(messagerie(recus=recus)) == []
+        assert sources.depuis_alertes(messagerie(recus=[alerte("alerte@emails.hellowork.com")])) == []
+
+    def test_meme_alerte_lue_une_fois(self, faux_modele, messagerie):
+        faux_modele.reponses_json = [[]]
+        corps = "Dev H/F\nPixelo\nhttps://exemple.fr/{}"
+        recus = [alerte("donotreply@jobalert.indeed.com", corps.format(j), jour=j) for j in (10, 11)]
+        sources.depuis_alertes(messagerie(recus=recus))
+        assert len(faux_modele.consignes) == 1
+
+    def test_derniere_offre_lue_malgre_les_longs_liens(self, faux_modele, messagerie):
+        faux_modele.reponses_json = [[]]
+        corps = "\n".join(f"Dev {n}\nPixelo {n} - Lyon (69)\nhttps://exemple.fr/clk?jeton={'x' * 3000}" for n in range(5))
+        sources.depuis_alertes(messagerie(recus=[alerte("donotreply@jobalert.indeed.com", corps)]))
+        assert "Pixelo 4 - Lyon (69)" in faux_modele.consignes[0] and "jeton" not in faux_modele.consignes[0]
+
+
+@pytest.mark.parametrize("de, sujet, autres, site", [
+    ("alerte@emails.hellowork.com", "Votre alerte Dev : 2 nouvelles offres", [], "HelloWork"),
+    ("newsletter@emails.hellowork.com", "Les 5 métiers qui recrutent", [], ""),
+    ("donotreply@jobalert.indeed.com", "Dev H/F à Pixelo. 1 offre d'emploi", [], "Indeed"),
+    ("noreply@indeed.com", "Des nouvelles de votre candidature pour PIXELO", [], ""),
+    ("ne-pas-repondre@meteojob.com", "Pixelo recrute un Dev H/F", [], "Meteojob"),
+    ("bonjour@mail.welcometothejungle.com", "3 nouveaux jobs pour toi", [], "Welcome to the Jungle"),
+    ("bonjour@fauxwelcometothejungle.com", "3 nouveaux jobs pour toi", [], ""),
+    ("nepasrepondre@offre.francetravail.fr", "Signalement offre suspecte", [], ""),
+    ("nepasrepondre@message.francetravail.fr", "Votre code temporaire France Travail", [], ""),
+    ("jobs-noreply@linkedin.com", "Camille, votre candidature a été envoyée à Pixelo", ["jobs-noreply@linkedin.com"], ""),
+    ("offres@monsite.fr", "Du nouveau", ["offres@monsite.fr"], "monsite.fr"),
+    ("offres@monsite.fr", "Nouvelles offres", ["", " "], ""),
+])
+def test_site_de_l_alerte(de, sujet, autres, site):
+    assert sources._site_de_l_alerte({"de": de, "sujet": sujet}, autres) == site
+
+
+def test_texte_alerte_sans_liens():
+    outlook = "| [ Dev H/F ](https://a.fr/clic/1?x=y) |\n\n| |\nPixelo <https://b.fr/z>\u200b\n[Lyon - 69](#)"
+    assert sources._texte_alerte(outlook).splitlines()[:2] == ["Dev H/F", "Pixelo"]
+    assert sources._texte_alerte("Voir : https://a.fr/x\nDev H/F").splitlines() == ["Voir :", "Dev H/F"]   # lignes gardées
+    assert "Lyon - 69" in sources._texte_alerte(outlook) and sources._texte_alerte(None) == ""
 
 
 class TestAContacter:

@@ -9,7 +9,7 @@ def _travailler(mode, suivi, ol):
             alternance.mettre_a_jour(suivi, ol, relancer=mode != "mails")
             suivi.save()
         else:
-            ol.recus(alternance.CFG["alertes_linkedin"]["jours"])  # lecture des alertes LinkedIn
+            ol.recus(alternance.CFG["alertes_linkedin"]["jours"])  # lecture des alertes emploi
             commun.GARDE.cancel()
         if mode in ("tout", "recherche"):
             alternance.nouvelles_candidatures(suivi, ol)

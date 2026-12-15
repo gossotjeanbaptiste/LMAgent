@@ -247,12 +247,12 @@ passages max (`interface.*`).
 | `la_bonne_alternance.villes_prioritaires` | Lyon, Villeurbanne (exemple) | Même poids que le centre (1), quelle que soit la distance |
 | `la_bonne_alternance.demi_distance_km` / `poids_min` | `30` / `0.05` | Le poids des autres villes est divisé par 2 tous les 30 km depuis le centre (minimum 0,05). Les villes au poids fort sont interrogées en premier, plus souvent. Un `"poids"` écrit à la main sur une ville passe avant tout |
 | `la_bonne_alternance.recherches_site_max` | `30` | Entreprises sans adresse dont le site est cherché et fouillé par passage (adresse mail, formulaire de contact) |
-| `alertes_linkedin.expediteurs` / `jours` | LinkedIn / `3` | Lecture des alertes emploi LinkedIn reçues par mail |
+| `alertes_linkedin.expediteurs` / `jours` | — / `3` | Lecture des alertes emploi reçues par mail : LinkedIn, HelloWork, Indeed, Meteojob, Welcome to the Jungle, APEC, France Travail, Cadremploi et JobTeaser sont reconnus sans réglage ; `expediteurs` en ajoute d'autres. Les alertes doivent arriver dans la messagerie lue par LMAgent, qui ne se connecte jamais à ces sites |
 
 ### Messagerie : Outlook ou Gmail
 
 Rubrique `messagerie`. Dans les deux cas, le script **n'envoie jamais rien** :
-il lit tes mails (envois, réponses, avis de non-remise, alertes LinkedIn) et dépose des **brouillons**.
+il lit tes mails (envois, réponses, avis de non-remise, alertes emploi) et dépose des **brouillons**.
 
 | | Outlook (`"type": "outlook"`, défaut) | Gmail / IMAP (`"type": "imap"`) |
 |---|---|---|
@@ -318,7 +318,7 @@ la page **Paramètres**. Modèle : `interdits.example.md`.
 - Rien n'est envoyé automatiquement : les candidatures et relances par mail arrivent en **brouillon** dans Outlook ou Gmail,
   à relire et envoyer. Les candidatures par formulaire (La Bonne Alternance, site de l'entreprise) ne créent pas de brouillon :
   leur lettre est gardée dans `alternance/donnees/reponses_lba.json` et affichée sur la page « À postuler ».
-- Nouvelles entreprises, dans l'ordre : feuille « À contacter », alertes LinkedIn, La Bonne Alternance (offres et
+- Nouvelles entreprises, dans l'ordre : feuille « À contacter », alertes emploi, La Bonne Alternance (offres et
   entreprises « susceptibles de recruter », gare par gare ; un `rayon_km` sur une ville remplace le rayon commun),
   puis l'**Annuaire des entreprises** de l'État (gratuit, sans clé) : toutes les entreprises actives des activités
   informatiques choisies, avec au moins un salarié, à moins de 60 km (≈ 1 h de route) de tes points de départ, même
@@ -383,7 +383,7 @@ lm_agent/
 | `outlook/` | Outlook classique : lecture, brouillons, boîte d'envoi |
 | `imap/` | Gmail / IMAP : lecture, brouillons déposés sur le serveur |
 | `suivi/` | mise à jour du suivi et relances ; candidatures faites ailleurs (`ailleurs/`) |
-| `sources/` | liste « À contacter », alertes LinkedIn, La Bonne Alternance |
+| `sources/` | liste « À contacter », alertes emploi, La Bonne Alternance |
 | `annuaire/` | entreprises proches qui ne recrutent pas forcément (Annuaire des entreprises de l'État) |
 | `candidatures/` | choix et rédaction des nouvelles candidatures |
 | `sites/` | site des entreprises : le trouver, y chercher une adresse ou un formulaire de contact |

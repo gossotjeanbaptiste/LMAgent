@@ -2,7 +2,7 @@ import candidatures
 
 
 def _choisir(suivi, ol, n):
-    """Les n entreprises du jour : 1) ta liste perso, 2) alertes LinkedIn, 3) La Bonne Alternance (gare par gare),
+    """Les n entreprises du jour : 1) ta liste perso, 2) alertes emploi reçues par mail, 3) La Bonne Alternance (gare par gare),
     4) entreprises proches de l'annuaire.
     Comptent comme candidatures valables : adresse mail réelle, ta liste perso, ou candidature spontanée possible
     sur La Bonne Alternance ; le reste sert de réserve (« adresse à trouver »), une seule fois par nom : un autre
@@ -11,7 +11,7 @@ def _choisir(suivi, ol, n):
     choix, sans_mail = [], []
     compte = {"recherches": 0, "maxi": candidatures.CFG["la_bonne_alternance"].get("recherches_site_max", 30)}
     ignorees = set()   # comptées une fois : les gares se chevauchent, la même entreprise revient souvent
-    for source in (lambda: candidatures.depuis_a_contacter(suivi), lambda: candidatures.depuis_linkedin(ol),
+    for source in (lambda: candidatures.depuis_a_contacter(suivi), lambda: candidatures.depuis_alertes(ol),
                    candidatures.depuis_lba, candidatures.annuaire.depuis_annuaire):
         if len(choix) >= n:
             break
