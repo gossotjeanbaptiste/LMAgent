@@ -118,6 +118,7 @@ Oui, pour un usage **non commercial** : ta recherche d'emploi ou d'alternance, t
 - [Mode d'emploi complet](docs/MANUEL.md) : chaque page, chaque réglage, le fonctionnement en détail, le code source.
 - [Guide de la tour](docs/GUIDE_TOUR.md) : utiliser un deuxième PC pour l'IA.
 - [Historique des versions](docs/CHANGELOG.md).
+- [Conditions d'utilisation](docs/CGU.md) · [Mentions légales](docs/MENTIONS_LEGALES.md) · [Politique de confidentialité](docs/CONFIDENTIALITE.md).
 
 ## 📄 Licence
 

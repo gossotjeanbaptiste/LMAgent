@@ -412,7 +412,10 @@ Tout `perso/` (config.json, LinkedIn, CV, journaux…), tout `alternance/donnees
 (config, profil, contre-prompt, tableau, lettres et réponses, liste des refus), CV / PDF — voir `.gitignore`.
 La version installée garde tout dans `%APPDATA%\LMAgent\`.
 
-## 10. Licence
+## 10. Licence et textes légaux
+
+Voir aussi les [conditions d'utilisation](CGU.md), les [mentions légales](MENTIONS_LEGALES.md) et la
+[politique de confidentialité](CONFIDENTIALITE.md).
 
 LMAgent est distribué sous la **PolyForm Noncommercial License 1.0.0** (texte complet dans [`LICENSE.md`](../LICENSE.md),
 en anglais) : tu peux l'utiliser, le modifier et le partager gratuitement pour un usage **non commercial** (usage

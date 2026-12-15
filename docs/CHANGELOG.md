@@ -5,6 +5,8 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## À venir (pas encore publié)
 
+- Conditions d'utilisation, mentions légales et politique de confidentialité ajoutées à la documentation (rien ne change dans l'application).
+
 ## 2.0 — LMAgent fait son entrée
 
 - **2.0.2** (15/12/2026) — Mot de passe de l'interface oublié : « Mot de passe oublié… » dans le menu de l'icône près

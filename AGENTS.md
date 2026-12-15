@@ -21,7 +21,7 @@ où en est le projet.
 - **Petits fichiers** : un module par sujet ; à la racine seulement `lmagent.py` (lanceur de 3 lignes gardé pour les
   tâches planifiées et raccourcis : fait comme `python src`), le point d'entrée dans `src/lmagent/` ; **tout le code Python est dans `src/`** : `src/alternance/` (scripts des routines et
   leurs modules), `src/web/` (`app/` et les modules de l'interface) ; hors de `src/` restent les données
-  (`alternance/donnees/`), les pages (`web/templates/`, `web/static/`, `web/extension/`), `installeur/`, `outils/`, la documentation (`docs/` : `GUIDE.md`, `MANUEL.md`, `CHANGELOG.md`, `GUIDE_TOUR.md` ; à la racine seulement `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`). Viser **moins de ~150 lignes**
+  (`alternance/donnees/`), les pages (`web/templates/`, `web/static/`, `web/extension/`), `installeur/`, `outils/`, la documentation (`docs/` : `GUIDE.md`, `MANUEL.md`, `CHANGELOG.md`, `GUIDE_TOUR.md`, `CGU.md`, `MENTIONS_LEGALES.md`, `CONFIDENTIALITE.md` ; à la racine seulement `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE.md`). Viser **moins de ~150 lignes**
   par fichier : un sujet qui grossit devient un **dossier** (paquet Python) de petits modules, sous le même nom
   (`src/agent/`, `src/tour/`, `src/alternance/imap/`, `sites/`, `suivi/`, `tableau/`). Son `__init__.py` ré-exporte
   tout ce que le reste du code utilise : `import tableau`, `agent.CONFIG`, `suivi.mettre_a_jour` marchent comme avant.
@@ -89,8 +89,13 @@ où en est le projet.
 
 - **Licence** : PolyForm Noncommercial 1.0.0 (`LICENSE.md` à la racine : texte officiel tel quel, puis les
   lignes « Required Notice » : auteurs Jean-Baptiste GOSSOT et Ethan WISS, projet imaginé par Jean-Baptiste GOSSOT —
-  vrais noms voulus par les auteurs le 11/12/2026, à ne pas anonymiser ni signaler ; copiée dans l'installeur par `LMAgent.spec`, section « Licence » du README et « 10. Licence » de `docs/MANUEL.md`). Ne pas modifier
+  vrais noms voulus par les auteurs le 11/12/2026, à ne pas anonymiser ni signaler ; copiée dans l'installeur par `LMAgent.spec`, section « Licence » du README et « 10. Licence et textes légaux » de `docs/MANUEL.md`). Ne pas modifier
   le texte de la licence ; une dépendance ajoutée doit avoir une licence compatible avec une distribution non commerciale.
+- **Textes légaux** (`docs/CGU.md`, `docs/MENTIONS_LEGALES.md`, `docs/CONFIDENTIALITE.md`) : `CONFIDENTIALITE.md` liste les
+  services contactés et ce qui leur est envoyé ; **tout changement qui contacte un nouveau service, envoie une nouvelle
+  donnée ou garde une donnée ailleurs la met à jour dans le même commit** (avec sa date). Les noms des deux auteurs et
+  l'adresse `gossotjeanbaptiste@gmail.com` y sont voulus par les auteurs (15/12/2026), à ne pas anonymiser ; **jamais
+  d'adresse postale** des auteurs (seulement celle de GitHub, hébergeur).
 
 ## Où est quoi
 
