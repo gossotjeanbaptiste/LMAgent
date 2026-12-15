@@ -7,6 +7,9 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## 2.0 — LMAgent fait son entrée
 
+- **2.0.1** (15/12/2026) — Relances plus sûres : plus de brouillon de relance en double, plus de relance par mail
+  quand l'entreprise demande de postuler sur son site, réponse retrouvée même si l'entreprise a plusieurs lignes, et
+  import des adresses trouvées par une IA sans doublon.
 - **2.0.0** (14/12/2026) — Écran d'ouverture au lancement : le logo se construit, l'accroche apparaît, puis la page
   arrive (une fois par onglet ; un clic ou une touche le passe, absent si Windows réduit les animations).
 

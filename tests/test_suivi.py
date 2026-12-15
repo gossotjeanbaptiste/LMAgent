@@ -110,6 +110,24 @@ class TestRelancesEnAttente:
         l = ligne(tableau)
         assert l["Statut"] == MAIL and l["Nb relances"] == 0
 
+    def test_brouillon_manque_a_la_premiere_lecture_pas_recree(self, tableau, messagerie):
+        self.base(tableau)
+        ol = messagerie(brouillons=[])
+        lectures = iter([set(), {"jean@exemple.fr"}])     # vu seulement à la deuxième lecture
+        ol.destinataires_brouillons = lambda: next(lectures)
+        suivi.mettre_a_jour(tableau, ol, relancer=False)
+        l = ligne(tableau)
+        assert l["Statut"] == "Relance en brouillon" and l["Nb relances"] == 1
+
+    def test_brouillons_illisibles_rien_n_est_recree(self, tableau, messagerie, capsys):
+        self.base(tableau)
+        ol = messagerie(brouillons=[])
+        ol.brouillons_illisibles = 2
+        suivi.mettre_a_jour(tableau, ol, relancer=False)
+        l = ligne(tableau)
+        assert l["Statut"] == "Relance en brouillon" and l["Nb relances"] == 1
+        assert "illisibles" in capsys.readouterr().out
+
     @pytest.mark.parametrize("type_, nom", [("imap", "introuvable dans ta messagerie"), ("outlook", "introuvable dans Outlook")])
     def test_brouillon_supprime_nom_de_la_messagerie(self, tableau, messagerie, cfg, capsys, type_, nom):
         cfg["messagerie"] = {"type": type_}
@@ -404,6 +422,31 @@ def test_classer_reponse(faux_modele):
     faux_modele.reponses_json = [{}]
     assert suivi.classer_reponse("E", "Re", "corps") == ("autre", "")
     assert "corps" in faux_modele.consignes[0]
+
+
+def test_postuler_sur_le_site_plus_de_relance_par_mail(tableau, messagerie, faux_modele):
+    """« Postulez sur notre site carrière » : relancer par mail ne sert à rien, la ligne passe « À postuler (formulaire
+    du site) » au lieu de rester en relance comme un accusé de réception."""
+    ajouter(tableau, Statut=MAIL, **{"Date envoi": AUJ - timedelta(days=3)})
+    faux_modele.reponses_json = [{"type": "ailleurs", "resume": "Postuler sur le site carrière"}]
+    suivi.mettre_a_jour(tableau, messagerie(recus=[recu("jean@exemple.fr", jours=1)]))
+    l = ligne(tableau)
+    assert l["Statut"] == "À postuler (formulaire du site)" and l["Relance prévue"] is None
+    assert '"ailleurs" = ' in faux_modele.consignes[-1]
+
+
+def test_domaine_partage_reponse_rattachee_par_l_objet(tableau, messagerie, faux_modele):
+    """Deux lignes pour la même entreprise (même domaine) : la réponse d'une autre adresse du domaine va à la ligne
+    dont elle reprend l'objet du mail envoyé (avant : à aucune, et la ligne était relancée)."""
+    for nom, a in (("Pixelo", "contact@pixelo.fr"), ("Pixelo Est", "rh@pixelo.fr")):
+        ajouter(tableau, Entreprise=nom, Email=a, Lieu=nom, Statut=MAIL, **{"Date envoi": AUJ - timedelta(days=5)})
+    envois = {"contact@pixelo.fr": [envoi(5, sujet="Candidature - Développeur web")],
+              "rh@pixelo.fr": [envoi(5, sujet="Candidature spontanée - Alternance")]}
+    faux_modele.reponses_json = [{"type": "refus", "resume": "Non"}]
+    suivi.mettre_a_jour(tableau, messagerie(envois=envois, recus=[
+        recu("lea.martin@pixelo.fr", sujet="RE: Candidature - Développeur web", jours=1)]))
+    assert ligne(tableau, "Pixelo")["Statut"] == "Refus"
+    assert ligne(tableau, "Pixelo Est")["Statut"] == MAIL
 
 
 def test_un_simple_remerciement_n_est_pas_une_reponse_positive(faux_modele):

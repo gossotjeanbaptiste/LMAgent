@@ -82,6 +82,7 @@ def test_brouillon_illisible_saute(boite):
                         "B": (1, brouillon("B", "Pixelo", "rh@pixelo.fr"))}
     assert o.textes_brouillons() == [("Pixelo", "Lettre Pixelo", ["rh@pixelo.fr"])]
     assert "A" not in outlook.BROUILLONS
+    assert o.brouillons_illisibles == 1      # compté : les relances ne concluent pas à une suppression
 
 
 def test_liste_rapide_illisible_lecture_comme_avant(boite):

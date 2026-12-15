@@ -207,3 +207,11 @@ def test_preuves_avec_plusieurs_adresses():
     from rapprochement import preuves_dans_le_mail
     corps = "Cordialement, Léa — www.comptanova.com"
     assert preuves_dans_le_mail(corps, "Comptanova", "marc@gmail.com; rh@comptanova.com") == ["domaine comptanova.com"]
+
+
+def test_reprend_l_objet():
+    import rapprochement
+    envoyes = ["Candidature spontanée - Alternance Développeur"]
+    assert rapprochement.reprend_l_objet("RE: TR: candidature spontanee - alternance  développeur", envoyes)
+    assert not rapprochement.reprend_l_objet("RE: Candidature spontanée - Alternance", envoyes)
+    assert not rapprochement.reprend_l_objet("RE: ", [""])

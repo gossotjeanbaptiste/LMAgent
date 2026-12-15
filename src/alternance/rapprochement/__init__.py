@@ -8,6 +8,7 @@ Par ordre de sûreté :
 4. un mot distinctif du nom de l'entreprise est dans l'adresse de l'expéditeur, souvent une adresse personnelle
    (« Forgeval Dev » -> marc.forgeval@gmail.com). Ce mot doit faire au moins 5 lettres, ne pas être un mot courant
    et n'appartenir à aucune autre entreprise du tableau.
+5. domaine partagé par plusieurs lignes : la réponse reprend l'objet du mail envoyé à cette ligne (reprend_l_objet).
 """
 from mails import DOMAINES_PERSO  # noqa: F401  (lu par les fonctions du paquet)
 from mails import adresses  # noqa: F401  (lu par les fonctions du paquet)
@@ -28,4 +29,5 @@ from ._sans_accents import _sans_accents  # noqa: E402,F401
 from ._domaine_du_site import _domaine_du_site  # noqa: E402,F401
 from .nom_dans_l_objet import nom_dans_l_objet  # noqa: E402,F401
 from .preuves_dans_le_mail import preuves_dans_le_mail  # noqa: E402,F401
+from .reprend_l_objet import reprend_l_objet  # noqa: E402,F401
 from .correspond import correspond  # noqa: E402,F401

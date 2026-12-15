@@ -5,11 +5,12 @@ def _rattachees(p, l):
     """Mails reçus depuis l'envoi qui concernent cette candidature : même adresse, même domaine s'il est propre à
     l'entreprise dans le tableau (ex. un domaine d'université sur 2 lignes -> adresse exacte uniquement), outil à
     son nom (…@entreprise.on.crisp.email), mot distinctif du nom dans l'adresse (prenom.entreprise@gmail.com),
-    ou contenu (signature) qui ne désigne qu'elle."""
+    contenu (signature) qui ne désigne qu'elle, ou domaine partagé et objet du mail envoyé repris (_par_l_objet)."""
     def dom_ok(a):
         dom = reponses.domaine(a)
         return bool(dom) and dom not in reponses.DOMAINES_PERSO and dom not in reponses.CFG.get("domaines_ignores", [])             and p.nb_domaines[dom] == 1
     mails = [(a, dom_ok(a)) for a in (l.mails or [l.mail])]
+    partages = [a for a, ok in mails if not ok and reponses.domaine(a) not in reponses.DOMAINES_PERSO]
     distinctifs = p.distinctifs.get(reponses.norm(l.ent), set())
     ligne = l.row[0].row
     reps = []
@@ -18,6 +19,7 @@ def _rattachees(p, l):
             continue
         par_adresse = any(reponses.correspond(m["de"], a, ok, distinctifs) for a, ok in mails)
         par_contenu = p.par_contenu.get(id(m), (None,))[0] == ligne
+        par_adresse = par_adresse or (not par_contenu and reponses._par_l_objet(p, m, partages))
         if par_contenu and not par_adresse:
             reponses.say(f"   🔎 {l.ent} : mail de {m['de']} reconnu grâce à son contenu ({', '.join(p.par_contenu[id(m)][1])})")
         if par_adresse or par_contenu:

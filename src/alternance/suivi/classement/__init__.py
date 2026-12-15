@@ -17,7 +17,9 @@ SENS_TYPES = (
     '"disponibilites" = on demande ses disponibilités ou de convenir d\'un créneau (appel, entretien) sans date '
     'fixée ; "entretien" = entretien avec une date fixée. '
     '"transmise" = la personne dit avoir transmis / transféré / fait suivre la candidature à un autre service, aux '
-    'RH ou à un collègue, sans décision pour l\'instant. ')
+    'RH ou à un collègue, sans décision pour l\'instant. '
+    '"ailleurs" = on demande de postuler autrement que par mail (site carrière, portail, plateforme de '
+    'recrutement, formulaire), même dans un message automatique : relancer par mail ne sert à rien. ')
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par suivi.classement.nom
 from .classer_reponse import classer_reponse  # noqa: E402,F401

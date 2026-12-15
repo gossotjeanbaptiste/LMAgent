@@ -16,6 +16,7 @@ class Passage:
         self.recus = [m for m in ol.recus(n) if (m["de"] or "").lower() not in moi and not lecture.transfert_rate(m)]
         self._envois_complets = None if commun.DEPUIS else self.envois
         self.brouillons = ol.destinataires_brouillons()
+        self._relus = None
         self.programmes = ol.programmes()
         if commun.GARDE:  # Outlook a répondu : la suite (le modèle) peut prendre le temps qu'il faut
             commun.GARDE.cancel()
@@ -29,6 +30,19 @@ class Passage:
         self.distinctifs = lecture.mots_distinctifs([suivi.get(r, "Entreprise") for r in suivi.rows()])
         self.par_contenu = lecture.reconnus_par_le_contenu(suivi, self.recus, self.ndr, lecture.STATUTS_ACTIFS)
         self.rattaches = set()   # id des mails rattachés à une ligne (les autres : candidatures faites ailleurs ?)
+
+    def brouillon_peut_etre_la(self, ent, mails):
+        """Avant de recréer une relance dont le brouillon n'a pas été vu (sinon relance en double) : deuxième lecture
+        des brouillons (une par passage), la première a pu en manquer un ; brouillons illisibles : rien n'est conclu."""
+        if self._relus is None:
+            self._relus = self.ol.destinataires_brouillons()
+        if any(a in self._relus for a in mails):
+            return True
+        if getattr(self.ol, "brouillons_illisibles", 0):
+            lecture.say(f"   ⚠️  {ent} : brouillon de relance pas trouvé, mais des brouillons étaient illisibles : "
+                        "rien n'est recréé pour l'instant")
+            return True
+        return False
 
     @staticmethod
     def _jours_depuis(jours):

@@ -152,3 +152,17 @@ def test_carte_brouillon_dont_l_adresse_a_ete_trouvee_apres_coup(cfg):
     l = {"Entreprise": "Pixelo", "Statut": "Brouillon", "Email": "contact@pixelo.fr", "Lieu": "Lyon"}
     lettres._completer_candidature(l, {"contact@pixelo.fr": "Lettre"}, "", {})
     assert l["_lettre"] == "Lettre" and "_destinataire_a_mettre" not in l
+
+
+def test_domaine_deja_dans_le_tableau_ou_dans_le_fichier_refuse(suivi):
+    """La même entreprise sous plusieurs lignes « adresse à trouver » : la même adresse notée sur chacune faisait
+    envoyer plusieurs candidatures à la même boîte, et ses réponses n'allaient qu'à une ligne."""
+    contenu = ("ligne;entreprise;email\n"
+               "2;Pixelo;jobs@comptanova.fr\n"         # domaine déjà sur la ligne Comptanova
+               "3;Forgeval Dev;rh@forgeval.fr\n"
+               "5;Lambert-Morel;contact@forgeval.fr\n").encode()   # même domaine que la ligne au-dessus
+    ok, message = imp.importer("adresses.csv", contenu)
+    assert ok and "1 adresse(s) notée(s)" in message and message.count("déjà sur une autre ligne") == 2
+    t = lignes(suivi)
+    assert t["Forgeval Dev"]["Email"] == "rh@forgeval.fr"
+    assert t["Pixelo"]["Statut"] == t["Lambert-Morel"]["Statut"] == ADRESSE_A_TROUVER

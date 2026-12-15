@@ -23,7 +23,7 @@ def _brouillon_de_relance(p, l):
 
     # brouillon de relance supprimé sans être envoyé : on la remet dans la file pour la recréer
     if ol.voit_programmes and l.statut in ("Relance en brouillon", "Relance programmée") \
-            and not en_brouillon and not programmee:
+            and not en_brouillon and not programmee and not p.brouillon_peut_etre_la(l.ent, mails):
         nb = max(0, int(s.get(l.row, "Nb relances") or 0) - 1)
         l.statut = "Relancé" if nb else envois.MAIL
         s.set(l.row, "Nb relances", nb)

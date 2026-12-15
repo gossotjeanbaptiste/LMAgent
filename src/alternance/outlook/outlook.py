@@ -183,13 +183,15 @@ class Outlook:
         except Exception:
             return None
         cache, res = outlook.BROUILLONS, []
+        self.brouillons_illisibles = 0   # lu par les relances : une lecture incomplète ne prouve pas une suppression
         for eid, quand in lignes:
             if eid not in cache or cache[eid][0] != quand:
                 try:
                     it = self.ns.GetItemFromID(eid)
                     cache[eid] = (quand, (it.Subject or "", it.Body or "", [self._addr(r) for r in it.Recipients]))
-                except Exception:   # illisible : sauté, comme avant
+                except Exception:   # illisible : sauté, comme avant, mais compté
                     cache.pop(eid, None)
+                    self.brouillons_illisibles += 1
                     continue
             sujet, texte, dest = cache[eid][1]
             res.append((sujet, texte, list(dest)))
