@@ -134,6 +134,8 @@ async function chargerPlanification() {
   for (const nom of ["relances", "recherche", "tout", "mails", "reponses"]) {
     const e = document.getElementById("etat-" + nom), siennes = liste.filter(t => t.routine === nom);
     e.replaceChildren();
+    const ligne = e.closest("[data-cachee]");   // sans alternance : visible seulement pour supprimer un passage programmé
+    if (ligne) ligne.hidden = !siennes.length;
     if (!siennes.length) { e.textContent = "non programmée"; continue; }
     for (const t of siennes) {
       const puce = document.createElement("span");

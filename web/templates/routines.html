@@ -10,7 +10,7 @@
       <li><b>🔎 Recherche</b> : trouve de nouvelles entreprises et écrit leurs candidatures.</li>
       <li><b>Les deux</b> : relances puis recherche, à la suite.</li>
       <li><b>📩 Mails reçus</b> : met seulement le tableau à jour d'après ta messagerie, sans relance ni candidature.</li>
-      <li><b>✍️ Réponses La Bonne Alternance</b> : écrit les lettres et réponses manquantes des formulaires.</li>
+      {% if avec_lba %}<li><b>✍️ Réponses La Bonne Alternance</b> : écrit les lettres et réponses manquantes des formulaires.</li>{% endif %}
       <li>Rien n'est jamais envoyé. Le modèle tourne sur la tour si elle est disponible, sinon sur ce PC.
         Pendant une routine (même programmée), le tableau ne peut pas être modifié depuis l'interface.</li>
     </ul>
@@ -59,13 +59,14 @@
       <p class="doux" style="font-size:13px">Le Planificateur de tâches lance la routine aux heures choisies (PC allumé, session ouverte).</p>
       {% for nom, libelle in (("relances", "Relances"), ("recherche", "Recherche"), ("tout", "Les deux"),
                                ("mails", "Mails reçus"), ("reponses", "Réponses LBA")) %}
-      <div class="planif">
+      {% set cachee = nom == "reponses" and not avec_lba %}   {# sans alternance : montrée par routines.js si déjà programmée #}
+      <div class="planif"{% if cachee %} data-cachee hidden{% endif %}>
         <div class="planif-nom"><b>{{ libelle }}</b> <span class="doux" id="etat-{{ nom }}"></span></div>
-        <div class="planif-ajout">
+        {% if not cachee %}<div class="planif-ajout">
           <input type="time" id="heure-{{ nom }}">
           <label title="passages">× <input type="number" id="fois-{{ nom }}" value="1" min="1" max="50" style="width:3.5em"></label>
           <button class="petit" onclick="planifier('{{ nom }}')" title="Ajouter cette heure">➕</button>
-        </div>
+        </div>{% endif %}
       </div>
       {% endfor %}
     </details>

@@ -51,13 +51,17 @@ def test_la_bonne_alternance_pas_interrogee(cfg, monkeypatch):
 def test_interface(client, cfg):
     bouton = "lancer('reponses')"
     assert bouton in client.get("/routines").get_data(as_text=True)
+    assert 'id="heure-reponses"' in client.get("/routines").get_data(as_text=True)
     assert "la_bonne_alternance.codes_rome" in client.get("/parametres").get_data(as_text=True)
     r = client.post("/api/reglages", json={"valeurs": {"alternance|contrat": ["CDI", "CDD"]}}).get_json()
     assert r["ok"] and contrats.choisis() == ["CDD", "CDI"]
     assert not client.post("/api/reglages", json={"valeurs": {"alternance|contrat": []}}).get_json()["ok"]
-    assert bouton not in client.get("/routines").get_data(as_text=True)
+    routines = client.get("/routines").get_data(as_text=True)
+    assert bouton not in routines and "Réponses La Bonne Alternance" not in routines
+    assert "data-cachee hidden" in routines and 'id="etat-reponses"' in routines and 'id="heure-reponses"' not in routines
+    assert "Réponses La Bonne Alternance" not in client.get("/faq").get_data(as_text=True)
     page = client.get("/parametres").get_data(as_text=True)
     assert "la_bonne_alternance.codes_rome" not in page and "annuaire.naf" in page
     for adresse in ("/assistant", "/rapport", "/suivi", "/"):
         assert client.get(adresse).status_code == 200
-    assert "Ta recherche d&#39;emploi en CDD ou en CDI" in client.get("/").get_data(as_text=True)
+    assert "Ta recherche d'emploi en pilote automatique." in client.get("/").get_data(as_text=True)

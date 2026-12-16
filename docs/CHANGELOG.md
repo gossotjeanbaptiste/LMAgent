@@ -7,6 +7,9 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## 2.1 — tous les métiers, tous les contrats
 
+- **2.1.1** (16/12/2026) — Écran d'ouverture : « Ta recherche d'emploi en pilote automatique. » pour tous les contrats.
+  Sans « alternance » dans les contrats cochés, la routine « Réponses La Bonne Alternance » n'apparaît plus du tout ; un
+  passage déjà programmé reste affiché pour pouvoir le supprimer.
 - **2.1.0** (16/12/2026) — Choix des métiers (14 domaines : commerce, comptabilité, bâtiment, santé, restauration…) et
   des contrats (alternance, stage, CDD, CDI, un ou plusieurs) dans l'assistant et dans Paramètres : la recherche, les
   lettres et les relances s'adaptent. Sans changement de ta part, tout reste comme avant (informatique, alternance).
