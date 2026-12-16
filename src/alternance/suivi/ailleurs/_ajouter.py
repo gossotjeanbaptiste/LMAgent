@@ -1,11 +1,12 @@
+import metiers
 from suivi import ailleurs
 
 
 def _ajouter(p, m, lu):
     if lu.type == "echec":
         return                                    # candidature pas partie : rien à suivre
-    if not ailleurs.informatique(lu.poste):
-        ailleurs.say(f"   ⏭️  {lu.entreprise} ({lu.plateforme}) : « {lu.poste} » n'est pas un poste en informatique, pas ajouté")
+    if not ailleurs.poste_cherche(lu.poste):
+        ailleurs.say(f"   ⏭️  {lu.entreprise} ({lu.plateforme}) : « {lu.poste} » est un poste {metiers.hors_domaine()}, pas ajouté")
         return
     jour = m["date"].date()
     statut = ailleurs.CANAL.get(lu.plateforme, ailleurs.C_AUTRE) if lu.type == "automatique" else ailleurs.STATUT_DU_TYPE.get(lu.type, "Réponse à lire")

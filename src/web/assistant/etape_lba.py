@@ -22,8 +22,11 @@ def etape_lba(d):
         return False, "Rayon : nombre de kilomètres attendu."
     modifs = {"la_bonne_alternance.villes": villes, "la_bonne_alternance.centre": villes[0],
               "la_bonne_alternance.villes_prioritaires": [villes[0]["nom"]], "la_bonne_alternance.rayon_km": rayon}
-    jeton = str(d.get("jeton") or "").strip()
-    if jeton:
+    try:
+        modifs.update(assistant._contrat_et_metiers(d))
+    except ValueError as e:
+        return False, str(e)
+    if jeton := str(d.get("jeton") or "").strip():
         modifs["la_bonne_alternance.jeton_api"] = jeton
     assistant._ecrire_alternance(modifs)
     return True, f"{len(villes)} ville(s) enregistrée(s)."

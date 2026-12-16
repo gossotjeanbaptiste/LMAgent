@@ -294,6 +294,17 @@ class TestPasDInvention:
         assert relance.PROJETS_SANS_NOM in vues[0] and "ne cite JAMAIS le nom" in vues[0]
         assert vues[0].index("RÈGLE SUR MES PROJETS") < vues[0].index("INTERDIT")
 
+    @pytest.mark.parametrize("poste, cite", [("Responsable de rayon", True), ("Candidature spontanée", False), ("", False)])
+    def test_poste_dans_la_relance(self, monkeypatch, poste, cite):
+        """La relance d'une offre citait un autre poste du profil : le poste du tableau est donné au modèle."""
+        from datetime import datetime
+        from suivi import relance
+        vues = []
+        monkeypatch.setattr(relance, "llm", lambda consigne, *a, **k: vues.append(consigne) or "corps")
+        relance._rediger("Pixelo", "", 1, datetime(2026, 11, 2), "Ton : formel.", False, poste)
+        assert ("Poste de la candidature : Responsable de rayon." in vues[0]) is cite
+        assert ("Poste de la candidature" in vues[0]) is cite
+
     @pytest.mark.parametrize("notes, attendu", [
         ("SIRET 12345678900011 | Activité : Edition de logiciels applicatifs | Site : https://pixelo.example",
          "Activité : Edition de logiciels applicatifs | Site : https://pixelo.example"),

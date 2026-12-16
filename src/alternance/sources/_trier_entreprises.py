@@ -13,8 +13,8 @@ def _trier_entreprises(data, v, c):
             continue
         naf_info = (wp.get("domain") or {}).get("naf") or {}
         naf = naf_info.get("label") or ""
-        # candidature spontanée : seulement les entreprises dont l'activité est l'informatique
-        # (logiciel ou matériel). Les vraies offres d'emploi passent toujours (poste déjà ciblé).
+        # candidature spontanée : seulement les entreprises dont l'activité est celle des métiers choisis
+        # (informatique par défaut). Les vraies offres d'emploi passent toujours (poste déjà ciblé).
         if not offer and not sources.activite_acceptee(naf_info.get("code"), c):
             ecartees.append(f"{nom} ({naf or 'activité inconnue'})")
             a_noter.append(sources._fiche_ecartee(nom, item, naf_info, naf, v))

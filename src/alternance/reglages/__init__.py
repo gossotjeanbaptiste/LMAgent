@@ -5,7 +5,7 @@ chemin dans le JSON (« sites.pages_max »), libellé, type, valeur par défaut 
 - le code lit ses valeurs avec valeur("chemin") : la config si elle la contient, sinon la valeur par défaut ;
 - la page Paramètres de l'interface affiche et enregistre ces réglages.
 
-Types : entier, decimal, texte, oui_non, liste (une valeur par ligne), choix, secret (mot de passe / jeton),
+Types : entier, decimal, texte, oui_non, liste (une valeur par ligne), choix, cases (plusieurs choix possibles), secret (mot de passe / jeton),
 json (structure plus complexe, ex. les villes).
 """
 
@@ -33,6 +33,7 @@ MOTS_POSTES = ["develop", "informati", "logiciel", "software", "web", "data", "c
 NAF_ANNUAIRE = ["62.01Z", "62.02A", "62.02B", "62.03Z", "62.09Z", "58.21Z", "58.29A", "58.29B", "58.29C",
                 "63.11Z", "63.12Z"]
 NAF_ACCEPTES = ["62","63.11", "63.12", "58.2", "26.1", "26.2", "26.3", "26.4", "26.5", "46.51", "61"]
+CONTRATS = ["alternance", "stage", "CDD", "CDI"]
 OUTLOOK_EXE = [r"C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE",
                r"C:\Program Files (x86)\Microsoft Office\root\Office16\OUTLOOK.EXE"]
 QUESTIONS = {
@@ -59,6 +60,9 @@ from .valeur import valeur  # noqa: E402,F401
 
 REGLAGES = [
     # --- candidatures et relances
+    _r("Candidatures et relances", A, "contrat", "Contrat(s) recherché(s)", "cases", [CONTRATS[0]],
+       "Adapte les lettres, les relances et les textes. La Bonne Alternance ne sert que si « alternance » est coché. "
+       "Pense à mettre aussi à jour ton profil et le titre de ta signature.", choix=CONTRATS),
     _r("Candidatures et relances", A, "mails_par_jour", "Nouvelles candidatures par lancement", "entier", 5),
     _r("Candidatures et relances", A, "relance_apres_jours", "Délai avant une relance (jours)", "entier", 8),
     _r("Candidatures et relances", A, "relances_max", "Relances max par entreprise", "entier", 2),
@@ -74,7 +78,7 @@ REGLAGES = [
     _r("Candidatures faites ailleurs", A, "suivi_ailleurs.actif", "Suivre les candidatures faites ailleurs", "oui_non",
        True, "Accusés de réception et réponses reçus par mail (Indeed, HelloWork, LinkedIn, La Bonne Alternance, "
              "site d'une entreprise) : la candidature est ajoutée au tableau, ou mise à jour si elle y est déjà."),
-    _r("Candidatures faites ailleurs", A, "suivi_ailleurs.mots_postes", "Mots d'un poste en informatique", "liste",
+    _r("Candidatures faites ailleurs", A, "suivi_ailleurs.mots_postes", "Mots des postes cherchés", "liste",
        MOTS_POSTES, "Une candidature faite ailleurs n'est ajoutée que si son poste contient l'un de ces mots "
                     "(ou si le poste est inconnu) : écarte « Serveur H/F » et autres candidatures à côté."),
     # --- rédaction par le modèle

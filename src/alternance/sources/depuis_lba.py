@@ -1,10 +1,12 @@
+import contrats
+import metiers
 import refus
 import sources
 
 
 def depuis_lba():
     c = sources.CFG["la_bonne_alternance"]
-    if not c["actif"]:
+    if not c["actif"] or not contrats.avec_lba():
         return []
     if not c["jeton_api"]:
         sources.say("   ℹ️ La Bonne Alternance : pas de jeton API dans config_alternance.json, source ignorée")
@@ -16,7 +18,7 @@ def depuis_lba():
             continue
         out, ecartees, a_noter = sources._trier_entreprises(data, v, c)
         if ecartees and sources.boucle.premier_passage():   # passages suivants : mêmes villes, mêmes écartées
-            sources.say(f"   🚫 {v['nom']} : {len(ecartees)} entreprise(s) hors informatique écartée(s) "
+            sources.say(f"   🚫 {v['nom']} : {len(ecartees)} entreprise(s) {metiers.hors_domaine()} écartée(s) "
                 f"({', '.join(ecartees[:3])}{'…' if len(ecartees) > 3 else ''})")
         if ecartees:
             refus.noter(a_noter)  # liste complète : alternance/donnees/entreprises_refusees.csv

@@ -1,5 +1,5 @@
 def _fiche_retenue(nom, item, naf, v):
-    """Entreprise retenue (offre, ou candidature spontanée dans l'informatique), au format des autres sources."""
+    """Entreprise retenue (offre, ou candidature spontanée dans tes métiers), au format des autres sources."""
     wp = item.get("workplace") or {}
     offer = item.get("offer") or {}
     apply = item.get("apply") or {}

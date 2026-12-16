@@ -7,6 +7,11 @@
   <label style="display:flex;gap:8px;align-items:center;width:fit-content">
     <input type="checkbox" id="{{ ident }}" data-cle="{{ c.cle }}" data-type="oui_non" {% if c.valeur %}checked{% endif %} style="width:auto"> {{ c.libelle }}
   </label>
+  {% elif c.type == 'cases' %}
+  {{ c.libelle }}
+  <div class="choix-metiers" role="group" aria-label="{{ c.libelle }}" id="{{ ident }}" data-cle="{{ c.cle }}" data-type="cases">
+    {% for o in c.choix %}<label><input type="checkbox" value="{{ o }}" {% if o in c.valeur %}checked{% endif %}> {{ o }}</label>{% endfor %}
+  </div>
   {% else %}
   {# libellé seul dans le <label> : un clic à côté d'une liste déroulante ne la rouvre plus #}
   <label for="{{ ident }}">{{ c.libelle }}</label>
@@ -119,6 +124,15 @@
     </div>
     {{ groupes(cat) }}
     {% else %}
+    {% if cat.cle == 'recherche' %}
+    <div class="carte bloc-param" id="pli-metiers">
+      <h3>Tes métiers</h3>
+      <p class="doux">Un ou plusieurs domaines : ils remplissent les codes des métiers (ROME), des activités (NAF) et les mots des
+        postes, modifiables ensuite un par un plus bas. Pense à décrire le poste visé dans ton profil.</p>
+      {% with liste = metiers %}{% include "_metiers.html" %}{% endwith %}
+      <div class="actions"><button class="principal" onclick="enregistrerMetiers()">💾 Enregistrer mes métiers</button></div>
+    </div>
+    {% endif %}
     {% if cat.cle == 'avance' %}<p class="doux">Réglages techniques : à changer seulement si tu sais pourquoi. Les mots de passe et
       jetons ne sont jamais affichés : laisse le champ vide pour garder la valeur actuelle.</p>{% endif %}
     {{ groupes(cat) }}

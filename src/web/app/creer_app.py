@@ -3,6 +3,7 @@ from flask import Flask
 from flask import session
 from pathlib import Path
 import auth
+import contrats
 import securite
 import theme
 import tour_web
@@ -30,6 +31,7 @@ def creer_app():
                 pass
 
     serveur_flask.context_processor(lambda: {"jeton": securite.JETON, "avec_tour": tour_web.disponible(), "statuts": app.STATUTS, "statuts_tries": app.alphabetique(app.STATUTS),
+                                   "avec_lba": contrats.avec_lba(), "contrat_etudiant": contrats.etudiant(), "adapter": contrats.adapter,
                                    "connecte": session.get("connecte"), "theme": theme.attribut(),
                                    "sans_lumieres": theme.sans_lumieres()})
     serveur_flask.register_blueprint(app.pages)

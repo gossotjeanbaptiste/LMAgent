@@ -1,10 +1,11 @@
 import annuaire
+import metiers.activites
 
 
 def candidat(resultat, etablissement, distance, point):
     """Entreprise au format des autres sources (candidature spontanée, adresse et site à chercher ensuite)."""
     code = resultat.get("activite_principale") or etablissement.get("activite_principale") or ""
-    activite = annuaire.ACTIVITES.get(code, code)
+    activite = annuaire.ACTIVITES.get(code) or metiers.activites.ACTIVITES.get(code, code)
     return {"entreprise": annuaire.nom_entreprise(resultat, etablissement), "poste": "Candidature spontanée",
             "lieu": etablissement.get("adresse") or "", "contact": "", "email": "", "site": "", "telephone": "",
             "siret": str(etablissement.get("siret") or ""), "lien": "", "lba_postulable": False,

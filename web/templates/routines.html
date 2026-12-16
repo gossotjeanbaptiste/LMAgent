@@ -22,7 +22,7 @@
     <button class="principal" onclick="lancer('recherche')">🔎 Recherche</button>
     <button onclick="lancer('tout')">Les deux</button>
     <button onclick="lancer('mails')" title="Lit les mails reçus (réponses, avis de non-remise, envois) et met le tableau à jour, sans écrire de relance ni chercher d'entreprises">📩 Mails reçus</button>
-    <button onclick="lancer('reponses')" title="Écrit les réponses aux questions (et la lettre si elle manque) de toutes les candidatures à postuler sur La Bonne Alternance">✍️ Réponses La Bonne Alternance</button>
+    {% if avec_lba %}<button onclick="lancer('reponses')" title="Écrit les réponses aux questions (et la lettre si elle manque) de toutes les candidatures à postuler sur La Bonne Alternance">✍️ Réponses La Bonne Alternance</button>{% endif %}
     <span class="separateur"></span>
     <label title="Nombre de fois d'affilée (la routine se relance dès que la précédente est terminée)">passages <input type="number" id="fois" value="1" min="1" max="50" style="width:4em"></label>
     <label title="Mails envoyés et reçus lus à partir de ce jour (plus rapide). Vide : toute la période suivie.">mails depuis <input type="date" id="depuis"></label>

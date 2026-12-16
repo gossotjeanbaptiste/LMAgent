@@ -5,6 +5,13 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## À venir (pas encore publié)
 
+## 2.1 — tous les métiers, tous les contrats
+
+- **2.1.0** (16/12/2026) — Choix des métiers (14 domaines : commerce, comptabilité, bâtiment, santé, restauration…) et
+  des contrats (alternance, stage, CDD, CDI, un ou plusieurs) dans l'assistant et dans Paramètres : la recherche, les
+  lettres et les relances s'adaptent. Sans changement de ta part, tout reste comme avant (informatique, alternance).
+  Les relances citent le poste de la candidature, et non un autre poste du profil.
+
 ## 2.0 — LMAgent fait son entrée
 
 - **2.0.3** (15/12/2026) — Alertes emploi reçues par mail : HelloWork, Indeed, Meteojob et d'autres sites sont lus en plus de LinkedIn, en

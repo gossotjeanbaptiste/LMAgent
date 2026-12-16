@@ -1,3 +1,5 @@
+import contrats
+import metiers
 import rapport
 
 
@@ -5,7 +7,7 @@ def texte(r, details=True, routines=True):
     """Le rapport en texte simple (sans couleur ni tableau), à coller où on veut. details : liste des candidatures
     et des réponses (données au modèle ; pas dans le bilan copié de la page) ; routines : travail des routines."""
     t, j = r["t"], r["j"]
-    lignes = [f"Bilan de ma recherche d'alternance du {r['debut']:%d/%m/%Y} au {r['fin']:%d/%m/%Y}", "",
+    lignes = [contrats.adapter("Bilan de ma recherche d'alternance") + f" du {r['debut']:%d/%m/%Y} au {r['fin']:%d/%m/%Y}", "",
               f"- Candidatures envoyées : {t['envoyees']} ({rapport._liste(t['par_canal'])})",
               f"- Réponses reçues : {t['reponses']} ({rapport._liste(t['par_reponse'])})",
               f"- Entretiens ou réponses positives : {t['entretiens']}",
@@ -13,7 +15,7 @@ def texte(r, details=True, routines=True):
               f"- Entreprises ajoutées au suivi : {t['ajoutees']}",
               f"- Relances : {j['relances_brouillon']} préparée(s), {j['relances_vues']} envoyée(s) repérée(s)"]
     if routines:
-        lignes += [f"- Entreprises écartées (hors informatique) : {r['ecartees']}",
+        lignes += [f"- Entreprises écartées ({metiers.hors_domaine()}) : {r['ecartees']}",
                    f"- Routines automatiques terminées : {sum(j['routines'].values())}"]
     lignes += ["",
               f"Tout le tableau (pas seulement la période) : {t['total']} entreprises suivies, {t['en_attente']} candidatures en attente de réponse, "

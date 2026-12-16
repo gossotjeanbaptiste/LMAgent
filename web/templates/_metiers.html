@@ -1,0 +1,6 @@
+{# Cases des domaines de métier (assistant et Paramètres) : liste = [(clé, libellé, coché)] #}
+<div class="choix-metiers" role="group" aria-label="Domaines de métier">
+  {% for cle, libelle, coche in liste %}
+  <label><input type="checkbox" name="metier" value="{{ cle }}" {% if coche %}checked{% endif %}> {{ libelle }}</label>
+  {% endfor %}
+</div>

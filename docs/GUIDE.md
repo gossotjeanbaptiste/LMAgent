@@ -16,8 +16,8 @@ Pour le détail de chaque réglage, voir le [mode d'emploi complet](MANUEL.md).
 | **LM Studio** et un modèle (`qwen/qwen3.5-9b` par défaut, ou celui de ton choix) | c'est l'IA qui écrit les lettres et les relances, sur ton PC (rien ne part sur Internet) | oui |
 | Une **carte graphique** (NVIDIA, AMD, Intel Arc) | le modèle écrit beaucoup plus vite. Sans carte dédiée : le NPU des processeurs Intel Core Ultra, sinon le processeur (lent) | conseillé |
 | Une **messagerie** : Outlook classique **ou** Gmail | les brouillons y sont déposés, les réponses y sont lues | oui |
-| Un **jeton La Bonne Alternance** (gratuit) | pour trouver des entreprises qui recrutent en alternance autour de chez toi | conseillé |
-| Ton **CV en PDF** (et ton calendrier d'alternance) | joints aux candidatures | oui |
+| Un **jeton La Bonne Alternance** (gratuit) | pour trouver des entreprises qui recrutent en alternance autour de chez toi | pour une alternance |
+| Ton **CV en PDF** (et ton calendrier d'alternance si tu en as un) | joints aux candidatures | oui |
 | **Google Chrome** (ou Edge, Brave, Vivaldi, Opera) | pour préremplir les formulaires La Bonne Alternance | conseillé |
 | Un **deuxième PC** avec carte graphique (« la tour ») | faire tourner l'IA ailleurs que sur ton PC portable | non (voir [GUIDE_TOUR.md](GUIDE_TOUR.md)) |
 
@@ -54,7 +54,7 @@ Les **mises à jour** de LMAgent s'installent ensuite toutes seules au démarrag
 3. L'**assistant** pose quelques questions, une page par sujet :
    - **deuxième PC pour l'IA** : réponds non si tu n'as pas de tour ;
    - **messagerie** : Outlook ou Gmail (voir l'étape 4 pour Gmail) ;
-   - **villes et jeton La Bonne Alternance** : les villes autour desquelles chercher des entreprises ;
+   - **contrats, métiers, villes et jeton La Bonne Alternance** (le jeton, pour une alternance seulement) : ce que tu cherches et les villes autour desquelles chercher des entreprises ;
    - **profil et signature** : qui tu es, ce que tu cherches ;
    - **CV** : ton fichier PDF, ajouté aux pièces jointes.
 

@@ -17,6 +17,7 @@ FICHIERS = {"alternance": lambda: commun.donnees.chemin("config_alternance.json"
 from ._lire import _lire  # noqa: E402,F401
 from ._affichage import _affichage  # noqa: E402,F401
 from .sections import sections  # noqa: E402,F401
+from ._cases import _cases  # noqa: E402,F401
 from ._convertir import _convertir  # noqa: E402,F401
 from ._appliquer import _appliquer  # noqa: E402,F401
 from ._ecrire_fichiers import _ecrire_fichiers  # noqa: E402,F401

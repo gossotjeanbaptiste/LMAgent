@@ -1,3 +1,4 @@
+import contrats
 import reponses
 import candidatures
 
@@ -11,6 +12,6 @@ def rediger_candidature(o):
         f"- Lieu : {o.get('lieu') or '?'}\n- Contact : {o.get('contact') or 'inconnu'}\n"
         f"- Ce qu'on sait de l'entreprise / de l'offre : {o.get('infos') or 'rien de plus'}\n"
         f"Ton : {'formel, « Madame, Monsieur, »' if formel else 'vouvoiement, plus direct, « Bonjour Madame/Monsieur Nom, »'}.\n"
-        f"{reponses.NE_PAS_INVENTER}{reponses.PROJETS_SANS_NOM}{candidatures.interdits()}"
+        f"{contrats.consigne()}{contrats.adapter(reponses.NE_PAS_INVENTER)}{reponses.PROJETS_SANS_NOM}{candidatures.interdits()}"
         '{"objet": "objet du mail", "corps": "corps du mail, paragraphes séparés par une ligne vide"}')
     return r["objet"], r["corps"]

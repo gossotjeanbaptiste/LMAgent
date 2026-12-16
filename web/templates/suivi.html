@@ -11,7 +11,7 @@
   <div class="deux">
     <div>
       <label class="champ">Entreprise * <input type="text" id="a-Entreprise" required></label>
-      <label class="champ">Poste <input type="text" id="a-Poste" placeholder="Développeur web en alternance"></label>
+      <label class="champ">Poste <input type="text" id="a-Poste" placeholder="Intitulé du poste"></label>
       <label class="champ">Lieu <input type="text" id="a-Lieu" placeholder="69003 Lyon"></label>
       <div class="champ"><label for="a-Statut">Statut</label>
         <select id="a-Statut">{% for st in statuts_tries %}<option {{ 'selected' if st == 'Candidaté (autre canal)' }}>{{ st }}</option>{% endfor %}</select>

@@ -1,11 +1,12 @@
 from datetime import date
+import contrats
 import export_a_trouver
 
 
 def en_markdown(fiches, erreur=None):
     """Document à coller dans un chat d'IA : consignes, puis une section par entreprise (lettre comprise)."""
     morceaux = [f"# Candidatures à envoyer : adresses à trouver ({len(fiches)}, export du {date.today():%d/%m/%Y})",
-                "", "## Consignes", "", export_a_trouver.CONSIGNES, "", "## Entreprises"]
+                "", "## Consignes", "", contrats.adapter(export_a_trouver.CONSIGNES), "", "## Entreprises"]
     if erreur:
         morceaux += ["", f"> Lettres non disponibles : {erreur}"]
     for f in fiches:

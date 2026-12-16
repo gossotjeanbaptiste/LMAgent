@@ -2,6 +2,8 @@ from pathlib import Path
 import commun
 import emplacements
 import assistant
+import contrats
+import metiers
 
 
 def etat():
@@ -25,6 +27,8 @@ def etat():
         "jeton_defini": bool(lba.get("jeton_api")),
         "villes": "\n".join(v.get("nom", "") for v in lba.get("villes") or []),
         "rayon": lba.get("rayon_km", 25),
+        "contrats": [(c, c in contrats.choisis()) for c in contrats.MOTS],
+        "metiers": metiers.cases(),
         "profil": profil.read_text(encoding="utf-8") if profil.exists() else "",
         "signature": cfg.get("signature_formulaire") or {},
         "domaines": "\n".join(cfg.get("domaines_ignores") or []),

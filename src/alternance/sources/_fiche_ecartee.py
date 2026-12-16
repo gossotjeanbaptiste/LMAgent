@@ -1,3 +1,6 @@
+import metiers
+
+
 def _fiche_ecartee(nom, item, naf_info, naf, v):
     """Ligne de entreprises_refusees.csv pour une entreprise écartée par le filtre d'activité."""
     wp = item.get("workplace") or {}
@@ -7,4 +10,4 @@ def _fiche_ecartee(nom, item, naf_info, naf, v):
             "Code NAF": naf_info.get("code") or "", "Activité": naf or "inconnue",
             "Adresse": loc.get("address") or "", "Site": wp.get("website") or "",
             "Recherche": v["nom"],
-            "Raison": f"Activité hors informatique : {naf or 'inconnue'}{code}"}
+            "Raison": f"Activité {metiers.hors_domaine()} : {naf or 'inconnue'}{code}"}

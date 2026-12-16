@@ -1,4 +1,5 @@
 import commun
+import contrats
 import reglages
 import reglages_web
 
@@ -10,7 +11,7 @@ def sections():
     avec_tour = tour_web.tour is not None and commun.agent.utiliser_tour(donnees["agent"])
     res = {}
     for r in reglages.REGLAGES:
-        if r["tour"] and not avec_tour:
+        if (r["tour"] and not avec_tour) or (r["section"] == "La Bonne Alternance" and not contrats.avec_lba()):
             continue
         v = reglages.lire_chemin(donnees[r["fichier"]], r["chemin"], r["defaut"])
         if (r["fichier"], r["chemin"]) == ("agent", "utiliser_tour"):

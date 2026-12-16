@@ -1,4 +1,5 @@
 import commun
+import contrats
 import re
 import reglages
 import formulaire_lba
@@ -13,6 +14,7 @@ def champs(lettre, reponses):
             "applicant_email": str(s.get("email") or "").strip(),
             "applicant_phone": re.sub(r"[^\d+]", "", str(s.get("telephone") or "")),
             "applicant_message": str(lettre or "").strip(),
+            "objet": contrats.adapter("Candidature en alternance"),   # formulaire d'un site d'entreprise
             "situation": formulaire_lba.SITUATIONS.get(val("la_bonne_alternance.situation")),
             "applicant_formation_description": str(val("la_bonne_alternance.formation") or "").strip()[:formulaire_lba.LIMITE_RECHERCHE],
             "applicant_rythm_description": str(val("la_bonne_alternance.rythme") or "").strip()[:formulaire_lba.LIMITE_RECHERCHE],

@@ -34,6 +34,7 @@ from .signature import signature  # noqa: E402,F401
 from .profil import profil  # noqa: E402,F401
 from .interdits import interdits  # noqa: E402,F401
 from .enregistrer_reglages import enregistrer_reglages  # noqa: E402,F401
+from .choisir_metiers import choisir_metiers  # noqa: E402,F401
 from .mise_a_jour_maintenant import mise_a_jour_maintenant  # noqa: E402,F401
 from .etat_mise_a_jour import etat_mise_a_jour  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401

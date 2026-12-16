@@ -1,3 +1,4 @@
+import contrats
 import modele
 from suivi import ailleurs_lecture
 
@@ -7,10 +8,10 @@ def lire_avec_le_modele(m):
     de l'étudiant, de quelle entreprise, quel poste et ce qu'il annonce. None si ce n'en est pas une."""
     try:
         reponse = modele.llm_json(
-            "Voici un mail reçu par un étudiant qui cherche une alternance.\n"
-            f"Expéditeur : {m['de']}\nSujet : {m['sujet']}\n---\n{ailleurs_lecture._texte(m['corps'])[:3000]}\n---\n"
-            "Ce mail parle-t-il d'une candidature que l'étudiant a envoyée (accusé de réception, réponse, refus, "
-            "entretien…) ? Réponds en JSON : "
+            contrats.adapter("Voici un mail reçu par un étudiant qui cherche une alternance.\n")
+            + f"Expéditeur : {m['de']}\nSujet : {m['sujet']}\n---\n{ailleurs_lecture._texte(m['corps'])[:3000]}\n---\n"
+            + contrats.adapter("Ce mail parle-t-il d'une candidature que l'étudiant a envoyée ")
+            + "(accusé de réception, réponse, refus, entretien…) ? Réponds en JSON : "
             '{"candidature": true | false, "entreprise": "entreprise ou cabinet qui recrute (pas le logiciel ni le '
             'site d\'emploi)", "poste": "intitulé du poste, vide si inconnu", '
             '"type": "automatique" | "entretien" | "disponibilites" | "positive" | "refus" | "transmise" | "autre", '

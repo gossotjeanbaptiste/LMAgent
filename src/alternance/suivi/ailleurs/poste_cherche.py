@@ -3,8 +3,8 @@ import reglages
 from suivi import ailleurs
 
 
-def informatique(poste):
-    """Poste inconnu (candidature spontanée…) ou qui contient l'un des mots d'un poste en informatique."""
+def poste_cherche(poste):
+    """Poste inconnu (candidature spontanée…) ou qui contient l'un des mots des postes cherchés (informatique par défaut)."""
     if not poste or ailleurs._sans_accents(poste).startswith("candidature spontan"):
         return True
     p = ailleurs._sans_accents(poste)

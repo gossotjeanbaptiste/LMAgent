@@ -1,3 +1,4 @@
+import metiers
 from rapport import contexte_ia
 
 
@@ -29,5 +30,5 @@ def contexte(r, ecole=False):
         blocs += [f"- {l.get('Entreprise')} : {l.get('Statut')}" for l in a_postuler[:contexte_ia.MAX_LIGNES]]
     if not ecole:
         blocs += ["", "--- Activité des routines automatiques (journaux) ---"] + contexte_ia._journal(r["j"])
-        blocs.append(f"Nouvelles entreprises écartées par le filtre d'activité (hors informatique) : {r['ecartees']}")
+        blocs.append(f"Nouvelles entreprises écartées par le filtre d'activité ({metiers.hors_domaine()}) : {r['ecartees']}")
     return "\n".join(blocs)

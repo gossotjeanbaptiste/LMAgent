@@ -50,7 +50,8 @@ async function changerMotDePasse() {
 async function enregistrerReglages() {
   const valeurs = {};
   for (const el of document.querySelectorAll("[data-cle]")) {
-    valeurs[el.dataset.cle] = el.dataset.type === "oui_non" ? el.checked : el.value;
+    valeurs[el.dataset.cle] = el.dataset.type === "oui_non" ? el.checked
+      : el.dataset.type === "cases" ? [...el.querySelectorAll("input:checked")].map(c => c.value) : el.value;
   }
   const r = await poster("/api/reglages", {valeurs});
   annoncer(r.message || (r.ok ? "Enregistré." : "Erreur"), !r.ok);
@@ -65,6 +66,14 @@ async function enregistrerReglages() {
     if (theme.value === "clair" || theme.value === "sombre") document.documentElement.dataset.theme = theme.value;
     else delete document.documentElement.dataset.theme;
   }
+}
+async function enregistrerMetiers() {
+  const metiers = [...document.querySelectorAll('[name="metier"]:checked')].map(c => c.value);
+  if (!await demanderOuiNon("Changer de métiers ?", "Les codes ROME et NAF et les mots des postes sont remplacés par ceux de "
+      + "ces domaines, même si tu les as modifiés. La page se recharge : enregistre d'abord tes autres changements.")) return;
+  const r = await poster("/api/metiers", {metiers});
+  annoncer(r.message || (r.ok ? "Enregistré." : "Erreur"), !r.ok);
+  if (r.change) setTimeout(() => location.reload(), 900);   // les codes affichés plus bas ont changé
 }
 async function enregistrerInterdits() {
   const r = await poster("/api/interdits", {texte: document.getElementById("interdits").value});

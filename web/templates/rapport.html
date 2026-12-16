@@ -76,7 +76,7 @@
   <h2>🧠 Rapport rédigé par ton modèle</h2>
   <div class="actions">
     <button class="principal" id="bouton-ia" onclick="redigerIA('moi')" title="Point d'étape pour toi : ce qui marche, ce qui bloque, prochaines étapes, conseils">🧠 Rédiger pour moi</button>
-    <button class="principal" id="bouton-ecole" onclick="redigerIA('ecole')" title="Rapport formel pour ton école (démarches, résultats, suite), avec en annexe la liste des entreprises contactées sur la période">🎓 Rédiger pour l'école</button>
+    <button class="principal" id="bouton-ecole" {% if not contrat_etudiant %}style="display:none"{% endif %} onclick="redigerIA('ecole')" title="Rapport formel pour ton école (démarches, résultats, suite), avec en annexe la liste des entreprises contactées sur la période">🎓 Rédiger pour l'école</button>
     {% if enregistres %}
     <span class="separateur"></span>
     <select onchange="choisirIA(this.value)" title="Rapports déjà rédigés">

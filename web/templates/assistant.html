@@ -98,11 +98,17 @@
 
   <!-- 4. La Bonne Alternance -->
   <section class="etape" data-etape="lba" hidden>
-    <h2>Où chercher ?</h2>
+    <h2>Quoi chercher, et où ?</h2>
+    <p class="doux">Contrat recherché (un ou plusieurs) :</p>
+    <div class="choix-metiers" role="group" aria-label="Contrat recherché">
+      {% for c, coche in e.contrats %}<label><input type="checkbox" name="contrat" value="{{ c }}" onchange="voirLba()" {% if coche %}checked{% endif %}> {{ c }}</label>{% endfor %}
+    </div>
+    <p class="doux">Tes métiers (un ou plusieurs domaines) : LMAgent en tire les offres et les entreprises à chercher.</p>
+    {% with liste = e.metiers %}{% include "_metiers.html" %}{% endwith %}
     <label class="champ">Villes (une par ligne, la première sert de référence)
       <textarea id="villes" class="zone" rows="5" placeholder="Lyon&#10;Villeurbanne">{{ e.villes }}</textarea></label>
     <label class="champ">Rayon autour de chaque ville (km) <input type="text" id="rayon" value="{{ e.rayon }}"></label>
-    <label class="champ">Jeton API La Bonne Alternance (gratuit : compte sur api.apprentissage.beta.gouv.fr)
+    <label class="champ" id="champ-jeton">Jeton API La Bonne Alternance (gratuit : compte sur api.apprentissage.beta.gouv.fr)
       <input type="password" id="jeton" autocomplete="off"
              placeholder="{{ 'déjà enregistré (laisser vide pour le garder)' if e.jeton_defini else 'facultatif' }}"></label>
   </section>
@@ -123,7 +129,7 @@
   <!-- 6. CV -->
   <section class="etape" data-etape="cv" hidden>
     <h2>Ton CV</h2>
-    <p class="doux">Joint à chaque candidature par mail (tu peux ajouter d'autres pièces, ex. calendrier d'alternance).</p>
+    <p class="doux">Joint à chaque candidature par mail (tu peux ajouter d'autres pièces, ex. calendrier d'alternance, lettre de recommandation).</p>
     <p id="liste_cv">{% if e.cv %}Déjà joint : {{ e.cv|join(', ') }}{% else %}Aucune pièce jointe pour l'instant.{% endif %}</p>
     <div class="choix-fichier"><input type="file" id="fichier_cv" accept=".pdf,.doc,.docx,.odt">
       <button onclick="envoyerCv()">📎 Ajouter</button></div>
@@ -159,12 +165,14 @@ function montrer() {
 function aller(d) { i = Math.max(0, Math.min(etapes.length - 1, i + d)); montrer(); }
 function voirTour() { document.getElementById("details_tour").hidden = choix("tour") !== "oui"; }
 function voirImap() { document.getElementById("details_imap").hidden = choix("messagerie") !== "imap"; }
+const coches = nom => [...document.querySelectorAll(`[name="${nom}"]:checked`)].map(c => c.value);
+function voirLba() { document.getElementById("champ-jeton").classList.toggle("cache", !coches("contrat").includes("alternance")); }
 function erreur(m) { document.getElementById("erreur").textContent = m || "Erreur"; }
 
 const enregistrements = {
   tour: () => poster("/api/assistant/tour", {utiliser: choix("tour") === "oui", url: v("tour_url"), mac: v("tour_mac"), ssh: v("tour_ssh"), modele: v("modele")}),
   messagerie: () => poster("/api/assistant/messagerie", {type: choix("messagerie"), adresse: v("imap_adresse"), mot_de_passe_app: v("imap_mdp")}),
-  lba: () => poster("/api/assistant/lba", {villes: v("villes"), rayon: v("rayon"), jeton: v("jeton")}),
+  lba: () => poster("/api/assistant/lba", {contrats: coches("contrat"), metiers: coches("metier"), villes: v("villes"), rayon: v("rayon"), jeton: v("jeton")}),
   profil: () => {
     const signature = {};
     for (const c of ["nom", "titre", "telephone", "email", "linkedin", "portfolio", "github"]) signature[c] = v("sig_" + c);
@@ -208,6 +216,7 @@ async function envoyerCv() {
   document.getElementById("erreur").textContent = "";
 }
 montrer();
+voirLba();
 </script>
 </body>
 </html>

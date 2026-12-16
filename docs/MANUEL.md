@@ -240,6 +240,8 @@ passages max (`interface.*`).
 | `ajouter_signature` | `false` | `true` : ta signature est mise sous chaque brouillon (candidature et relance) : le fichier `signature_html` s'il est indiqué, sinon celle construite depuis `signature_formulaire`. Réglable aussi dans **Paramètres**. Laisse `false` si ta messagerie l'ajoute déjà (sinon elle apparaît deux fois) |
 | `signature_html` | — | Avec `ajouter_signature` à `true` : chemin de ta signature Outlook (`%APPDATA%\Microsoft\Signatures\…htm`) |
 | `reflexion` | `false` | Comme dans `config.json` |
+| `contrat` | `["alternance"]` | un ou plusieurs parmi `alternance`, `stage`, `CDD`, `CDI` : adapte lettres, relances et textes ; sans l'alternance, La Bonne Alternance n'est pas interrogée |
+| `metiers` | informatique | Domaines de métier choisis (Paramètres → Recherche d'entreprises → « Tes métiers ») : les changer remplace les codes ROME, les codes NAF et les mots des postes |
 | `la_bonne_alternance.codes_rome` | informatique | Métiers recherchés ([codes ROME](https://www.francetravail.fr)) |
 | `la_bonne_alternance.rayon_km` | `25` | Rayon autour de chaque ville |
 | `la_bonne_alternance.naf_acceptes` | informatique (62, 58.2, 26.x…) | Candidatures spontanées : seulement ces activités (codes NAF, un préfixe suffit). Écarte boutiques, bureautique, électricité, déchets… Les vraies offres ne sont pas filtrées. Les entreprises écartées sont listées à chaque passage dans `alternance/donnees/entreprises_refusees.csv` |

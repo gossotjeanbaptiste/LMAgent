@@ -50,7 +50,7 @@
     }
     const valeurs = { email: d.applicant_email, tel: d.applicant_phone, prenom: d.applicant_first_name,
       nom: d.applicant_last_name, complet: (d.applicant_first_name + " " + d.applicant_last_name).trim(),
-      objet: "Candidature en alternance" };
+      objet: d.objet || "Candidature en alternance" };
     const faits = [];
     const libres = (sel) => [...document.querySelectorAll(sel)].filter((el) => visible(el) && !el.value);
     libres("input:not([type]), input[type=text], input[type=email], input[type=tel]").forEach((el) => {

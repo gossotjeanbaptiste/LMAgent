@@ -165,6 +165,15 @@ class TestEtapes:
         assert lba["rayon_km"] == 30 and lba["jeton_api"] == "jeton-x"
         assert lba["villes"][0]["lat"] == pytest.approx(45.764)
 
+    def test_metiers_choisis(self, neuve, client, geo):
+        r = client.post("/api/assistant/lba", json={"villes": "Lyon", "metiers": ["batiment"]})
+        assert r.get_json()["ok"] and "F1703" in commun.CFG["la_bonne_alternance"]["codes_rome"]
+        assert commun.CFG["metiers"] == ["batiment"]
+        assert client.post("/api/assistant/lba", json={"villes": "Lyon", "metiers": []}).status_code == 400
+        assert client.post("/api/assistant/lba", json={"villes": "Lyon", "contrats": []}).status_code == 400
+        client.post("/api/assistant/lba", json={"villes": "Lyon", "contrats": ["CDI", "CDD"]})
+        assert commun.CFG["contrat"] == ["CDD", "CDI"]
+
     def test_ville_inconnue(self, neuve, client, geo):
         r = client.post("/api/assistant/lba", json={"villes": "Lyon\nAtlantide"})
         assert r.status_code == 400 and "Atlantide" in r.get_json()["message"]

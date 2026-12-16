@@ -1,12 +1,13 @@
 import json
 import re
+import reglages_web
 
 
 def _convertir(r, brut, actuel):
     """Texte du formulaire -> valeur JSON ; lève ValueError avec un message clair."""
     t = r["type"]
-    if t == "oui_non":
-        return bool(brut)
+    if t in ("oui_non", "cases"):
+        return bool(brut) if t == "oui_non" else reglages_web._cases(r, brut)
     brut = "" if brut is None else str(brut)
     try:
         if t == "entier":

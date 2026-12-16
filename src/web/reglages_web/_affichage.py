@@ -5,6 +5,8 @@ def _affichage(r, v):
     t = r["type"]
     if t == "liste":
         return "\n".join(str(x) for x in (v or []))
+    if t == "cases":
+        return v or []
     if t == "json":
         return json.dumps(v, ensure_ascii=False, indent=1)
     if t == "secret":

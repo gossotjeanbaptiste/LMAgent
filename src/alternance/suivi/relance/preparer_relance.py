@@ -1,6 +1,7 @@
 from datetime import date
 import commun
 import re
+import contrats
 from suivi import relance
 
 
@@ -15,12 +16,13 @@ def preparer_relance(suivi, ol, row, t_envoi, sujet, item):
     quand = relance.heure_aleatoire(jour)
     formel = relance.est_generique(mail) or not contact
     try:
-        corps = relance._rediger(ent, contact, nb, t_envoi, relance._consigne_ton(relance.texte_mail(item), formel), item is not None)
+        corps = relance._rediger(ent, contact, nb, t_envoi, relance._consigne_ton(relance.texte_mail(item), formel), item is not None,
+                                 suivi.get(row, "Poste") or "")
     except Exception as e:
         relance.say(f"   ⚠️ relance {ent} : échec de rédaction ({e})")
         return
     nom = (relance.CFG.get("signature_formulaire") or {}).get("nom") or ""
-    sujet = sujet or ("Candidature en alternance - " + nom).rstrip(" -")
+    sujet = sujet or (contrats.adapter("Candidature en alternance - ") + nom).rstrip(" -")
     sujet_relance = "Relance : " + re.sub(r"^(TR|Fwd?|RE|Relance)\s*:\s*", "", sujet, flags=re.I)
     if item is None:
         relance.say(f"   ℹ️ {ent} : mail d'origine introuvable dans Éléments envoyés, relance en nouveau mail")

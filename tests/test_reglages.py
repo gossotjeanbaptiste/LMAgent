@@ -6,7 +6,7 @@ import pytest
 
 import reglages
 
-TYPES = {"entier", "decimal", "texte", "oui_non", "liste", "choix", "secret", "json"}
+TYPES = {"entier", "decimal", "texte", "oui_non", "liste", "choix", "cases", "secret", "json"}
 
 
 def test_chaque_reglage_est_complet():
@@ -26,12 +26,14 @@ def test_pas_de_doublon():
 def test_valeur_par_defaut_du_bon_type(r):
     d, t = r["defaut"], r["type"]
     attendu = {"entier": int, "decimal": (int, float), "texte": str, "oui_non": bool, "liste": list,
-               "choix": str, "secret": str, "json": (list, dict)}[t]
+               "choix": str, "cases": list, "secret": str, "json": (list, dict)}[t]
     assert isinstance(d, attendu), (r["chemin"], d)
     if t == "entier":
         assert not isinstance(d, bool)
     if t == "choix":
         assert d in r["choix"]
+    if t == "cases":
+        assert d and set(d) <= set(r["choix"])
 
 
 def test_reglages_tour_dans_la_config_agent():

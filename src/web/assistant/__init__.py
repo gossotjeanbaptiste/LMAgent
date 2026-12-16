@@ -34,6 +34,7 @@ from .coordonnees import coordonnees  # noqa: E402,F401
 from ._cle import _cle  # noqa: E402,F401
 from ._ville_saisie import _ville_saisie  # noqa: E402,F401
 from ._villes_connues import _villes_connues  # noqa: E402,F401
+from ._contrat_et_metiers import _contrat_et_metiers  # noqa: E402,F401
 from .etape_lba import etape_lba  # noqa: E402,F401
 from .etape_profil import etape_profil  # noqa: E402,F401
 from .etape_cv import etape_cv  # noqa: E402,F401

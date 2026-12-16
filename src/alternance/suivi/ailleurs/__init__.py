@@ -4,7 +4,7 @@ entreprise…) : leurs accusés de réception et réponses, reçus par mail, com
 Après la revue des candidatures du tableau, chaque mail reçu qu'aucune ligne n'a rattaché et qui parle d'une
 candidature est lu (ailleurs_lecture.py), puis :
 - entreprise déjà dans le tableau : « À postuler » -> « Candidaté (…) » à la date du mail, réponse classée ;
-- sinon nouvelle ligne, si le poste est de l'informatique (pas « Serveur H/F » d'une candidature à côté).
+- sinon nouvelle ligne, si le poste est dans tes métiers (pas « Serveur H/F » d'une candidature à côté).
 Les mails lus sont notés dans donnees/mails_candidatures.json : ils ne sont pas relus (ni rajoutés si tu
 supprimes la ligne). Un mail que le modèle n'a pas pu lire est relu au passage suivant.
 """
@@ -39,7 +39,7 @@ from ._cle import _cle  # noqa: E402,F401
 from ._deja_lus import _deja_lus  # noqa: E402,F401
 from ._noter_lus import _noter_lus  # noqa: E402,F401
 from ._sans_accents import _sans_accents  # noqa: E402,F401
-from .informatique import informatique  # noqa: E402,F401
+from .poste_cherche import poste_cherche  # noqa: E402,F401
 from ._meme_nom import _meme_nom  # noqa: E402,F401
 from ._ligne import _ligne  # noqa: E402,F401
 from ._date_traitee import _date_traitee  # noqa: E402,F401

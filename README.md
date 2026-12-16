@@ -1,6 +1,6 @@
 <p align="center"><img src="web/static/logo-wide.png" alt="LMAgent" width="320"></p>
 
-<h3 align="center">Ta recherche d'alternance en pilote automatique.<br>Sans qu'aucun mail ne parte sans toi.</h3>
+<h3 align="center">Ta recherche d'alternance, de stage ou d'emploi en pilote automatique.<br>Sans qu'aucun mail ne parte sans toi.</h3>
 
 <p align="center">
   <a href="https://github.com/gossotjeanbaptiste/LMAgent/releases/latest"><img src="https://img.shields.io/github/v/release/gossotjeanbaptiste/LMAgent?label=version&color=534ab7" alt="Dernière version"></a>
@@ -17,12 +17,15 @@
 
 ---
 
-Chercher une alternance, c'est des dizaines d'entreprises à trouver, autant de lettres à écrire, des réponses à
+Chercher une alternance, un stage ou un emploi, c'est des dizaines d'entreprises à trouver, autant de lettres à écrire, des réponses à
 surveiller et des relances qu'on oublie. **LMAgent fait tout ce travail à ta place**, chaque jour, avec une IA qui
 tourne **sur ton propre PC**. Toi, tu relis et tu cliques sur « Envoyer ».
 
 ## ✨ Pourquoi LMAgent
 
+- **🧰 Pour ton métier et ton contrat.** Informatique, commerce, comptabilité, bâtiment, restauration, santé… : coche un
+  ou plusieurs des 14 domaines, puis alternance, stage, CDD ou CDI (plusieurs à la fois si tu veux). La recherche, les
+  lettres et les relances s'adaptent.
 - **🔒 Ton IA, chez toi.** Le modèle tourne dans LM Studio, sur ton ordinateur : ton profil, tes lettres et tes mails
   ne passent par aucun service d'IA en ligne. Pas d'abonnement, pas de quota.
 - **✋ Toujours toi qui envoies.** LMAgent dépose ses lettres en **brouillon** dans ta messagerie. Rien ne part sans
@@ -36,7 +39,7 @@ tourne **sur ton propre PC**. Toi, tu relis et tu cliques sur « Envoyer ».
 
 | | Étape | Ce que LMAgent fait |
 |---|---|---|
-| 🔎 | **Trouver** | Cherche les entreprises qui recrutent autour de tes villes (La Bonne Alternance, Annuaire des entreprises, tes alertes emploi reçues par mail, ta propre liste), écarte celles hors de ton domaine et trouve leur adresse de contact sur leur site. |
+| 🔎 | **Trouver** | Cherche les entreprises de ton domaine autour de tes villes (Annuaire des entreprises, tes alertes emploi reçues par mail, ta propre liste, et La Bonne Alternance si tu cherches une alternance), écarte celles hors de ton domaine et trouve leur adresse de contact sur leur site. |
 | ✍️ | **Écrire** | Rédige une lettre personnalisée pour chacune, ainsi que les réponses aux questions des formulaires La Bonne Alternance. |
 | 📥 | **Préparer** | Dépose le mail en brouillon dans **Outlook** ou **Gmail**, ou prépare le formulaire en ligne : l'extension LMAgent le préremplit dans ton navigateur. |
 | 👀 | **Suivre** | Lit les réponses dans ta messagerie et les classe toute seule : entretien, refus, demande de disponibilités, réponse positive… |
@@ -63,7 +66,7 @@ veux, ou programme-la chaque matin : tu retrouves tes brouillons prêts à relir
    et lance-le. Pas besoin de droits administrateur.
 2. **Installe [LM Studio](https://lmstudio.ai)** et télécharges-y un modèle : `qwen/qwen3.5-9b` est proposé par
    défaut, mais tu choisis celui qui convient à ton PC.
-3. **Ouvre LMAgent** : un assistant te guide (messagerie, villes, profil, CV) en quelques minutes.
+3. **Ouvre LMAgent** : un assistant te guide (messagerie, contrat, métiers, villes, profil, CV) en quelques minutes.
 
 Ensuite, LMAgent **se met à jour tout seul**. Tes données restent dans ton dossier `%APPDATA%\LMAgent`, jamais
 touchées par une mise à jour.
@@ -94,6 +97,14 @@ sites des entreprises) et ta propre messagerie. L'interface n'est accessible que
 un mot de passe.
 </details>
 
+<details><summary><b>Ça marche hors de l'informatique et de l'alternance ?</b></summary>
+
+Oui : choisis tes métiers et tes contrats dans l'assistant ou dans Paramètres. Deux limites à connaître : La Bonne
+Alternance ne propose que des alternances (pour un stage, un CDD ou un CDI, LMAgent s'appuie sur l'Annuaire des
+entreprises, tes alertes emploi et ta liste), et certains secteurs recrutent surtout par des plateformes : tu y
+trouveras moins d'adresses mail.
+</details>
+
 <details><summary><b>Quel modèle choisir ?</b></summary>
 
 Un modèle de 7 à 9 milliards de paramètres (« 7B », « 9B ») tient dans 8 Go de mémoire vidéo ; sur un PC plus modeste,
@@ -109,7 +120,7 @@ et les entreprises déjà contactées ne seront pas recontactées.
 
 <details><summary><b>C'est gratuit ?</b></summary>
 
-Oui, pour un usage **non commercial** : ta recherche d'emploi ou d'alternance, ton école, une association…
+Oui, pour un usage **non commercial** : ta recherche d'emploi, de stage ou d'alternance, ton école, une association…
 </details>
 
 ## 📚 Documentation
