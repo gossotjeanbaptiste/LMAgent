@@ -7,6 +7,10 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## 2.1 — tous les métiers, tous les contrats
 
+- **2.1.2** (17/12/2026) — Sécurité, mise à jour conseillée avec Gmail ou une autre messagerie IMAP : LMAgent vérifie le
+  certificat du serveur avant d'envoyer le mot de passe d'application. Ce mot de passe et le jeton La Bonne Alternance
+  sont chiffrés par Windows sur ton PC. Un titre d'offre qui commence par « = » reste du texte dans Excel. Les couleurs
+  du fond bougent un peu plus, avec une case dans Paramètres pour les figer.
 - **2.1.1** (16/12/2026) — Écran d'ouverture : « Ta recherche d'emploi en pilote automatique. » pour tous les contrats.
   Sans « alternance » dans les contrats cochés, la routine « Réponses La Bonne Alternance » n'apparaît plus du tout ; un
   passage déjà programmé reste affiché pour pouvoir le supprimer.

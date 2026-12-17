@@ -1,6 +1,6 @@
 # Politique de confidentialité de LMAgent
 
-En vigueur au 15 décembre 2026.
+En vigueur au 17 décembre 2026.
 
 ## L'essentiel
 
@@ -18,8 +18,9 @@ l'application ne contient ni publicité, ni mesure d'audience, ni envoi de stati
 La version installée les range dans `%APPDATA%\LMAgent`, et les gros fichiers d'IA dans `%LOCALAPPDATA%\LMAgent`.
 
 **Sécurité :** l'interface n'est accessible que depuis votre ordinateur et demande un mot de passe, enregistré sous forme
-hachée. Le mot de passe d'application de la messagerie et le jeton La Bonne Alternance sont, eux, enregistrés en clair dans
-les réglages : protégez votre session Windows et ne partagez pas ce dossier.
+hachée. Le mot de passe d'application de la messagerie et le jeton La Bonne Alternance sont chiffrés par Windows
+(DPAPI) et liés à votre session : une copie des réglages ne permet pas de les lire ailleurs. Un programme lancé dans votre
+session pourrait le faire : protégez-la, et ne partagez pas ce dossier (vos autres données n'y sont pas chiffrées).
 
 ## L'intelligence artificielle
 

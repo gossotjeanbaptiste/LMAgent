@@ -283,7 +283,8 @@ Tous les autres brouillons sont prêts à partir (dans Gmail, la recherche `in:d
               "mot_de_passe_app": "abcd efgh ijkl mnop", "signature_html": ""}
    }
    ```
-   Ce fichier n'est pas envoyé sur GitHub. Ne mets jamais ton mot de passe Google normal.
+   Ce fichier n'est pas envoyé sur GitHub. Au lancement suivant, le mot de passe y est remplacé par sa version chiffrée
+   par Windows (« dpapi:… »), lisible seulement dans ta session : sur un autre PC, saisis-le à nouveau. Ne mets jamais ton mot de passe Google normal.
 4. Teste sans rien écrire : `python src\alternance\relances.py --essai`.
 
 Autres messageries IMAP : même principe avec leur serveur (Yahoo : `imap.mail.yahoo.com`, OVH, Orange, Free…).

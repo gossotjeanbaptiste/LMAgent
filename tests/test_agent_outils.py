@@ -105,6 +105,10 @@ class TestOutils:
         with pytest.raises(conftest.ReseauInterdit):
             agent.fetch_url("https://exemple.fr")
 
+    @pytest.mark.parametrize("adresse", ["file:///C:/secret.txt", " FILE:///C:/secret.txt", "ftp://x/y", "C:/secret.txt"])
+    def test_page_web_http_seulement(self, bac, adresse):
+        assert "Interdit" in agent.fetch_url(adresse)
+
     def test_schemas_des_outils(self):
         noms = {s["function"]["name"] for s in agent.TOOL_SCHEMAS}
         assert noms == set(agent.TOOLS)

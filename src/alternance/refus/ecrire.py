@@ -8,4 +8,4 @@ def ecrire(tout):
     with open(refus.FICHIER, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=refus.COLS, delimiter=";", extrasaction="ignore", restval="")
         w.writeheader()
-        w.writerows(lignes)
+        w.writerows({c: refus.sans_formule(v) for c, v in l.items()} for l in lignes)

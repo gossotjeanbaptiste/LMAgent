@@ -8,6 +8,7 @@ import pytest
 
 import agent
 import assistant
+import coffre
 import commun
 import donnees
 import emplacements
@@ -145,7 +146,8 @@ class TestEtapes:
         assert r["ok"]
         m = json.loads(commun.donnees.chemin("config_alternance.json").read_text(encoding="utf-8"))["messagerie"]
         assert m["type"] == "imap" and m["imap"]["adresse"] == "moi@gmail.com"
-        assert m["imap"]["mot_de_passe_app"] == "abcd efgh ijkl mnop"
+        assert m["imap"]["mot_de_passe_app"].startswith("dpapi:")
+        assert coffre.dechiffrer(m["imap"]["mot_de_passe_app"]) == "abcd efgh ijkl mnop"
 
     @pytest.mark.parametrize("donnees_envoyees, message", [
         ({"type": "imap", "adresse": "pas-une-adresse", "mot_de_passe_app": "x"}, "adresse"),
@@ -162,7 +164,7 @@ class TestEtapes:
         lba = commun.CFG["la_bonne_alternance"]
         assert [v["nom"] for v in lba["villes"]] == ["Lyon", "Villeurbanne"]
         assert lba["centre"]["nom"] == "Lyon" and lba["villes_prioritaires"] == ["Lyon"]
-        assert lba["rayon_km"] == 30 and lba["jeton_api"] == "jeton-x"
+        assert lba["rayon_km"] == 30 and coffre.dechiffrer(lba["jeton_api"]) == "jeton-x"
         assert lba["villes"][0]["lat"] == pytest.approx(45.764)
 
     def test_metiers_choisis(self, neuve, client, geo):
@@ -205,7 +207,7 @@ class TestEtapes:
 
     def test_jeton_vide_garde_l_ancien(self, neuve, client, geo, cfg):
         client.post("/api/assistant/lba", json={"villes": "Lyon"})
-        assert commun.CFG["la_bonne_alternance"]["jeton_api"] == "jeton-de-test"
+        assert coffre.dechiffrer(commun.CFG["la_bonne_alternance"]["jeton_api"]) == "jeton-de-test"
 
     def test_profil(self, neuve, client):
         avant = commun.donnees.chemin("profil.md").read_text(encoding="utf-8")

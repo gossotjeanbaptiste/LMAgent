@@ -8,6 +8,7 @@ from tableau.statuts import COLS  # noqa: F401  (lu par les fonctions du paquet)
 from tableau.statuts import COLS_A_CONTACTER  # noqa: F401  (lu par les fonctions du paquet)
 from tableau.statuts import ancien_statut  # noqa: F401  (lu par les fonctions du paquet)
 from tableau.texte import cle_lieu  # noqa: F401  (lu par les fonctions du paquet)
+from tableau.texte import en_texte  # noqa: F401  (lu par les fonctions du paquet)
 from tableau.texte import norm  # noqa: F401  (lu par les fonctions du paquet)
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par tableau.classeur.nom

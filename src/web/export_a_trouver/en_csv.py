@@ -9,5 +9,5 @@ def en_csv(fiches, erreur=None):
     w = csv.DictWriter(sortie, fieldnames=export_a_trouver.CHAMPS + ["email"], delimiter=";", extrasaction="ignore",
                        restval="")
     w.writeheader()
-    w.writerows(fiches)
+    w.writerows({c: export_a_trouver.sans_formule(v) for c, v in f.items()} for f in fiches)
     return "﻿" + sortie.getvalue()

@@ -256,6 +256,29 @@ class TestImap:
             imap.Imap()
         assert "connexion Internet" in str(e.value)
 
+    def test_certificat_verifie(self, boite, monkeypatch):
+        import ssl
+        recu = {}
+        monkeypatch.setattr(imap.imaplib, "IMAP4_SSL", lambda *a, **k: recu.update(k) or boite.serveur)
+        imap.Imap()
+        assert recu["ssl_context"].verify_mode == ssl.CERT_REQUIRED and recu["ssl_context"].check_hostname
+
+    def test_certificat_refuse_mot_de_passe_pas_envoye(self, boite, monkeypatch):
+        import ssl
+        import imap.connexion
+        essais = []
+        def connexion(*a, **k):
+            essais.append(1)
+            e = ssl.SSLCertVerificationError(1, "certificate verify failed")
+            e.verify_message = "self-signed certificate"
+            raise e
+        monkeypatch.setattr(imap.imaplib, "IMAP4_SSL", connexion)
+        monkeypatch.setattr(boite.serveur, "login", lambda *a: pytest.fail("mot de passe envoyé"))
+        with pytest.raises(SystemExit) as e:
+            imap.Imap()
+        assert "certificat" in str(e.value) and len(essais) == 1             # pas pris pour une panne d'Internet
+        assert not isinstance(e.value, imap.connexion.Injoignable)
+
     def test_dossiers_speciaux(self, boite):
         d = {k: v.strip('"') for k, v in boite.dossiers.items()}
         assert d == {"recus": "INBOX", "envoyes": "[Gmail]/Envoy&AOk-s", "brouillons": "[Gmail]/Brouillons",

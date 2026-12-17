@@ -5,3 +5,5 @@ from .norm import norm  # noqa: E402,F401
 from .as_date import as_date  # noqa: E402,F401
 from .ville import ville  # noqa: E402,F401
 from .cle_lieu import cle_lieu  # noqa: E402,F401
+from .en_texte import en_texte  # noqa: E402,F401
+from .sans_formule import sans_formule  # noqa: E402,F401

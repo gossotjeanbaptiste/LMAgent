@@ -2,7 +2,9 @@ from datetime import datetime
 from datetime import timedelta
 import email.policy
 import imaplib
+import ssl
 import re
+import coffre
 from imap import connexion
 
 
@@ -29,8 +31,13 @@ class Connexion:
         c = self._reglages
         for essai in range(1, connexion.ESSAIS_RESEAU + 1):
             try:
-                self.cx = imaplib.IMAP4_SSL(c["serveur"], int(c.get("port", 993)), timeout=60)
+                # sans ssl_context, imaplib ne vérifie ni le certificat ni le nom du serveur
+                self.cx = imaplib.IMAP4_SSL(c["serveur"], int(c.get("port", 993)), timeout=60,
+                                            ssl_context=ssl.create_default_context())
                 break
+            except ssl.SSLCertVerificationError as e:
+                raise SystemExit(f"❌ Le certificat de {c['serveur']} n'est pas valide ({e.verify_message}) : mot de passe "
+                                 "non envoyé. Réseau non sûr (Wi-Fi public) ? Essaie depuis un autre réseau.")
             except OSError as e:   # pas d'Internet (serveur introuvable), coupure, délai dépassé
                 if essai == connexion.ESSAIS_RESEAU:
                     raise connexion.Injoignable(f"❌ Pas d'accès à {c['serveur']} ({e}) : vérifie ta connexion Internet "
@@ -39,7 +46,9 @@ class Connexion:
                     f"({essai}/{connexion.ESSAIS_RESEAU - 1})...")
                 connexion.time.sleep(connexion.PAUSE_RESEAU)
         try:
-            self.cx.login(self.adresse, c["mot_de_passe_app"])
+            self.cx.login(self.adresse, coffre.dechiffrer(c["mot_de_passe_app"]))
+        except ValueError as e:
+            raise SystemExit(f"❌ Mot de passe d'application illisible : {e}")
         except imaplib.IMAP4.error as e:
             raise SystemExit(f"❌ Connexion refusée par {c['serveur']} ({e}). Pour Gmail : utilise un "
                              "« mot de passe d'application » (pas ton mot de passe normal), et active IMAP.")

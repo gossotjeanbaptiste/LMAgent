@@ -5,6 +5,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[2]    # dossier src/ (ce fichier est dans src/alternance/commun/)
 sys.path.insert(0, str(SRC))                    # modules de la racine de src/ (agent, emplacements…)
 import agent  # noqa: E402,F401  (connexion LM Studio, journal)
+import coffre  # noqa: E402  (secrets des réglages chiffrés par Windows)
 import donnees  # noqa: E402  (données personnelles : alternance/donnees/ ou %APPDATA%\LMAgent\donnees)
 
 
@@ -12,7 +13,8 @@ donnees.emplacements.ranger_au_demarrage()  # lancé depuis le code : racine du 
 donnees.ranger()  # anciens emplacements (directement dans alternance/) -> alternance/donnees/
 donnees.initialiser()  # installation neuve : config, profil et contre-prompt créés depuis les modèles
 DONNEES = donnees.DONNEES
-CFG = json.loads(donnees.chemin("config_alternance.json").read_text(encoding="utf-8"))
+CFG = coffre.proteger_au_demarrage(json.loads(donnees.chemin("config_alternance.json").read_text(encoding="utf-8")),
+                                   donnees.chemin("config_alternance.json"))
 PROFIL = donnees.chemin("profil.md").read_text(encoding="utf-8")
 INTERDITS = donnees.chemin("interdits.md")   # « contre-prompt » : ce que tu ne veux pas dans tes mails (facultatif)
 # Le modèle citait les projets du profil par leur nom (« mon projet Xxx ») : le recruteur ne les connaît pas.

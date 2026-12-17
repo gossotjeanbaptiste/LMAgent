@@ -5,6 +5,7 @@ from datetime import date, timedelta
 
 import pytest
 
+import coffre
 import commun
 import lettres
 import parametres
@@ -413,10 +414,10 @@ class TestReglagesWeb:
         v = self.valeurs_affichees()
         assert v["alternance|la_bonne_alternance.jeton_api"] == ""      # jamais affiché
         reglages_web.enregistrer(v)
-        assert json.loads(self.alt.read_text(encoding="utf-8"))["la_bonne_alternance"]["jeton_api"] == "jeton-de-test"
+        assert coffre.dechiffrer(json.loads(self.alt.read_text(encoding="utf-8"))["la_bonne_alternance"]["jeton_api"]) == "jeton-de-test"
         v["alternance|la_bonne_alternance.jeton_api"] = "nouveau"
         reglages_web.enregistrer(v)
-        assert json.loads(self.alt.read_text(encoding="utf-8"))["la_bonne_alternance"]["jeton_api"] == "nouveau"
+        assert coffre.dechiffrer(json.loads(self.alt.read_text(encoding="utf-8"))["la_bonne_alternance"]["jeton_api"]) == "nouveau"
 
     @pytest.mark.parametrize("cle, valeur, message", [
         ("alternance|mails_par_jour", "beaucoup", "nombre entier attendu"),

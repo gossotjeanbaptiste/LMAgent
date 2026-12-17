@@ -44,11 +44,24 @@ def test_formes_de_lumiere_reglage_et_categorie():
 
 def test_formes_de_lumiere_coupees_dans_le_html(client, monkeypatch):
     monkeypatch.delitem(commun.CFG, "interface", raising=False)
-    assert not theme.sans_lumieres() and "data-lumieres" not in client.get("/suivi").get_data(as_text=True)
+    assert not theme.lumieres() and "data-lumieres" not in client.get("/suivi").get_data(as_text=True)
     r = client.post("/api/reglages", json={"valeurs": {"alternance|interface.formes_lumiere": False}}).get_json()
-    assert r["ok"] and theme.sans_lumieres()
+    assert r["ok"] and theme.lumieres() == "non"
     assert '<html lang="fr" data-lumieres="non">' in client.get("/suivi").get_data(as_text=True)
     neuf = client.c.application.test_client()          # pas connecté : la page de connexion aussi
     assert 'data-lumieres="non"' in neuf.get("/connexion", headers={"Host": "127.0.0.1:8765"}).get_data(as_text=True)
     client.post("/api/reglages", json={"valeurs": {"alternance|interface.formes_lumiere": True}})
-    assert not theme.sans_lumieres() and "data-lumieres" not in client.get("/").get_data(as_text=True)
+    assert not theme.lumieres() and "data-lumieres" not in client.get("/").get_data(as_text=True)
+
+
+def test_formes_de_lumiere_immobiles(client, monkeypatch):
+    """Les couleurs restent, sans bouger ; coupées tout à fait, « non » l'emporte."""
+    import reglages
+    import categories_reglages
+    r = reglages.PAR_CHEMIN[("alternance", "interface.lumieres_animees")]
+    assert r["defaut"] is True and categories_reglages.categorie_de(r["section"], r["chemin"]) == "interface"
+    monkeypatch.delitem(commun.CFG, "interface", raising=False)
+    client.post("/api/reglages", json={"valeurs": {"alternance|interface.lumieres_animees": False}})
+    assert '<html lang="fr" data-lumieres="fixes">' in client.get("/suivi").get_data(as_text=True)
+    client.post("/api/reglages", json={"valeurs": {"alternance|interface.formes_lumiere": False}})
+    assert theme.lumieres() == "non"

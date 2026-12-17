@@ -3,6 +3,7 @@ poste, adresse, SIRET, activité, site, fiche La Bonne Alternance, lettre du bro
 (à coller dans un chat), JSON (agents) ou CSV (tableur). LMAgent n'envoie toujours rien lui-même : l'IA trouve les
 adresses (et envoie si tu le lui demandes), puis « ✅ Envoyée » dans la page À postuler avec l'adresse utilisée."""
 from tableau import ADRESSE_A_TROUVER  # noqa: F401  (lu par les fonctions du paquet)
+from tableau import sans_formule  # noqa: F401  (lu par les fonctions du paquet)
 
 FORMATS = {"md": ("text/markdown", "md"), "json": ("application/json", "json"), "csv": ("text/csv", "csv")}
 CHAMPS = ["ligne", "entreprise", "poste", "adresse", "siret", "activite", "site", "fiche_lba", "lettre"]

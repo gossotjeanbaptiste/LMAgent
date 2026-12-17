@@ -189,15 +189,17 @@ body::before, body::after { content: ""; position: fixed; inset: -20vmax; z-inde
 /* réglage « Formes de lumière en arrière-plan » coupé (data-lumieres posé par le serveur, src/web/theme/) : fond uni
    --fond, plus aucune animation derrière la page */
 :root[data-lumieres="non"] body::before, :root[data-lumieres="non"] body::after { display: none; }
+/* réglage « Faire bouger les formes de lumière » coupé : couleurs gardées, immobiles */
+:root[data-lumieres="fixes"] body::before, :root[data-lumieres="fixes"] body::after { animation: none; }
 body::before { background: radial-gradient(36vmax 30vmax at 22% 20%, var(--lumiere-1), transparent 68%),
                            radial-gradient(34vmax 28vmax at 80% 64%, var(--lumiere-2), transparent 68%);
-  animation: derive-lumiere-1 40s ease-in-out var(--t, 0s) infinite alternate; }
+  animation: derive-lumiere-1 18s ease-in-out var(--t, 0s) infinite alternate; }
 body::after { background: radial-gradient(30vmax 26vmax at 72% 16%, var(--lumiere-3), transparent 68%),
                           radial-gradient(32vmax 26vmax at 26% 84%, var(--lumiere-4), transparent 68%),
                           radial-gradient(34vmax 24vmax at 52% 50%, var(--lumiere-1), transparent 70%);
-  animation: derive-lumiere-2 55s ease-in-out var(--t, 0s) infinite alternate; }
-@keyframes derive-lumiere-1 { to { transform: translate3d(7vmax, 5vmax, 0) scale(1.12); } }
-@keyframes derive-lumiere-2 { to { transform: translate3d(-6vmax, -4vmax, 0) scale(1.08) rotate(10deg); } }
+  animation: derive-lumiere-2 24s ease-in-out var(--t, 0s) infinite alternate; }
+@keyframes derive-lumiere-1 { to { transform: translate3d(12vmax, 8vmax, 0) scale(1.15); } }
+@keyframes derive-lumiere-2 { to { transform: translate3d(-10vmax, -7vmax, 0) scale(1.12) rotate(10deg); } }
 
 /* cartes en verre : fond translucide, bordure fine, reflet en haut, ombre longue ; lueur au survol (opacité) */
 .carte { background: var(--verre); border-color: var(--verre-bord); box-shadow: inset 0 1px 0 var(--reflet), var(--ombre); }

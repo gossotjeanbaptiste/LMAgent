@@ -49,10 +49,14 @@ class Suivi:
 
     def set(self, row, col, val):
         # (ws.cell(ligne, col, None) ne vide pas la case : openpyxl ignore la valeur None)
-        self.ws.cell(row[0].row, self.h[col] + 1).value = val
+        case = self.ws.cell(row[0].row, self.h[col] + 1)
+        case.value = val
+        classeur.en_texte(case)
 
     def add(self, **vals):
         self.ws.append([vals.get(c, "") for c in sorted(self.h, key=self.h.get)])
+        for case in self.ws[self.ws.max_row]:
+            classeur.en_texte(case)
 
     def deja_vus(self):
         """Tout ce qui identifie une entreprise déjà présente : {nom: villes}, domaines mail, SIRET.

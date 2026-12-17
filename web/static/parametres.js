@@ -57,9 +57,10 @@ async function enregistrerReglages() {
   annoncer(r.message || (r.ok ? "Enregistré." : "Erreur"), !r.ok);
   if (r.ok) for (const el of document.querySelectorAll('[data-type="secret"]')) el.value = "";
   const lumieres = document.querySelector('[data-cle$="interface.formes_lumiere"]');   // formes de lumière : tout de suite
-  if (r.ok && lumieres) {
-    if (lumieres.checked) delete document.documentElement.dataset.lumieres;
-    else document.documentElement.dataset.lumieres = "non";
+  const bougent = document.querySelector('[data-cle$="interface.lumieres_animees"]');
+  if (r.ok && lumieres && bougent) {
+    if (lumieres.checked && bougent.checked) delete document.documentElement.dataset.lumieres;
+    else document.documentElement.dataset.lumieres = lumieres.checked ? "fixes" : "non";
   }
   const theme = document.querySelector('[data-cle$="interface.theme"]');   // thème appliqué tout de suite
   if (r.ok && theme) {

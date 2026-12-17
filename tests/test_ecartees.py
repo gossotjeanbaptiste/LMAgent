@@ -181,3 +181,14 @@ def test_api(client, tableau):
 
 def test_api_protegee(anonyme):
     assert anonyme.post("/api/ecartee", json={"cle": "1", "action": "abandonner"}).status_code == 401
+
+
+def test_nom_qui_serait_une_formule(tableau):
+    """CSV ouvert dans Excel : apostrophe devant, retirée à la relecture (une seule ligne d'un passage à l'autre)."""
+    for _ in range(2):
+        noter(("=1+1", "", ""))
+    assert "\n'=1+1;" in refus.FICHIER.read_text(encoding="utf-8-sig")
+    assert list(refus.lire()) == ["=1+1"]
+    assert ecartees.candidater("=1+1")[0]
+    case = list(Suivi(commun.chemin_tableau()).ac.iter_rows(min_row=2))[-1][0]
+    assert (case.value, case.data_type) == ("=1+1", "s")

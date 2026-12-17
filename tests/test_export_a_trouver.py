@@ -84,3 +84,7 @@ def test_export_du_suivi(client, tableau):
     assert r.status_code == 200 and "attachment" in r.headers["Content-Disposition"]
     assert r.data == open(tableau.path, "rb").read()
     assert "/api/suivi/export" in client.get("/suivi").get_data(as_text=True)
+
+
+def test_csv_sans_formule():
+    assert ";'=1+1;" in export_a_trouver.en_csv([{"ligne": 2, "entreprise": "=1+1"}])

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"{% if theme %} data-theme="{{ theme }}"{% endif %}{% if sans_lumieres %} data-lumieres="non"{% endif %}>
+<html lang="fr"{% if theme %} data-theme="{{ theme }}"{% endif %}{% if lumieres %} data-lumieres="{{ lumieres }}"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
 <!-- effets (effets.js) : graphiques en attente de leur apparition ; sans JS, ils s'animent dès le chargement -->
-<!-- --t : même phase des formes de lumière sur chaque page (880 s = un cycle complet des deux couches) -->
-<script>document.documentElement.classList.add("effets"); document.documentElement.style.setProperty("--t", -(Date.now() / 1000 % 880) + "s");</script>
+<!-- --t : même phase des formes de lumière sur chaque page (144 s = un cycle complet des deux couches) -->
+<script>document.documentElement.classList.add("effets"); document.documentElement.style.setProperty("--t", -(Date.now() / 1000 % 144) + "s");</script>
 </head>
 <body class="page-{{ page }}">
 <!-- écran d'ouverture (une fois par onglet) : le logo large (comme logo-wide.png) se pose, l'enveloppe se dessine, l'étincelle s'allume, le nom

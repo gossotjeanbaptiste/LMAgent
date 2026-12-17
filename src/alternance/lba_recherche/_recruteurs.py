@@ -1,5 +1,6 @@
 import json
 import urllib.request
+import coffre
 import lba_recherche
 
 
@@ -9,7 +10,7 @@ def _recruteurs(lat, lon, romes):
     if romes:
         params["romes"] = ",".join(romes)
     req = urllib.request.Request(f"{lba_recherche.API_LBA}?{urllib.parse.urlencode(params)}",
-                                 headers={"Authorization": f"Bearer {c['jeton_api']}"})
+                                 headers={"Authorization": f"Bearer {coffre.dechiffrer(c['jeton_api'])}"})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = json.loads(r.read())
     return (data.get("jobs") or []) + (data.get("recruiters") or [])

@@ -6,6 +6,7 @@ fois qu'elle a été écartée, le nombre de passages et la décision prise dans
 vide (à examiner), « Abandonnée » ou « Candidature demandée le JJ/MM/AAAA ».
 """
 import donnees
+from tableau import sans_formule  # noqa: F401  (lu par les fonctions du paquet)
 
 
 FICHIER = donnees.chemin("entreprises_refusees.csv")

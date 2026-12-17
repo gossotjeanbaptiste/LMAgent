@@ -6,6 +6,7 @@ from tableau import COLS_A_CONTACTER  # noqa: F401  (lu par les fonctions du paq
 from tableau import Suivi  # noqa: F401  (lu par les fonctions du paquet)
 from tableau import cle_lieu  # noqa: F401  (lu par les fonctions du paquet)
 from tableau import deja_contactee  # noqa: F401  (lu par les fonctions du paquet)
+from tableau import en_texte  # noqa: F401  (lu par les fonctions du paquet)
 from tableau import norm  # noqa: F401  (lu par les fonctions du paquet)
 from tableau import ville  # noqa: F401  (lu par les fonctions du paquet)
 

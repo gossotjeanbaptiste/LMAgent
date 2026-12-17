@@ -1,3 +1,4 @@
+import coffre
 import emplacements
 import commun
 import json
@@ -10,6 +11,7 @@ def _ecrire_alternance(modifs):
     c = assistant._lire(f) or {}
     for chemin, v in modifs.items():
         reglages.ecrire_chemin(c, chemin, v)
+    coffre.proteger(c)
     emplacements.ecrire_d_un_coup(f, json.dumps(c, ensure_ascii=False, indent=2) + "\n")
     commun.CFG.clear()
     commun.CFG.update(c)

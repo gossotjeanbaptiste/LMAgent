@@ -1,3 +1,4 @@
+import coffre
 import commun
 import emplacements
 import json
@@ -17,6 +18,7 @@ def _adapter_chemins(base, dest):
         pj.append(str(emplacements.dossier("pieces_jointes") / p_abs.name)
                   if str(p_abs).lower().startswith(ancien) else p)
     cfg["pieces_jointes"] = pj
+    coffre.proteger(cfg)     # ancienne installation : secrets en clair
     emplacements.ecrire_d_un_coup(dest / "config_alternance.json", json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
     commun.CFG.clear()
     commun.CFG.update(cfg)
