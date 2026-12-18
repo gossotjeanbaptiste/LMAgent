@@ -12,7 +12,7 @@ CATEGORIES = [
     ("formulaire", "🎓", "Formulaire La Bonne Alternance", ["Formulaire La Bonne Alternance prérempli",
                                                                "Questions du formulaire La Bonne Alternance"]),
     ("messagerie", "📬", "Messagerie", ["Messagerie"]),
-    ("modele", "🧠", "Modèle et tour", ["Rédaction par le modèle", "Agent et modèle", "Tour"]),
+    ("modele", "🧠", "Modèle et tour", ["Rédaction par le modèle", "Rapport rédigé par le modèle", "Agent et modèle", "Tour"]),
     ("interface", "🖥️", "Interface et compte", ["Interface", "Mises à jour"]),
     ("avance", "⚙️", "Avancé", []),
 ]

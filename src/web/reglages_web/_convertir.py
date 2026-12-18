@@ -29,6 +29,6 @@ def _convertir(r, brut, actuel):
                           "liste": "une valeur par ligne, des nombres entiers ici"}.get(t, "valeur invalide"))
     if t == "choix" and r["choix"] and brut not in r["choix"]:
         raise ValueError(f"choisir parmi {', '.join(r['choix'])}")
-    if t == "texte":     # texte long affiché sur plusieurs lignes : les retours à la ligne redeviennent des espaces
+    if t == "texte":     # texte affiché sur plusieurs lignes : retours à la ligne en espaces (texte_long : gardés)
         brut = re.sub(r"\s*\n\s*", " ", brut)
-    return brut.strip()
+    return brut.replace("\r\n", "\n").strip()

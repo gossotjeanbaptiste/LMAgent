@@ -24,6 +24,8 @@
   {% elif c.type == 'secret' %}
   <input type="password" id="{{ ident }}" data-cle="{{ c.cle }}" data-type="secret" autocomplete="new-password"
          placeholder="{{ '•••••••• (enregistré, laisser vide pour garder)' if c.defini else 'non renseigné' }}">
+  {% elif c.type == 'texte_long' %}
+  <textarea class="zone auto" id="{{ ident }}" rows="12" data-cle="{{ c.cle }}" data-type="texte_long" spellcheck="true">{{ c.valeur }}</textarea>
   {% elif c.type == 'texte' and c.valeur|length > 70 %}
   {# texte long (consignes du modèle…) : sur plusieurs lignes plutôt qu'un défilement sur le côté #}
   <textarea class="zone auto" id="{{ ident }}" rows="2" data-cle="{{ c.cle }}" data-type="texte" spellcheck="true">{{ c.valeur }}</textarea>

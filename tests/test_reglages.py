@@ -6,7 +6,7 @@ import pytest
 
 import reglages
 
-TYPES = {"entier", "decimal", "texte", "oui_non", "liste", "choix", "cases", "secret", "json"}
+TYPES = {"entier", "decimal", "texte", "texte_long", "oui_non", "liste", "choix", "cases", "secret", "json"}
 
 
 def test_chaque_reglage_est_complet():
@@ -25,7 +25,7 @@ def test_pas_de_doublon():
 @pytest.mark.parametrize("r", reglages.REGLAGES, ids=lambda r: r["chemin"])
 def test_valeur_par_defaut_du_bon_type(r):
     d, t = r["defaut"], r["type"]
-    attendu = {"entier": int, "decimal": (int, float), "texte": str, "oui_non": bool, "liste": list,
+    attendu = {"entier": int, "decimal": (int, float), "texte": str, "texte_long": str, "oui_non": bool, "liste": list,
                "choix": str, "cases": list, "secret": str, "json": (list, dict)}[t]
     assert isinstance(d, attendu), (r["chemin"], d)
     if t == "entier":

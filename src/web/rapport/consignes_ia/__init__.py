@@ -1,4 +1,5 @@
-"""Consignes du modèle pour les deux rapports de la page Rapport :
+"""Consignes du modèle pour les deux rapports de la page Rapport (parties et contenu modifiables dans
+Paramètres : reglages.RAPPORT, réglages rapport.consignes_moi / rapport.consignes_ecole) :
 - « moi » : point d'étape pour l'étudiant (ce qui marche, ce qui bloque, conseils) ;
 - « ecole » : rapport formel à remettre à l'école (démarches, résultats, suite), écrit à la première personne,
   suivi d'une annexe « Entreprises contactées » construite par le code (jamais par le modèle : rien d'inventé).
@@ -15,33 +16,14 @@ _REGLES = """Règles :
 MOI = {
     "systeme": ("Tu es un conseiller qui aide un étudiant à faire le point sur sa recherche d'alternance. "
                 "Tu écris en français, de façon claire, concrète et bienveillante, sans flatterie."),
-    "titres": ["Synthèse", "Activité", "Réponses et retours", "Ce qui fonctionne, ce qui bloque", "Prochaines étapes",
-               "Conseils"],
-    "contenu": """Contenu attendu (consignes pour toi, à ne JAMAIS recopier dans le rapport) :
-- Synthèse : un court paragraphe sur où en est la recherche.
-- Activité : candidatures envoyées pendant la période, canaux, sources, travail des routines automatiques.
-- Réponses et retours : réponses reçues et ce qu'elles disent (refus, demandes de disponibilités, entretiens…), taux.
-- Ce qui fonctionne, ce qui bloque : d'après les chiffres et les réponses.
-- Prochaines étapes : relances prévues, candidatures à finaliser, réponses à donner, avec les noms d'entreprises.
-- Conseils : quelques conseils concrets adaptés à ces données et au profil.""",
 }
 
 ECOLE = {
     "systeme": ("Tu aides un étudiant à rédiger le rapport de sa recherche d'alternance destiné à son école "
                 "(responsable de formation, chargé des relations entreprises). Tu écris en français, à la première "
                 "personne (« j'ai contacté… »), dans un registre professionnel, sobre et factuel."),
-    "titres": ["Synthèse", "Démarches réalisées", "Résultats obtenus", "Analyse", "Suite de ma recherche"],
-    "contenu": """Contenu attendu (consignes pour toi, à ne JAMAIS recopier dans le rapport) :
-- Synthèse : en quelques phrases, le poste recherché, la période et l'état de la recherche.
-- Démarches réalisées : nombre de candidatures, canaux utilisés (mail, La Bonne Alternance, formulaires, LinkedIn…),
-  sources des entreprises, relances effectuées. Ne parle pas des outils ni de l'automatisation.
-- Résultats obtenus : réponses reçues, entretiens, refus, taux de réponse, candidatures encore en attente.
-- Analyse : ce que montrent ces résultats, sans te dévaloriser ni exagérer.
-- Suite de ma recherche : ce que je vais faire dans les prochaines semaines (relances, nouvelles candidatures…).
-Pas de conseils, pas de liste d'entreprises : la liste détaillée est ajoutée en annexe automatiquement.""",
 }
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par rapport.consignes_ia.nom
-from ._structure import _structure  # noqa: E402,F401
 from .consignes import consignes  # noqa: E402,F401
 from .annexe import annexe  # noqa: E402,F401

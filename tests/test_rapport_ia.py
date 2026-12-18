@@ -158,3 +158,25 @@ def test_page_d_impression(client, modele_local):
     h = client.get(f"/rapport/imprimer?ia={nom}").get_data(as_text=True)
     assert "<h3>Synthèse</h3>" in h and "<nav" not in h and "window.print()" in h and "Bilan chiffré" not in h
     assert client.get("/rapport/imprimer?ia=../config.json").status_code == 404
+
+
+def test_consignes_modifiables(cfg, monkeypatch):
+    """Consignes du rapport réglables dans Paramètres : texte de l'utilisateur tel quel, vide = consignes d'origine."""
+    import contrats
+    from rapport import consignes_ia
+    monkeypatch.setattr(contrats, "adapter", lambda t: t.replace("alternance", "STAGE"))
+    cfg["rapport"] = {"consignes_ecole": "## Bilan\nUne seule partie, sur mon alternance."}
+    systeme, texte = consignes_ia.consignes("ecole")
+    assert "## Bilan\nUne seule partie, sur mon alternance." in texte          # jamais adapté
+    assert "Démarches réalisées" not in texte and "n'invente aucune entreprise" in texte   # règles gardées
+    cfg["rapport"] = {"consignes_moi": "   "}
+    _, texte = consignes_ia.consignes("moi")
+    assert "## Synthèse\n## Activité" in texte and "Rapport de recherche d'STAGE" in texte   # origine, adaptée
+
+
+def test_consignes_gardent_leurs_lignes():
+    """Enregistrées par Paramètres, les consignes gardent leurs retours à la ligne (pas un texte court)."""
+    import reglages
+    import reglages_web
+    r = reglages.PAR_CHEMIN[(reglages.A, "rapport.consignes_moi")]
+    assert reglages_web._convertir(r, "## A\r\n## B\r\n", None) == "## A\n## B"

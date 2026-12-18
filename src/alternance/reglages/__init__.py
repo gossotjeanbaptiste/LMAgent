@@ -5,7 +5,7 @@ chemin dans le JSON (« sites.pages_max »), libellé, type, valeur par défaut 
 - le code lit ses valeurs avec valeur("chemin") : la config si elle la contient, sinon la valeur par défaut ;
 - la page Paramètres de l'interface affiche et enregistre ces réglages.
 
-Types : entier, decimal, texte, oui_non, liste (une valeur par ligne), choix, cases (plusieurs choix possibles), secret (mot de passe / jeton),
+Types : entier, decimal, texte, texte_long (plusieurs lignes, retours à la ligne gardés), oui_non, liste (une valeur par ligne), choix, cases (plusieurs choix possibles), secret (mot de passe / jeton),
 json (structure plus complexe, ex. les villes).
 """
 
@@ -45,6 +45,40 @@ QUESTIONS = {
                  "visé (développement, informatique…) plutôt qu'à des produits de l'entreprise que je ne connais pas"),
     "experiences": ("Vos expériences passées (stage, job, bénévolat) en lien avec le poste visé",
                     "mes expériences passées (stages, jobs, bénévolat, projets) en lien avec le poste visé, et ce qu'elles m'ont apporté"),
+}
+
+# consignes des deux rapports rédigés par le modèle (page Rapport) : structure et contenu, modifiables
+_TITRE = ("Structure : un titre « # Rapport de recherche d'alternance » suivi des dates, puis exactement ces parties, "
+          "avec ces titres mot pour mot et rien d'autre sur la ligne du titre :\n")
+RAPPORT = {
+    "moi": _TITRE + """## Synthèse
+## Activité
+## Réponses et retours
+## Ce qui fonctionne, ce qui bloque
+## Prochaines étapes
+## Conseils
+
+Contenu attendu (consignes pour toi, à ne JAMAIS recopier dans le rapport) :
+- Synthèse : un court paragraphe sur où en est la recherche.
+- Activité : candidatures envoyées pendant la période, canaux, sources, travail des routines automatiques.
+- Réponses et retours : réponses reçues et ce qu'elles disent (refus, demandes de disponibilités, entretiens…), taux.
+- Ce qui fonctionne, ce qui bloque : d'après les chiffres et les réponses.
+- Prochaines étapes : relances prévues, candidatures à finaliser, réponses à donner, avec les noms d'entreprises.
+- Conseils : quelques conseils concrets adaptés à ces données et au profil.""",
+    "ecole": _TITRE + """## Synthèse
+## Démarches réalisées
+## Résultats obtenus
+## Analyse
+## Suite de ma recherche
+
+Contenu attendu (consignes pour toi, à ne JAMAIS recopier dans le rapport) :
+- Synthèse : en quelques phrases, le poste recherché, la période et l'état de la recherche.
+- Démarches réalisées : nombre de candidatures, canaux utilisés (mail, La Bonne Alternance, formulaires, LinkedIn…),
+  sources des entreprises, relances effectuées. Ne parle pas des outils ni de l'automatisation.
+- Résultats obtenus : réponses reçues, entretiens, refus, taux de réponse, candidatures encore en attente.
+- Analyse : ce que montrent ces résultats, sans te dévaloriser ni exagérer.
+- Suite de ma recherche : ce que je vais faire dans les prochaines semaines (relances, nouvelles candidatures…).
+Pas de conseils, pas de liste d'entreprises : la liste détaillée est ajoutée en annexe automatiquement.""",
 }
 
 
@@ -92,6 +126,12 @@ REGLAGES = [
            f"Question « {cle} » : intitulé affiché", "texte", titre),
         _r("Questions du formulaire La Bonne Alternance", A, f"redaction.questions.{cle}.consigne",
            f"Question « {cle} » : consigne pour le modèle", "texte", consigne))],
+    _r("Rapport rédigé par le modèle", A, "rapport.consignes_moi", "Consignes du rapport « pour moi »", "texte_long",
+       RAPPORT["moi"], "Parties et contenu attendus. Vide : consignes d'origine. Les règles « rien d'inventé » "
+       "restent ajoutées par LMAgent."),
+    _r("Rapport rédigé par le modèle", A, "rapport.consignes_ecole", "Consignes du rapport « pour l'école »", "texte_long",
+       RAPPORT["ecole"], "Parties et contenu attendus. Vide : consignes d'origine. L'annexe des entreprises "
+       "contactées reste ajoutée par LMAgent, d'après le tableau."),
     # --- fichiers
     _r("Fichiers", A, "tableau_suivi", "Tableau de suivi (chemin)", "texte", "",
        "Vide = suivi_alternance.xlsx dans le dossier de données (créé automatiquement)."),
