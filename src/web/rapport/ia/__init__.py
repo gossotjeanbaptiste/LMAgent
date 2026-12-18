@@ -1,5 +1,5 @@
 """Rapport rédigé par le modèle local (la tour, sinon ce PC) à partir du bilan de la page Rapport :
-« pour moi » ou « pour l'école » (consignes dans rapport/consignes_ia ; annexe de l'école écrite par le code).
+« pour moi » ou « pour l'école » (consignes dans rapport/consignes_ia).
 
 Rédigé en arrière-plan (la page suit l'avancement par /api/rapport/etat), enregistré dans le dossier
 personnel « rapports » (rapport_AAAA-MM-JJ_HHMM.md, ou …_ecole.md, …_fin.md), puis le modèle est déchargé.

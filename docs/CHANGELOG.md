@@ -7,6 +7,8 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## 2.1 — tous les métiers, tous les contrats
 
+- **2.1.5** (18/12/2026) — Le rapport final devient « Rapport final pour l'école ». Les rapports n'ajoutent plus en
+  annexe la liste des entreprises contactées.
 - **2.1.4** (18/12/2026) — Page Rapport : nouveau « 🏁 Rapport final », le bilan de toute ta recherche une fois
   terminée (démarches, résultats, issue, ce que tu en retiens), avec en annexe toutes les entreprises contactées.
 - **2.1.3** (18/12/2026) — Les consignes des rapports « pour moi » et « pour l'école » se modifient dans Paramètres →

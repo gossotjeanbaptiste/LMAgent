@@ -126,15 +126,14 @@ def test_page_et_api(client, tableau, modele_local):
 
 
 def test_rapport_pour_l_ecole(modele_local):
-    """Consignes formelles, sans l'activité des routines ; annexe des entreprises contactées écrite par le code."""
+    """Consignes formelles, sans l'activité des routines ; plus d'annexe des entreprises contactées."""
     modele_local["faux"].reponses_texte = ["# Rapport\n\n## Synthèse\nJe recherche une alternance."]
     ok, _ = rapport_ia.lancer({"jours": "30"}, LIGNES, type_="ecole")
     assert ok and rapport_ia.ETAT["etat"] == "fini"
     nom = rapport_ia.ETAT["fichier"]
     assert nom.endswith("_ecole.md") and rapport_ia.decrire(nom)["type"] == "ecole"
     texte = rapport_ia.lire(nom)
-    assert "## Annexe : entreprises contactées" in texte
-    assert "**Forgeval Dev**" in texte and "**Pixelo**" in texte and "Comptanova" not in texte   # envoyées seulement
+    assert "Annexe" not in texte and "Forgeval Dev" not in texte
     consigne = modele_local["faux"].consignes[0]
     assert "Démarches réalisées" in consigne and "Activité des routines" not in consigne
 
@@ -183,13 +182,13 @@ def test_consignes_gardent_leurs_lignes():
 
 
 def test_rapport_final(modele_local):
-    """Toute la recherche, même si la page demande 7 jours ; annexe écrite par le code ; nom en …_fin.md."""
+    """Rapport final pour l'école : toute la recherche, même si la page demande 7 jours ; sans annexe ; …_fin.md."""
     modele_local["faux"].reponses_texte = ["## Synthèse\nRecherche terminée."]
     ok, _ = rapport_ia.lancer({"jours": "7"}, LIGNES, type_="fin")
     nom = rapport_ia.ETAT["fichier"]
     assert ok and nom.endswith("_fin.md") and rapport_ia.decrire(nom)["type"] == "fin"
-    assert "final de fin de recherche" in rapport_ia.decrire(nom)["libelle"]
-    texte = rapport_ia.lire(nom)
-    assert "## Annexe : entreprises contactées" in texte and "**Forgeval Dev**" in texte   # envoyée il y a 8 jours
+    assert "final pour l'école" in rapport_ia.decrire(nom)["libelle"]
+    assert "Annexe" not in rapport_ia.lire(nom)                       # pas de liste ajoutée par le code
     consigne = modele_local["faux"].consignes[0]
     assert "Issue de la recherche" in consigne and "Activité des routines" not in consigne
+    assert "# Rapport final de recherche" in consigne and "envoyée le" in consigne   # toute la recherche (8 jours)
