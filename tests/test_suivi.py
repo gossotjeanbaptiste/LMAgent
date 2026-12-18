@@ -119,6 +119,22 @@ class TestRelancesEnAttente:
         l = ligne(tableau)
         assert l["Statut"] == "Relance en brouillon" and l["Nb relances"] == 1
 
+    @pytest.mark.parametrize("decalage, recree", [(0, False), (-1, False), (-2, True)])
+    def test_brouillon_pas_vu_pas_recree_avant_le_lendemain_de_son_envoi(self, tableau, messagerie, decalage, recree):
+        """Relance planifiée dans le nouvel Outlook : elle peut ne plus se voir dans les Brouillons avant de partir."""
+        quand = AUJ + timedelta(days=decalage)
+        ajouter(tableau, Statut="Relance en brouillon", Notes=f"Relance 1 en brouillon, à planifier le {quand:%d/%m} à 09:30.",
+                **{"Nb relances": 1, "Date envoi": AUJ - timedelta(days=10), "Dernière action": AUJ - timedelta(days=1)})
+        suivi.mettre_a_jour(tableau, messagerie(brouillons=[]), relancer=False)
+        l = ligne(tableau)
+        assert (l["Statut"], l["Nb relances"]) == ((MAIL, 0) if recree else ("Relance en brouillon", 1))
+
+    def test_planifiee_le_annee_la_plus_proche(self):
+        from suivi import envois
+        assert envois._planifiee_le("Relance 2 en brouillon, à planifier le 02/01 à 09:30.", date(2026, 12, 30)) == date(2027, 1, 2)
+        assert envois._planifiee_le("Relance 1 en brouillon, à planifier le 30/12 à 09:30.", date(2027, 1, 2)) == date(2026, 12, 30)
+        assert envois._planifiee_le("rien", date(2026, 12, 30)) is None and envois._planifiee_le(None) is None
+
     def test_brouillons_illisibles_rien_n_est_recree(self, tableau, messagerie, capsys):
         self.base(tableau)
         ol = messagerie(brouillons=[])

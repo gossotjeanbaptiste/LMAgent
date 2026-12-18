@@ -8,5 +8,7 @@ from tableau import MAIL  # noqa: F401  (lu par les fonctions du paquet)
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par suivi.envois.nom
 from ._envoi_constate import _envoi_constate  # noqa: E402,F401
+from ._planifiee_le import _planifiee_le  # noqa: E402,F401
+from ._trop_tot import _trop_tot  # noqa: E402,F401
 from ._brouillon_de_relance import _brouillon_de_relance  # noqa: E402,F401
 from .constater import constater  # noqa: E402,F401

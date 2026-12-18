@@ -7,6 +7,8 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## 2.1 — tous les métiers, tous les contrats
 
+- **2.1.8** (18/12/2026) — Relances : un brouillon de relance qui n'est plus visible n'est plus recréé avant le
+  lendemain du jour où il devait partir, pour éviter d'envoyer deux relances à la même entreprise.
 - **2.1.7** (18/12/2026) — Paramètres : dès qu'un réglage est modifié, le bouton « 💾 Enregistrer les réglages »
   reste en bas de l'écran avec « Modifications non enregistrées ».
 - **2.1.6** (18/12/2026) — Le rapport final pour l'école ne parle plus de la suite (projets, prochaines étapes,
