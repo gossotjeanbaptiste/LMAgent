@@ -54,15 +54,21 @@ class Suivi:
         classeur.en_texte(case)
 
     def add(self, **vals):
+        vals.setdefault("Contrat", ", ".join(classeur.contrats.choisis()))
         self.ws.append([vals.get(c, "") for c in sorted(self.h, key=self.h.get)])
         for case in self.ws[self.ws.max_row]:
             classeur.en_texte(case)
 
     def deja_vus(self):
         """Tout ce qui identifie une entreprise déjà présente : {nom: villes}, domaines mail, SIRET.
-        La ville permet d'avoir plusieurs établissements du même nom (adresses différentes)."""
+        La ville permet d'avoir plusieurs établissements du même nom (adresses différentes).
+        Seulement les lignes d'un des contrats cochés (vide = alternance, lignes d'avant la colonne) : une entreprise
+        peut être contactée une fois en alternance et une fois en CDI."""
         noms, domaines, sirets = {}, set(), set()
+        cherches = set(classeur.contrats.choisis())
         for r in self.rows():
+            if not cherches & {c.strip() for c in str(self.get(r, "Contrat") or classeur.contrats.ALTERNANCE).split(",")}:
+                continue
             n = classeur.norm(self.get(r, "Entreprise"))
             if n:
                 noms.setdefault(n, set()).add(classeur.cle_lieu(self.get(r, "Lieu")))

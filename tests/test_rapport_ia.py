@@ -50,6 +50,11 @@ def test_contexte_donne_toutes_les_infos():
     assert "Relances prévues" in c and "Profil de l'étudiant" in c and "Activité des routines" in c
 
 
+def test_contexte_final_sans_relances_a_faire():
+    c = rapport_contexte.contexte(rapport.generer({"jours": "30"}, LIGNES), final=True)
+    assert "Forgeval Dev : envoyée le" not in c and "Relances prévues" not in c and "à finaliser" not in c
+
+
 def test_contexte_plafonne_les_candidatures_envoyees():
     """Des centaines d'envois ne doivent pas dépasser la mémoire du modèle (refus 400 de la tour) : liste plafonnée."""
     beaucoup = [{"Entreprise": f"Forgeval Dev {i}", "Statut": "Candidaté (mail)", "Date envoi": AUJ - timedelta(days=i % 25)}
@@ -191,6 +196,7 @@ def test_rapport_final(modele_local):
     assert "Annexe" not in rapport_ia.lire(nom)                       # pas de liste ajoutée par le code
     consigne = modele_local["faux"].consignes[0]
     assert "Issue de la recherche" in consigne and "Activité des routines" not in consigne
-    assert "# Rapport final de recherche" in consigne and "envoyée le" in consigne   # toute la recherche (8 jours)
+    assert "# Rapport final de recherche" in consigne and "Forgeval Dev" in consigne   # toute la recherche (8 jours)
+    assert "envoyée le" not in consigne                                  # pas de liste des candidatures à relancer
     assert "Relances prévues" not in consigne and "à finaliser" not in consigne      # rien sur la suite
     assert "rien sur la suite" in rapport.consignes_ia.consignes("fin")[0]

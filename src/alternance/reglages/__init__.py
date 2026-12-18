@@ -33,7 +33,7 @@ MOTS_POSTES = ["develop", "informati", "logiciel", "software", "web", "data", "c
 NAF_ANNUAIRE = ["62.01Z", "62.02A", "62.02B", "62.03Z", "62.09Z", "58.21Z", "58.29A", "58.29B", "58.29C",
                 "63.11Z", "63.12Z"]
 NAF_ACCEPTES = ["62","63.11", "63.12", "58.2", "26.1", "26.2", "26.3", "26.4", "26.5", "46.51", "61"]
-CONTRATS = ["alternance", "stage", "CDD", "CDI"]
+CONTRATS = ["alternance", "stage", "CDD", "CDI", "intérim"]
 OUTLOOK_EXE = [r"C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE",
                r"C:\Program Files (x86)\Microsoft Office\root\Office16\OUTLOOK.EXE"]
 QUESTIONS = {

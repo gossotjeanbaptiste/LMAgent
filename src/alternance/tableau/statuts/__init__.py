@@ -2,7 +2,7 @@
 
 COLS = ["Date ajout", "Entreprise", "Poste", "Lieu", "Source", "Lien", "Contact", "Email", "Téléphone",
         "Statut", "Date envoi", "Dernière action", "Relance prévue", "Nb relances",
-        "Dernière réponse", "Notes"]
+        "Dernière réponse", "Notes", "Contrat"]
 COLS_A_CONTACTER = ["Entreprise", "Poste", "Lieu", "Contact", "Email", "Lien", "Infos", "Traité", "Site"]
 STATUTS = {  # statut -> couleur de fond
     "Brouillon": "FFF2CC", "Brouillon (adresse à trouver)": "FCE4D6",

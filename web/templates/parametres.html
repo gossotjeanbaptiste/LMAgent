@@ -68,6 +68,15 @@
       <textarea id="profil" class="zone" rows="18" spellcheck="true">{{ profil }}</textarea>
       <div class="actions"><button class="principal" onclick="enregistrerProfil()">💾 Enregistrer le profil</button></div>
     </div>
+    <div class="carte bloc-param" id="pli-profils">
+      <h3>Plusieurs recherches</h3>
+      <p class="doux">Un fichier avec ton profil, ce que tu ne veux pas dans tes mails et tes réglages (contrat, métiers, villes…),
+        pour passer d'une recherche à une autre (alternance, CDI…). Ta messagerie, tes mots de passe et ton tableau de suivi ne
+        changent pas ; le profil actuel est sauvegardé avant chaque import.</p>
+      <div class="actions"><a href="/api/profil/export" download><button>📤 Exporter ce profil</button></a></div>
+      <div class="choix-fichier"><input type="file" id="fichier-profil" accept=".json">
+        <button onclick="importerProfil(this)">📥 Importer un profil</button></div>
+    </div>
     <div class="carte bloc-param" id="pli-interdits">
       <h3>Ce que je ne veux pas dans mes mails</h3>
       <p class="doux">Une interdiction par ligne, ajoutée à la fin des consignes du modèle pour chaque candidature, relance et réponse

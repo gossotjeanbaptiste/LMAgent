@@ -10,7 +10,8 @@ MOTS = {
     "alternance": {"de": "d'alternance", "un": "une alternance", "en": "en alternance", "le": "l'alternance"},
     "stage": {"de": "de stage", "un": "un stage", "en": "en stage", "le": "le stage"},
     "CDD": {"de": "d'emploi en CDD", "un": "un CDD", "en": "en CDD", "le": "le poste"},
-    "CDI": {"de": "d'emploi en CDI", "un": "un CDI", "en": "en CDI", "le": "le poste"}}
+    "CDI": {"de": "d'emploi en CDI", "un": "un CDI", "en": "en CDI", "le": "le poste"},
+    "intérim": {"de": "de mission d'intérim", "un": "une mission d'intérim", "en": "en intérim", "le": "la mission"}}
 # avant les mots ci-dessus, dès que l'alternance n'est pas seule cochée
 AUTRES = [("spontanée – alternance", "spontanée – {contrat}"), ("Le CV et le calendrier d'alternance sont joints", "Le CV est joint")]
 EMPLOI = [("Un étudiant", "Une personne"), ("un étudiant", "une personne"), ("l'étudiant", "la personne")]   # CDD, CDI

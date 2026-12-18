@@ -269,3 +269,22 @@ def test_valeur_qui_commence_par_egal_reste_du_texte(tableau):
     for col in ("Poste", "Notes"):
         case = ligne[relu.h[col]]
         assert (case.value, case.data_type) == (piege, "s")
+
+
+# --- type de contrat : une entreprise peut être contactée une fois par contrat ----------------------
+def test_ligne_ajoutee_prend_les_contrats_coches(tableau, monkeypatch):
+    monkeypatch.setitem(commun.CFG, "contrat", ["CDD", "CDI"])
+    tableau.add(Entreprise="Pixelo")
+    assert tableau.get(next(tableau.rows()), "Contrat") == "CDD, CDI"
+
+
+@pytest.mark.parametrize("contrat_ligne, cherche, doublon", [
+    ("alternance", ["alternance"], True),
+    ("alternance", ["CDI"], False),                 # déjà contactée en alternance : possible en CDI
+    ("", ["alternance"], True),                     # ligne d'avant la colonne : alternance
+    ("", ["intérim"], False),
+    ("CDD, CDI", ["CDI", "intérim"], True)])
+def test_doublon_seulement_pour_le_meme_contrat(tableau, monkeypatch, contrat_ligne, cherche, doublon):
+    tableau.add(Entreprise="Pixelo", Email="rh@pixelo.fr", Contrat=contrat_ligne)
+    monkeypatch.setitem(commun.CFG, "contrat", cherche)
+    assert __import__("tableau").deja_contactee({"entreprise": "Pixelo", "email": "rh@pixelo.fr"}, *tableau.deja_vus()) is doublon

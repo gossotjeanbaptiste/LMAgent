@@ -5,6 +5,12 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## À venir (pas encore publié)
 
+## 2.2 — plusieurs recherches
+
+- **2.2.0** (18/12/2026) — Plusieurs recherches avec le même tableau : export et import d'un profil (profil, consignes,
+  réglages) dans Paramètres, colonne « Contrat » et une candidature possible par type de contrat (alternance, CDI…),
+  nouveau contrat « intérim » ; le rapport final ne liste plus les candidatures à relancer.
+
 ## 2.1 — tous les métiers, tous les contrats
 
 - **2.1.8** (18/12/2026) — Relances : un brouillon de relance qui n'est plus visible n'est plus recréé avant le

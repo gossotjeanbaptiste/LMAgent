@@ -41,6 +41,17 @@ async function enregistrerProfil() {
   const r = await poster("/api/profil", {texte: document.getElementById("profil").value});
   annoncer(r.message || (r.ok ? "Enregistré." : "Erreur"), !r.ok);
 }
+async function importerProfil(bouton) {   // « 📥 Importer un profil » (Mon profil)
+  const f = document.getElementById("fichier-profil").files[0];
+  if (!f) { annoncer("Choisis le fichier du profil.", true); return; }
+  if (!await demanderOuiNon("Remplacer ton profil et tes réglages par ceux de ce fichier ?",
+                            "Le profil actuel est sauvegardé avant ; ta messagerie et ton tableau ne changent pas.")) return;
+  const fd = new FormData();
+  fd.append("fichier", f);
+  const j = await poster("/api/profil/importer", fd, bouton);
+  annoncer(j.message, !j.ok);
+  if (j.ok) setTimeout(() => location.reload(), 1200);
+}
 async function changerMotDePasse() {
   const v = id => document.getElementById(id).value;
   const r = await poster("/api/mot_de_passe", {actuel: v("mdp-actuel"), nouveau: v("mdp-nouveau"), confirmation: v("mdp-confirmation")});

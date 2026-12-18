@@ -4,7 +4,7 @@ from rapport import contexte_ia
 
 def contexte(r, ecole=False, final=False):
     """Le bloc de données (texte) donné au modèle. ecole : sans le travail des routines automatiques ;
-    final : recherche terminée, ni relances prévues ni candidatures à finaliser."""
+    final : recherche terminée, ni candidatures sans réponse (à relancer), ni relances prévues, ni candidatures à finaliser."""
     import rapport
     t, lignes = r["t"], r.get("lignes") or []
     blocs = [f"Période du rapport : du {contexte_ia._d(r['debut'])} au {contexte_ia._d(r['fin'])} (rapport fait le {contexte_ia._d(r['genere'])}).",
@@ -17,7 +17,7 @@ def contexte(r, ecole=False, final=False):
                          f"{str(l.get('Dernière réponse') or '(pas de résumé)')[:contexte_ia.MAX_REPONSE]}")
     attente = sorted((l for l in lignes if l.get("Statut") in contexte_ia.EN_ATTENTE and l.get("Date envoi")),
                      key=lambda l: l["Date envoi"])
-    if attente:
+    if attente and not final:   # rapport final : pas de liste des candidatures à relancer
         blocs += ["", f"--- Candidatures toujours sans réponse ({len(attente)}, les plus anciennes d'abord) ---"]
         blocs += [f"- {l.get('Entreprise')} : envoyée le {contexte_ia._d(l['Date envoi'])}, {l.get('Statut')}, "
                   f"{l.get('Nb relances') or 0} relance(s)" for l in attente[:contexte_ia.MAX_LIGNES]]

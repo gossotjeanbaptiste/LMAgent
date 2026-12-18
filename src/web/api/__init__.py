@@ -32,6 +32,8 @@ from .extension import extension  # noqa: E402,F401
 from .ecartee import ecartee  # noqa: E402,F401
 from .signature import signature  # noqa: E402,F401
 from .profil import profil  # noqa: E402,F401
+from .exporter_profil import exporter_profil  # noqa: E402,F401
+from .importer_profil import importer_profil  # noqa: E402,F401
 from .interdits import interdits  # noqa: E402,F401
 from .enregistrer_reglages import enregistrer_reglages  # noqa: E402,F401
 from .choisir_metiers import choisir_metiers  # noqa: E402,F401
