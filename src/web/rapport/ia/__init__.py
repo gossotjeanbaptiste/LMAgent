@@ -2,14 +2,14 @@
 « pour moi » ou « pour l'école » (consignes dans rapport/consignes_ia ; annexe de l'école écrite par le code).
 
 Rédigé en arrière-plan (la page suit l'avancement par /api/rapport/etat), enregistré dans le dossier
-personnel « rapports » (rapport_AAAA-MM-JJ_HHMM.md, ou …_ecole.md), puis le modèle est déchargé.
+personnel « rapports » (rapport_AAAA-MM-JJ_HHMM.md, ou …_ecole.md, …_fin.md), puis le modèle est déchargé.
 """
 import re
 import threading  # noqa: F401  (lu par les fonctions du paquet)
 
 
 ETAT = {"etat": "inactif", "message": "", "fichier": ""}   # inactif | en cours | fini | erreur
-NOM = re.compile(r"^rapport_(\d{4})-(\d\d)-(\d\d)_(\d\d)(\d\d)(?:_(ecole))?\.md$")
+NOM = re.compile(r"^rapport_(\d{4})-(\d\d)-(\d\d)_(\d\d)(\d\d)(?:_(ecole|fin))?\.md$")
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par rapport.ia.nom
 from .dossier import dossier  # noqa: E402,F401

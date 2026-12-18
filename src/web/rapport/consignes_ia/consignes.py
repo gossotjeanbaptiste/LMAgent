@@ -4,8 +4,8 @@ from rapport import consignes_ia
 
 
 def consignes(type_):
-    c = consignes_ia.ECOLE if type_ == "ecole" else consignes_ia.MOI
-    cle = "ecole" if type_ == "ecole" else "moi"
+    cle = type_ if type_ in consignes_ia.TYPES else "moi"
+    c = {"moi": consignes_ia.MOI, "ecole": consignes_ia.ECOLE, "fin": consignes_ia.FIN}[cle]
     defaut = reglages.RAPPORT[cle]
     texte = (reglages.valeur(f"rapport.consignes_{cle}") or "").strip() or defaut
     if texte == defaut:          # texte d'origine : adapté au contrat ; celui de l'utilisateur, jamais

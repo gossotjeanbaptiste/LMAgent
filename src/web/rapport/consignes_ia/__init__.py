@@ -2,10 +2,11 @@
 Paramètres : reglages.RAPPORT, réglages rapport.consignes_moi / rapport.consignes_ecole) :
 - « moi » : point d'étape pour l'étudiant (ce qui marche, ce qui bloque, conseils) ;
 - « ecole » : rapport formel à remettre à l'école (démarches, résultats, suite), écrit à la première personne,
-  suivi d'une annexe « Entreprises contactées » construite par le code (jamais par le modèle : rien d'inventé).
+  suivi d'une annexe « Entreprises contactées » construite par le code (jamais par le modèle : rien d'inventé) ;
+- « fin » : bilan de toute la recherche, à la première personne, avec la même annexe.
 """
 
-TYPES = {"moi": "pour moi", "ecole": "pour l'école"}
+TYPES = {"moi": "pour moi", "ecole": "pour l'école", "fin": "final de fin de recherche"}
 
 _REGLES = """Règles :
 - reprends les chiffres EXACTS ; ne confonds pas les chiffres de la période avec ceux de tout le tableau ;
@@ -22,6 +23,12 @@ ECOLE = {
     "systeme": ("Tu aides un étudiant à rédiger le rapport de sa recherche d'alternance destiné à son école "
                 "(responsable de formation, chargé des relations entreprises). Tu écris en français, à la première "
                 "personne (« j'ai contacté… »), dans un registre professionnel, sobre et factuel."),
+}
+
+FIN = {
+    "systeme": ("Tu aides un étudiant à rédiger le rapport final de sa recherche d'alternance, une fois celle-ci "
+                "terminée : un bilan de toute la recherche, à garder ou à remettre à son école. Tu écris en français, "
+                "à la première personne (« j'ai contacté… »), dans un registre professionnel, sobre et factuel."),
 }
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par rapport.consignes_ia.nom

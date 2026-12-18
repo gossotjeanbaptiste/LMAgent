@@ -180,3 +180,16 @@ def test_consignes_gardent_leurs_lignes():
     import reglages_web
     r = reglages.PAR_CHEMIN[(reglages.A, "rapport.consignes_moi")]
     assert reglages_web._convertir(r, "## A\r\n## B\r\n", None) == "## A\n## B"
+
+
+def test_rapport_final(modele_local):
+    """Toute la recherche, même si la page demande 7 jours ; annexe écrite par le code ; nom en …_fin.md."""
+    modele_local["faux"].reponses_texte = ["## Synthèse\nRecherche terminée."]
+    ok, _ = rapport_ia.lancer({"jours": "7"}, LIGNES, type_="fin")
+    nom = rapport_ia.ETAT["fichier"]
+    assert ok and nom.endswith("_fin.md") and rapport_ia.decrire(nom)["type"] == "fin"
+    assert "final de fin de recherche" in rapport_ia.decrire(nom)["libelle"]
+    texte = rapport_ia.lire(nom)
+    assert "## Annexe : entreprises contactées" in texte and "**Forgeval Dev**" in texte   # envoyée il y a 8 jours
+    consigne = modele_local["faux"].consignes[0]
+    assert "Issue de la recherche" in consigne and "Activité des routines" not in consigne

@@ -79,6 +79,22 @@ Contenu attendu (consignes pour toi, à ne JAMAIS recopier dans le rapport) :
 - Analyse : ce que montrent ces résultats, sans te dévaloriser ni exagérer.
 - Suite de ma recherche : ce que je vais faire dans les prochaines semaines (relances, nouvelles candidatures…).
 Pas de conseils, pas de liste d'entreprises : la liste détaillée est ajoutée en annexe automatiquement.""",
+    "fin": _TITRE + """## Synthèse
+## Démarches réalisées
+## Résultats obtenus
+## Issue de la recherche
+## Ce que j'en retiens
+
+Contenu attendu (consignes pour toi, à ne JAMAIS recopier dans le rapport) :
+- Synthèse : en quelques phrases, le poste recherché, la durée de la recherche (de la première à la dernière
+  candidature) et son issue.
+- Démarches réalisées : nombre total de candidatures, canaux utilisés, sources des entreprises, relances effectuées.
+  Ne parle pas des outils ni de l'automatisation.
+- Résultats obtenus : réponses reçues, entretiens, refus, taux de réponse, candidatures restées sans réponse.
+- Issue de la recherche : d'après les statuts du tableau seulement (réponse positive, entretien…) ; si rien ne
+  l'indique, écris que l'issue n'est pas renseignée dans le tableau, sans la deviner.
+- Ce que j'en retiens : ce qui a le mieux marché, ce que je ferais autrement, sans te dévaloriser ni exagérer.
+Pas de liste d'entreprises : la liste détaillée est ajoutée en annexe automatiquement.""",
 }
 
 
@@ -132,6 +148,9 @@ REGLAGES = [
     _r("Rapport rédigé par le modèle", A, "rapport.consignes_ecole", "Consignes du rapport « pour l'école »", "texte_long",
        RAPPORT["ecole"], "Parties et contenu attendus. Vide : consignes d'origine. L'annexe des entreprises "
        "contactées reste ajoutée par LMAgent, d'après le tableau."),
+    _r("Rapport rédigé par le modèle", A, "rapport.consignes_fin", "Consignes du rapport final de fin de recherche",
+       "texte_long", RAPPORT["fin"], "Parties et contenu attendus. Vide : consignes d'origine. Ce rapport couvre "
+       "toute la recherche ; l'annexe des entreprises contactées reste ajoutée par LMAgent, d'après le tableau."),
     # --- fichiers
     _r("Fichiers", A, "tableau_suivi", "Tableau de suivi (chemin)", "texte", "",
        "Vide = suivi_alternance.xlsx dans le dossier de données (créé automatiquement)."),

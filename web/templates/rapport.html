@@ -77,6 +77,7 @@
   <div class="actions">
     <button class="principal" id="bouton-ia" onclick="redigerIA('moi')" title="Point d'étape pour toi : ce qui marche, ce qui bloque, prochaines étapes, conseils">🧠 Rédiger pour moi</button>
     <button class="principal" id="bouton-ecole" {% if not contrat_etudiant %}style="display:none"{% endif %} onclick="redigerIA('ecole')" title="Rapport formel pour ton école (démarches, résultats, suite), avec en annexe la liste des entreprises contactées sur la période">🎓 Rédiger pour l'école</button>
+    <button class="principal" id="bouton-fin" onclick="redigerIA('fin')" title="Bilan de toute ta recherche, une fois terminée (démarches, résultats, issue, ce que tu en retiens), avec en annexe toutes les entreprises contactées ; ne tient pas compte de la période choisie">🏁 Rapport final</button>
     {% if enregistres %}
     <span class="separateur"></span>
     <select onchange="choisirIA(this.value)" title="Rapports déjà rédigés">
@@ -88,7 +89,7 @@
     <a href="/rapport/imprimer?ia={{ ia|urlencode }}" target="_blank" rel="noopener"><button title="Ouvre le rapport seul, prêt à imprimer ou à enregistrer en PDF (« Enregistrer au format PDF »)">🖨️ Imprimer / PDF</button></a>
     {% endif %}
   </div>
-  <p class="doux" style="font-size:13px">Sur la période choisie ci-dessus. Le modèle local (la tour, sinon ce PC) écrit à partir de ces chiffres,
+  <p class="doux" style="font-size:13px">Sur la période choisie ci-dessus (le rapport final, lui, couvre toute la recherche). Le modèle local (la tour, sinon ce PC) écrit à partir de ces chiffres,
     du contenu des réponses et de ton profil ; tout reste chez toi, le modèle est déchargé ensuite.</p>
   <p id="etat-ia" class="doux"></p>
   <div id="squelette-ia" class="squelette-texte" hidden><span class="os titre"></span><span class="os long"></span><span class="os"></span><span class="os long"></span><span class="os court"></span></div>
@@ -114,7 +115,7 @@ async function redigerIA(type) {
   if (r.ok) suivreIA();
 }
 async function suivreIA() {   // la page se recharge sur le nouveau rapport quand le modèle a fini
-  const boutons = [document.getElementById("bouton-ia"), document.getElementById("bouton-ecole")];
+  const boutons = [document.getElementById("bouton-ia"), document.getElementById("bouton-ecole"), document.getElementById("bouton-fin")];
   const etat = document.getElementById("etat-ia");
   const squelette = document.getElementById("squelette-ia"), carte = etat.closest(".carte");
   const travaille = oui => { squelette.hidden = !oui; carte.classList.toggle("travaille", oui); };   // la rédaction se voit

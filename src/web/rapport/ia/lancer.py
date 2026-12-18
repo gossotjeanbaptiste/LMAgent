@@ -4,7 +4,8 @@ from rapport import ia
 
 
 def lancer(args, lignes=None, type_="moi"):
-    """Lance la rédaction en arrière-plan pour la période demandée ; type_ : "moi" ou "ecole". Renvoie (ok, message)."""
+    """Lance la rédaction en arrière-plan pour la période demandée ; type_ : "moi", "ecole" ou "fin"
+    (toute la recherche, quelle que soit la période de la page). Renvoie (ok, message)."""
     if type_ not in rapport.consignes_ia.TYPES:
         return False, "Type de rapport inconnu."
     import redaction
@@ -13,7 +14,7 @@ def lancer(args, lignes=None, type_="moi"):
     if not redaction.VERROU.acquire(blocking=False):
         return False, "Le modèle est déjà en train d'écrire : attends qu'il ait fini."
     try:
-        r = rapport.generer(args, lignes)
+        r = rapport.generer({"jours": "0"} if type_ == "fin" else args, lignes)
     except Exception as e:
         redaction.VERROU.release()
         return False, f"Lecture du tableau impossible : {e}"

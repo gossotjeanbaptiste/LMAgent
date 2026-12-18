@@ -6,7 +6,7 @@ from rapport import api
 
 @api.api_rapport.post("/rediger")
 def rediger():
-    """Lance la rédaction en arrière-plan pour la période {jours} ou {du, au} de la page ; {type} : moi / ecole."""
+    """Lance la rédaction en arrière-plan pour la période {jours} ou {du, au} de la page ; {type} : moi / ecole / fin."""
     d = request.get_json(force=True, silent=True) or {}
     ok, message = rapport.ia.lancer({k: d.get(k) for k in ("jours", "du", "au") if d.get(k)},
                                     type_=str(d.get("type") or "moi"))
