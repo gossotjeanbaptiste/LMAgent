@@ -17,6 +17,7 @@ def demarrer(url, image, journal=print):
     menu = pystray.Menu(
         pystray.MenuItem("Ouvrir LMAgent", lambda: icone_tache.webbrowser.open(url), default=True),
         pystray.MenuItem("Mot de passe oublié…", lambda: a_part(lambda: icone_tache.reinitialiser_acces(url))),
+        pystray.MenuItem("Redémarrer LMAgent", lambda: a_part(icone_tache.redemarrer)),
         pystray.MenuItem("Quitter LMAgent", lambda: a_part(lambda: icone_tache.quitter(par_l_utilisateur=True))),
     )
     icone = pystray.Icon("LMAgent", Image.open(image), "LMAgent", menu)

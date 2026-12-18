@@ -20,7 +20,7 @@ nav a { color: var(--doux); text-decoration: none; padding: 6px 10px; border-rad
 nav button { white-space: nowrap; flex: none; }
 nav a.actif { background: var(--accent-fond); color: var(--accent); }
 nav a:hover { color: var(--accent); }   /* fond du survol : voile en opacité, plus bas (Effets) */
-nav .quitter { margin-left: auto; color: var(--erreur); border-color: var(--erreur); background: transparent; }
+nav .quitter { color: var(--erreur); border-color: var(--erreur); background: transparent; }
 nav .quitter:hover { background: var(--erreur); color: var(--carte); }
 main { margin: 0 auto; padding: 20px 28px; }   /* toutes les pages : toute la largeur de la fenêtre */
 main.etroit { max-width: 1200px; }   /* pages de connexion, assistant */
@@ -94,15 +94,17 @@ a { color: var(--accent); }
 .choix-metiers input { width: auto; margin: 0; }   /* pas la pleine largeur de « .champ input » */
 .page-connexion { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
 .connexion { width: 100%; max-width: 380px; }
-.connexion .oublie { margin-top: 14px; font-size: 13px; }
-.connexion .oublie summary { cursor: pointer; }
+.connexion .oublie, .bloc-param .oublie { margin-top: 14px; font-size: 13px; }
+.connexion .oublie summary, .bloc-param .oublie summary { cursor: pointer; }
 .connexion h1 { display: flex; justify-content: center; margin: 4px 0 12px; }
 .erreur-texte { color: var(--erreur); min-height: 1.2em; margin: 6px 0; }
 nav .utilisateur { margin-left: auto; align-self: center; color: var(--doux); padding: 0 8px; max-width: 160px;
                    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 nav .deconnexion { margin-left: auto; background: transparent; }
 nav .utilisateur + .deconnexion { margin-left: 0; }
-nav .deconnexion + .quitter { margin-left: 6px; }
+nav .deconnexion + .redemarrer { margin-left: 6px; }
+nav .redemarrer { margin-left: auto; background: transparent; }
+nav .utilisateur ~ .redemarrer, nav .redemarrer + .quitter { margin-left: 6px; }
 .assistant { width: 100%; max-width: 560px; }
 .assistant h1 { display: flex; justify-content: center; margin: 4px 0 4px; }
 /* le h1 n'est que le logo : le titre de l'étape prend la taille d'un h1, le sous-titre celle des h3 de Paramètres */

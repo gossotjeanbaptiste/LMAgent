@@ -61,6 +61,16 @@ def test_commande_relance(monkeypatch):
     assert "'\"" + r"C:\Mes Projets\lm agent\lmagent.py" + "\"'" in script and "-WindowStyle Hidden" in script
 
 
+def test_commande_relance_version_installee(monkeypatch):
+    monkeypatch.setattr(maj_code.sys, "frozen", True, raising=False)
+    monkeypatch.setattr(maj_code.sys, "executable", r"C:\Programmes\LMAgent\LMAgent.exe")
+    monkeypatch.setattr(maj_code.sys, "argv", [r"C:\Programmes\LMAgent\LMAgent.exe"])
+    script = maj_code.commande_relance(pid=4242)[-1]
+    assert "Start-Process 'C:\\Programmes\\LMAgent\\LMAgent.exe' -WorkingDirectory" in script   # l'exe ne se reçoit pas lui-même
+    monkeypatch.setattr(maj_code.sys, "argv", ["LMAgent.exe", "--essai"])
+    assert "-ArgumentList '\"--essai\"'" in maj_code.commande_relance(pid=4242)[-1]
+
+
 def test_bouton_refuse_pendant_une_routine(client, monkeypatch):
     import routines
     monkeypatch.setattr(mise_a_jour.emplacements, "INSTALLEE", False)

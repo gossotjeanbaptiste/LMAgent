@@ -7,6 +7,9 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## 2.2 — plusieurs recherches
 
+- **2.2.1** (18/12/2026) — Bouton « 🔄 Redémarrer » dans l'interface et dans le menu de l'icône près de l'horloge,
+  avec un message qui confirme le redémarrage ; les alertes emploi ne gardent que les offres de tes métiers ;
+  « Mot de passe oublié ? » expliqué dans les Paramètres.
 - **2.2.0** (18/12/2026) — Plusieurs recherches avec le même tableau : export et import d'un profil (profil, consignes,
   réglages) dans Paramètres, colonne « Contrat » et une candidature possible par type de contrat (alternance, CDI…),
   nouveau contrat « intérim » ; le rapport final ne liste plus les candidatures à relancer.

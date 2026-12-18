@@ -44,6 +44,7 @@ else { sessionStorage.setItem("lmagent-intro", "1"); document.documentElement.cl
   <a href="/faq" class="{{ 'actif' if page == 'faq' }}" title="Questions fréquentes">FAQ</a>
   <a href="/parametres" class="{{ 'actif' if page == 'parametres' }}">Paramètres</a>
   {% if connecte %}<span class="utilisateur" title="Compte connecté">👤 {{ connecte }}</span><button class="deconnexion" onclick="deconnecter()" title="Se déconnecter ({{ connecte }})">Se déconnecter</button>{% endif %}
+  <button class="redemarrer" onclick="redemarrer()" title="Fermer puis relancer LMAgent (prend les modifications du code et des réglages)">🔄 Redémarrer</button>
   <button class="quitter" onclick="quitter()" title="Arrêter l'interface">⏻ Quitter</button>
 </nav>
 <script>{% include "_onglet.js" %}</script>   {# en ligne : avant le premier affichage, sans téléchargement ni blocage #}

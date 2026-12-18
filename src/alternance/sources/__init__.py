@@ -2,6 +2,7 @@
 import re
 import urllib.request  # noqa: F401  (lu par les fonctions du paquet)
 import boucle  # noqa: F401  (lu par les fonctions du paquet)
+import metiers  # noqa: F401  (lu par les fonctions du paquet)
 import reglages
 from commun import CFG  # noqa: F401  (lu par les fonctions du paquet)
 from commun import say  # noqa: F401  (lu par les fonctions du paquet)
@@ -29,6 +30,7 @@ TAILLE_ALERTE = 6000   # caractères donnés au modèle, une fois les liens reti
 from .depuis_a_contacter import depuis_a_contacter  # noqa: E402,F401
 from ._site_de_l_alerte import _site_de_l_alerte  # noqa: E402,F401
 from ._texte_alerte import _texte_alerte  # noqa: E402,F401
+from ._consigne_alerte import _consigne_alerte  # noqa: E402,F401
 from .depuis_alertes import depuis_alertes  # noqa: E402,F401
 from ._sans_accents import _sans_accents  # noqa: E402,F401
 from ._distance_km import _distance_km  # noqa: E402,F401

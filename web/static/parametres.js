@@ -29,14 +29,6 @@ async function verifierMaj() {
   annoncer(r.message || "Erreur", !r.ok);
   if (r.redemarrage) attendreRedemarrage(Date.now());
 }
-async function attendreRedemarrage(debut) {   // la page se recharge quand l'interface relancée répond
-  await new Promise(ok => setTimeout(ok, 4000));
-  while (Date.now() - debut < 180000) {
-    try { if ((await fetch("/parametres", {cache: "no-store"})).ok) { location.reload(); return; } } catch (e) {}
-    await new Promise(ok => setTimeout(ok, 1500));
-  }
-  annoncer("L'interface ne répond pas : relance LMAgent toi-même.", true);
-}
 async function enregistrerProfil() {
   const r = await poster("/api/profil", {texte: document.getElementById("profil").value});
   annoncer(r.message || (r.ok ? "Enregistré." : "Erreur"), !r.ok);

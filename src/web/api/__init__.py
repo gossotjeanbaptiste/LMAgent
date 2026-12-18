@@ -40,6 +40,7 @@ from .choisir_metiers import choisir_metiers  # noqa: E402,F401
 from .mise_a_jour_maintenant import mise_a_jour_maintenant  # noqa: E402,F401
 from .etat_mise_a_jour import etat_mise_a_jour  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401
+from .redemarrer import redemarrer  # noqa: E402,F401
 from .arret import arret  # noqa: E402,F401
 from .veille_proposee import veille_proposee  # noqa: E402,F401
 from .maj_tour_en_attente import maj_tour_en_attente  # noqa: E402,F401

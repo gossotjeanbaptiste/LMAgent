@@ -177,6 +177,15 @@ class TestDepuisAlertes:
         assert o[0]["lien"] == "Alerte LinkedIn du 10/11"
         assert len(faux_modele.consignes) == 1
 
+    def test_seulement_les_metiers_choisis(self, cfg, faux_modele, messagerie):
+        faux_modele.reponses_json = [[]]
+        sources.depuis_alertes(messagerie(recus=[alerte("donotreply@jobalert.indeed.com")]))
+        assert "ces métiers : Informatique ;" in faux_modele.consignes[0]
+        cfg["metiers"] = ["informatique", "communication"]
+        faux_modele.reponses_json = [[]]
+        sources.depuis_alertes(messagerie(recus=[alerte("donotreply@jobalert.indeed.com", "autre")]))
+        assert "Informatique, Marketing et communication ;" in faux_modele.consignes[1]
+
     def test_inactif(self, cfg, messagerie):
         cfg["alertes_linkedin"] = {"actif": False}
         assert sources.depuis_alertes(messagerie()) == []

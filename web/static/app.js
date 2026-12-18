@@ -89,6 +89,32 @@ const demanderOuiNon = (question, detail) => fenetre(question, detail);
 const informer = (question, detail) => fenetre(question, detail, { oui: "OK", non: null });
 const demanderTexte = (question, detail, valeur = "") => fenetre(question, detail, { oui: "Valider", non: "Annuler", champ: valeur });
 
+async function redemarrer() {   // bouton « 🔄 Redémarrer » : l'interface se ferme, se relance, puis la page se recharge
+  if (!await demanderOuiNon("Redémarrer LMAgent ?", "L'interface se ferme puis se relance toute seule ; cette page se "
+      + "recharge ensuite. Une routine en cours continue.")) return;
+  const r = await poster("/api/redemarrer", {});
+  annoncer(r.message || "Erreur", !r.ok);
+  if (r.ok) attendreRedemarrage(Date.now());
+}
+async function attendreRedemarrage(debut) {   // la page se recharge quand l'interface relancée répond
+  await new Promise(ok => setTimeout(ok, 4000));
+  while (Date.now() - debut < 180000) {
+    try {
+      if ((await fetch(location.pathname, {cache: "no-store"})).ok) {
+        sessionStorage.setItem("lmagent-redemarre", "1");     // annoncé par la page rechargée
+        location.reload(); return;
+      }
+    } catch (e) {}
+    await new Promise(ok => setTimeout(ok, 1500));
+  }
+  annoncer("❌ LMAgent n'a pas redémarré : relance-le toi-même.", true);
+}
+window.addEventListener("load", () => {     // page rechargée après un redémarrage : l'annoncer
+  if (sessionStorage.getItem("lmagent-redemarre")) {
+    sessionStorage.removeItem("lmagent-redemarre");
+    annoncer("✅ LMAgent a redémarré.");
+  }
+});
 async function quitter() {
   let enCours = false;
   try { enCours = (await (await fetch("/api/routine")).json()).en_cours; } catch (e) {}

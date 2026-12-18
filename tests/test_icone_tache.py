@@ -61,7 +61,7 @@ def test_menu_ouvrir_et_quitter(faux_pystray, monkeypatch):
     icone = icone_tache.demarrer("http://127.0.0.1:8765", LOGO)
     assert icone is icone_tache.ICONE["objet"] and faux_pystray["run"] == 1
     assert faux_pystray["titre"] == "LMAgent"
-    ouvrir, _, quitter = faux_pystray["menu"]
+    ouvrir, quitter = faux_pystray["menu"][0], faux_pystray["menu"][-1]
     assert ouvrir.default and "Ouvrir" in ouvrir.texte and "Quitter" in quitter.texte
     ouvrir.action()
     assert ouverts == ["http://127.0.0.1:8765"]
@@ -92,15 +92,25 @@ def test_fenetres_du_menu_dans_un_fil_a_part(faux_pystray, monkeypatch):
     faits, fils = [], []
     monkeypatch.setattr(icone_tache, "reinitialiser_acces", lambda url: faits.append(url))
     monkeypatch.setattr(icone_tache, "quitter", lambda **k: faits.append(k))
+    monkeypatch.setattr(icone_tache, "redemarrer", lambda: faits.append("redémarrage"))
     icone_tache.demarrer("http://x", LOGO)
     monkeypatch.setattr(icone_tache.threading, "Thread", lambda target, daemon: types.SimpleNamespace(
         start=lambda: fils.append(target)))
     for option in faux_pystray["menu"][1:]:
         option.action()
-    assert not faits and len(fils) == 2                  # rien dans le fil de l'icône
+    assert not faits and len(fils) == 3                  # rien dans le fil de l'icône
     for fil in fils:
         fil()
-    assert faits == ["http://x", {"par_l_utilisateur": True}]
+    assert faits == ["http://x", "redémarrage", {"par_l_utilisateur": True}]
+
+
+def test_redemarrer_depuis_l_icone(monkeypatch):
+    import maj_code
+    faits = []
+    monkeypatch.setattr(maj_code, "lancer_relance", lambda: faits.append("relance"))
+    monkeypatch.setattr(icone_tache, "quitter", lambda **k: faits.append(k))
+    icone_tache.redemarrer()
+    assert faits == ["relance", {}]                      # relance préparée, puis fermeture sans question sur la tour
 
 
 def test_sans_pystray(monkeypatch):
@@ -116,6 +126,16 @@ def test_arreter_sans_icone_et_deux_fois(faux_pystray):
     icone_tache.arreter()
     icone_tache.arreter()
     assert faux_pystray["stop"] == 1
+
+
+def test_redemarrer_relance_puis_quitte(client, faux_pystray, monkeypatch):
+    import maj_code
+    lances, relances = [], []
+    monkeypatch.setattr(maj_code, "lancer_relance", lambda: relances.append(1))
+    monkeypatch.setattr("api.threading.Timer", lambda d, f, kwargs=None: types.SimpleNamespace(
+        start=lambda: lances.append((f, kwargs))))
+    assert client.post("/api/redemarrer", json={}).get_json()["ok"]
+    assert relances == [1] and lances == [(icone_tache.quitter, None)]    # ni veille ni extinction de la tour
 
 
 def test_quitter_depuis_l_interface_retire_l_icone(client, faux_pystray, monkeypatch):

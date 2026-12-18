@@ -132,6 +132,11 @@
         <label class="champ">Confirme le nouveau mot de passe <input type="password" id="mdp-confirmation" autocomplete="new-password"></label>
       </div>
       <div class="actions"><button class="principal" onclick="changerMotDePasse()">🔒 Changer le mot de passe</button></div>
+      {# remise à zéro seulement par l'icône (session Windows exigée), jamais par une route web #}
+      <details class="oublie doux"><summary>Mot de passe oublié ?</summary>
+        <p>Clic droit sur l'icône LMAgent près de l'horloge (flèche ^ si elle est cachée), puis
+          <b>Mot de passe oublié…</b> : tu choisiras un nouvel identifiant et un nouveau mot de passe.
+          Ton tableau et tes réglages ne changent pas.</p></details>
     </div>
     {{ groupes(cat) }}
     {% else %}

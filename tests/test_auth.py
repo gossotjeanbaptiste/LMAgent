@@ -108,7 +108,7 @@ class TestAccesSansConnexion:
         assert anonyme.get("/suivi").headers["Location"].endswith("/connexion?suite=/suivi")
 
     @pytest.mark.parametrize("url", ["/api/statut", "/api/reglages", "/api/interdits", "/api/routine/relances",
-                                     "/api/quitter", "/api/mot_de_passe"])
+                                     "/api/quitter", "/api/redemarrer", "/api/mot_de_passe"])
     def test_actions_refusees(self, anonyme, url):
         r = anonyme.post(url, json={})
         assert r.status_code == 401 and r.get_json()["connexion"] is True

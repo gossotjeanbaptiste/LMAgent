@@ -9,6 +9,7 @@ ICONE = {"objet": None}
 from .demarrer import demarrer  # noqa: E402,F401
 from .arreter import arreter  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401
+from .redemarrer import redemarrer  # noqa: E402,F401
 from .notifier import notifier  # noqa: E402,F401
 from ._confirmer import _confirmer  # noqa: E402,F401
 from .reinitialiser_acces import reinitialiser_acces  # noqa: E402,F401

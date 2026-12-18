@@ -16,13 +16,7 @@ def depuis_alertes(ol):
             continue
         lus.add(texte)
         try:
-            offres = sources.llm_json(
-                f"Voici un mail d'alerte emploi {site}. Extrais les offres d'emploi situées en France, une seule fois "
-                "chacune. Ignore une offre dont le titre annonce un travail à l'étranger (pays ou ville, relocalisation), "
-                "même si son lieu indiqué est en France. « entreprise » est le nom écrit avec l'offre, jamais deviné : ignore une offre sans "
-                "entreprise. Aucune offre : [].\n"
-                '[{"entreprise": "", "poste": "", "lieu": ""}]\n---\n'
-                f"Sujet : {m.get('sujet') or ''}\n{texte}")
+            offres = sources.llm_json(sources._consigne_alerte(site, m.get("sujet"), texte))
             for o in offres:
                 if o.get("entreprise"):
                     out.append({**o, "contact": "", "email": "", "infos": "",
