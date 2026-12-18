@@ -7,6 +7,8 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## 2.1 — tous les métiers, tous les contrats
 
+- **2.1.7** (18/12/2026) — Paramètres : dès qu'un réglage est modifié, le bouton « 💾 Enregistrer les réglages »
+  reste en bas de l'écran avec « Modifications non enregistrées ».
 - **2.1.6** (18/12/2026) — Le rapport final pour l'école ne parle plus de la suite (projets, prochaines étapes,
   relances à venir) : la recherche est terminée.
 - **2.1.5** (18/12/2026) — Le rapport final devient « Rapport final pour l'école ». Les rapports n'ajoutent plus en

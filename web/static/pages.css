@@ -146,6 +146,12 @@ button.discret:hover { color: var(--erreur); border-color: var(--erreur); }
 .titre-panneau { font-size: 20px; margin: 0 0 12px; }
 .groupe-param h3, .bloc-param h3 { margin: 0 0 8px; font-size: 16px; }
 .groupe-param .champ { margin: 12px 0; }
+/* réglage modifié, pas encore enregistré : bouton gardé en bas de l'écran, avec un rappel */
+.barre-reglages { align-items: center; }
+.barre-reglages .non-enregistre { display: none; color: var(--doux); font-size: 13px; }
+.barre-reglages.a-enregistrer { position: sticky; bottom: 12px; z-index: 2; padding: 10px 12px; border-radius: 12px;
+  background: var(--carte); border: 1px solid var(--bord); box-shadow: 0 4px 18px rgb(0 0 0 / .18); }
+.barre-reglages.a-enregistrer .non-enregistre { display: inline; }
 .groupe-param .champ > label { display: block; margin-bottom: 3px; }
 .groupe-param .champ input[type=text], .groupe-param .champ input[type=password] { width: 100%; }   /* chemins longs visibles */
 .groupe-param .champ input.court { max-width: 160px; }

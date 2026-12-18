@@ -55,6 +55,7 @@ async function enregistrerReglages() {
   }
   const r = await poster("/api/reglages", {valeurs});
   annoncer(r.message || (r.ok ? "Enregistré." : "Erreur"), !r.ok);
+  if (r.ok) marquerReglages(false);
   if (r.ok) for (const el of document.querySelectorAll('[data-type="secret"]')) el.value = "";
   const lumieres = document.querySelector('[data-cle$="interface.formes_lumiere"]');   // formes de lumière : tout de suite
   const bougent = document.querySelector('[data-cle$="interface.lumieres_animees"]');
@@ -68,6 +69,13 @@ async function enregistrerReglages() {
     else delete document.documentElement.dataset.theme;
   }
 }
+// réglage modifié : la barre d'enregistrement reste en bas de l'écran (sinon, sous de longues consignes, on ne la voit
+// pas et la modification se perd en quittant la page)
+function marquerReglages(oui) {
+  document.querySelectorAll(".barre-reglages").forEach(b => b.classList.toggle("a-enregistrer", oui));
+}
+for (const t of ["input", "change"])
+  document.querySelectorAll(".panneaux [data-cle]").forEach(el => el.addEventListener(t, () => marquerReglages(true)));
 async function enregistrerMetiers() {
   const metiers = [...document.querySelectorAll('[name="metier"]:checked')].map(c => c.value);
   if (!await demanderOuiNon("Changer de métiers ?", "Les codes ROME et NAF et les mots des postes sont remplacés par ceux de "

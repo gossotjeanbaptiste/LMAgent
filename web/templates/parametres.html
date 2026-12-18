@@ -45,7 +45,7 @@
   {% for c in champs_groupe %}{{ champ(c) }}{% endfor %}
 </div>
 {% endfor %}
-{% if cat.groupes %}<div class="actions"><button class="principal" onclick="enregistrerReglages()">💾 Enregistrer les réglages</button></div>{% endif %}
+{% if cat.groupes %}<div class="actions barre-reglages"><button class="principal" onclick="enregistrerReglages()">💾 Enregistrer les réglages</button><span class="non-enregistre">Modifications non enregistrées</span></div>{% endif %}
 {% endmacro %}
 {% block contenu %}
 <div class="titre-page">
