@@ -2,9 +2,9 @@ import metiers
 from rapport import contexte_ia
 
 
-def contexte(r, ecole=False):
-    """Le bloc de données (texte) donné au modèle. ecole : rapport pour l'école, sans le travail des routines
-    automatiques (ni outils, ni machines, ni problèmes techniques)."""
+def contexte(r, ecole=False, final=False):
+    """Le bloc de données (texte) donné au modèle. ecole : sans le travail des routines automatiques ;
+    final : recherche terminée, ni relances prévues ni candidatures à finaliser."""
     import rapport
     t, lignes = r["t"], r.get("lignes") or []
     blocs = [f"Période du rapport : du {contexte_ia._d(r['debut'])} au {contexte_ia._d(r['fin'])} (rapport fait le {contexte_ia._d(r['genere'])}).",
@@ -21,11 +21,11 @@ def contexte(r, ecole=False):
         blocs += ["", f"--- Candidatures toujours sans réponse ({len(attente)}, les plus anciennes d'abord) ---"]
         blocs += [f"- {l.get('Entreprise')} : envoyée le {contexte_ia._d(l['Date envoi'])}, {l.get('Statut')}, "
                   f"{l.get('Nb relances') or 0} relance(s)" for l in attente[:contexte_ia.MAX_LIGNES]]
-    if t["relances"]:
+    if t["relances"] and not final:
         blocs += ["", "--- Relances prévues dans les 14 prochains jours ---"]
         blocs += [f"- {contexte_ia._d(l['Relance prévue'])} : {l.get('Entreprise')}" for l in t["relances"][:contexte_ia.MAX_LIGNES]]
     a_postuler = [l for l in lignes if l.get("Statut") in contexte_ia.PAGE_A_POSTULER]
-    if a_postuler:
+    if a_postuler and not final:
         blocs += ["", f"--- Candidatures prêtes, à finaliser par l'étudiant ({len(a_postuler)}) ---"]
         blocs += [f"- {l.get('Entreprise')} : {l.get('Statut')}" for l in a_postuler[:contexte_ia.MAX_LIGNES]]
     if not ecole:

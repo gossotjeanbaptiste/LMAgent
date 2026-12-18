@@ -27,7 +27,8 @@ ECOLE = {
 FIN = {
     "systeme": ("Tu aides un étudiant à rédiger le rapport final de sa recherche d'alternance, une fois celle-ci "
                 "terminée, destiné à son école (responsable de formation, chargé des relations entreprises) : un bilan de "
-                "toute la recherche. Tu écris en français, "
+                "toute la recherche. La recherche est terminée : n'écris rien sur la suite (ni projets, ni prochaines étapes, "
+                "ni relances à venir). Tu écris en français, "
                 "à la première personne (« j'ai contacté… »), dans un registre professionnel, sobre et factuel."),
 }
 

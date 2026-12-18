@@ -10,7 +10,7 @@ def rediger(r, type_="moi"):
     import modele
     agent.ensure_server()
     systeme, consignes = rapport.consignes_ia.consignes(type_)
-    texte = ia.nettoyer(modele.llm(consignes + "\n\n=== DONNÉES ===\n" + rapport.contexte_ia.contexte(r, ecole=type_ != "moi"),
+    texte = ia.nettoyer(modele.llm(consignes + "\n\n=== DONNÉES ===\n" + rapport.contexte_ia.contexte(r, ecole=type_ != "moi", final=type_ == "fin"),
                                 system=systeme, temperature=0.4))
     if not texte:
         raise RuntimeError("le modèle n'a rien écrit")

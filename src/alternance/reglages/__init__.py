@@ -95,7 +95,8 @@ Contenu attendu (consignes pour toi, à ne JAMAIS recopier dans le rapport) :
 - Issue de la recherche : d'après les statuts du tableau seulement (réponse positive, entretien…) ; si rien ne
   l'indique, écris que l'issue n'est pas renseignée dans le tableau, sans la deviner.
 - Ce que j'en retiens : ce qui a le mieux marché, ce que je ferais autrement, sans te dévaloriser ni exagérer.
-Ce rapport est destiné à l'école. Pas de liste de toutes les entreprises contactées : cite seulement celles qui
+Ce rapport est destiné à l'école et la recherche est terminée : aucune partie ni phrase sur la suite (projets,
+prochaines étapes, relances à venir). Pas de liste de toutes les entreprises contactées : cite seulement celles qui
 comptent (entretiens, réponses positives).""",
 }
 

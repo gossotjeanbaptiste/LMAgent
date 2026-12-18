@@ -192,3 +192,5 @@ def test_rapport_final(modele_local):
     consigne = modele_local["faux"].consignes[0]
     assert "Issue de la recherche" in consigne and "Activité des routines" not in consigne
     assert "# Rapport final de recherche" in consigne and "envoyée le" in consigne   # toute la recherche (8 jours)
+    assert "Relances prévues" not in consigne and "à finaliser" not in consigne      # rien sur la suite
+    assert "rien sur la suite" in rapport.consignes_ia.consignes("fin")[0]
