@@ -190,9 +190,9 @@ où en est le projet.
   et toutes les 6 h (fenêtre de progression de Windows), sauf si le réglage est coupé ; c'est la version installée
   qui installe la suivante, donc une correction de la mise à jour ne vaut qu'à partir de la version d'après.
 
-## Où on en est (17/12/2026)
+## Où on en est (18/12/2026)
 
-Dernière version publiée : **2.1.2** (historique dans `docs/CHANGELOG.md`). Depuis la 1.2 : interface refaite (tableau de bord, Paramètres par catégories, thème clair / sombre), rapport rédigé par le modèle (pour soi ou pour l'école), extension Chrome pour les formulaires La Bonne Alternance (autres navigateurs si Chrome est absent), routines suivies en direct et programmables à plusieurs heures, import d'un tableau de suivi tenu ailleurs, export des candidatures sans adresse pour une IA et import des adresses qu'elle a trouvées, entreprises proches qui ne recrutent pas forcément (Annuaire des entreprises de l'État), question avant de mettre la tour en veille en quittant, interface animée (verre, cascade, transitions ; 1.9), écran d'ouverture (2.0), tous les métiers et plusieurs types de contrat (2.1), **tout `src/` en une fonction par fichier** (lancement : `python src`).
+Dernière version publiée : **2.1.3** (historique dans `docs/CHANGELOG.md`). Depuis la 1.2 : interface refaite (tableau de bord, Paramètres par catégories, thème clair / sombre), rapport rédigé par le modèle (pour soi ou pour l'école), extension Chrome pour les formulaires La Bonne Alternance (autres navigateurs si Chrome est absent), routines suivies en direct et programmables à plusieurs heures, import d'un tableau de suivi tenu ailleurs, export des candidatures sans adresse pour une IA et import des adresses qu'elle a trouvées, entreprises proches qui ne recrutent pas forcément (Annuaire des entreprises de l'État), question avant de mettre la tour en veille en quittant, interface animée (verre, cascade, transitions ; 1.9), écran d'ouverture (2.0), tous les métiers et plusieurs types de contrat (2.1), **tout `src/` en une fonction par fichier** (lancement : `python src`).
 
 Fait et en service auparavant : installeur, mises à jour automatiques, icône, routines (dont Mails
 reçus et Réponses La Bonne Alternance, annulables, planifiables), pages À postuler / Écartées (tri, recherche,

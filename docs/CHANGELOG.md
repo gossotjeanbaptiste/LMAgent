@@ -5,10 +5,10 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## À venir (pas encore publié)
 
-- Les consignes des rapports « pour moi » et « pour l'école » se modifient dans Paramètres → Modèle et tour
-  (parties et contenu attendus) ; vider le champ remet les consignes d'origine.
-
 ## 2.1 — tous les métiers, tous les contrats
+
+- **2.1.3** (18/12/2026) — Les consignes des rapports « pour moi » et « pour l'école » se modifient dans Paramètres →
+  Modèle et tour ; vider le champ remet les consignes d'origine.
 
 - **2.1.2** (17/12/2026) — Sécurité, mise à jour conseillée avec Gmail ou une autre messagerie IMAP : LMAgent vérifie le
   certificat du serveur avant d'envoyer le mot de passe d'application. Ce mot de passe et le jeton La Bonne Alternance
