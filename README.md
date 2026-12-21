@@ -15,6 +15,8 @@
   <a href="docs/MANUEL.md">Mode d'emploi complet</a>
 </p>
 
+<p align="center"><img src="docs/visuel.png" alt="Aperçu de LMAgent" width="800"></p>
+
 ---
 
 Chercher une alternance, un stage ou un emploi, c'est des dizaines d'entreprises à trouver, autant de lettres à écrire, des réponses à
