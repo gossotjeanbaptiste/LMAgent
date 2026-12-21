@@ -11,3 +11,4 @@ class Lu:
     poste: str = ""
     lieu: str = ""
     resume: str = ""
+    contrat: str = ""     # contrat de l'offre dit par le modèle (alternance, stage, CDD, CDI, intérim), vide si inconnu

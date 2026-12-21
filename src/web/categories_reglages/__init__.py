@@ -7,7 +7,7 @@ CATEGORIES = [
     ("profil", "👤", "Mon profil", []),
     ("signatures", "✍️", "Signatures", []),
     ("candidatures", "📨", "Candidatures et relances", ["Candidatures et relances", "Candidatures faites ailleurs", "Fichiers"]),
-    ("recherche", "🔎", "Recherche d'entreprises", ["La Bonne Alternance", "Entreprises proches (annuaire)", "Alertes emploi","Sites des entreprises",
+    ("recherche", "🔎", "Recherche d'entreprises", ["La Bonne Alternance", "La Bonne Boîte", "Entreprises proches (annuaire)", "Alertes emploi","Sites des entreprises",
                                                     "Adresses mail"]),
     ("formulaire", "🎓", "Formulaire La Bonne Alternance", ["Formulaire La Bonne Alternance prérempli",
                                                                "Questions du formulaire La Bonne Alternance"]),

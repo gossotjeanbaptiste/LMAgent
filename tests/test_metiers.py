@@ -53,6 +53,7 @@ def test_page_parametres_change_les_codes(client):
     assert r["ok"] and r["change"]
     assert config()["annuaire"]["naf"] == metiers.DOMAINES["comptabilite"]["naf_annuaire"]
     assert metiers.hors_domaine() == "hors de tes métiers"
+    __import__("commun").CFG.setdefault("suivi_ailleurs", {})["tous_les_postes"] = False   # filtre par métier
     assert ailleurs.poste_cherche("Aide-comptable H/F") and not ailleurs.poste_cherche("Serveur H/F")
     assert not client.post("/api/metiers", json={"metiers": ["comptabilite"]}).get_json()["change"]
 

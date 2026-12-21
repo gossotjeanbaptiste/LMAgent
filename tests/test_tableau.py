@@ -288,3 +288,23 @@ def test_doublon_seulement_pour_le_meme_contrat(tableau, monkeypatch, contrat_li
     tableau.add(Entreprise="Pixelo", Email="rh@pixelo.fr", Contrat=contrat_ligne)
     monkeypatch.setitem(commun.CFG, "contrat", cherche)
     assert __import__("tableau").deja_contactee({"entreprise": "Pixelo", "email": "rh@pixelo.fr"}, *tableau.deja_vus()) is doublon
+
+
+# --- plusieurs offres d'une même entreprise ------------------------------------------------------
+@pytest.mark.parametrize("poste, doublon", [
+    ("Développeur Python (H/F)", True),             # même offre, écrite autrement
+    ("Développeur C#", False),                      # autre offre de la même entreprise : permise
+    ("Candidature spontanée", True),                # spontanée : protection habituelle (même domaine)
+    ("", True)])
+def test_plusieurs_offres_de_la_meme_entreprise(tableau, poste, doublon):
+    tableau.add(Entreprise="Pixelo", Poste="Développeur Python H/F", Email="rh@pixelo.fr", Contrat="alternance")
+    o = {"entreprise": "Pixelo SAS", "poste": poste, "email": "rh@pixelo.fr"}
+    t = __import__("tableau")
+    assert t.deja_contactee(o, *tableau.deja_vus(), tableau.offres_vues()) is doublon
+    assert t.deja_contactee(o, *tableau.deja_vus()) is True          # sans les offres : comme avant
+
+
+def test_cle_offre():
+    t = __import__("tableau")
+    assert t.cle_offre("Pixelo", "Développeur C# .NET (F/H)") == ("pixelo", "developpeur c# .net")
+    assert t.cle_offre("Pixelo", "Candidature spontanée - Alternance") is None

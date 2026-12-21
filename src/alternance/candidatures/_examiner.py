@@ -4,7 +4,7 @@ import candidatures
 
 def _examiner(o, deja, compte, nb_choisies, n):
     """Vrai si l'entreprise o peut être retenue ; faux si elle est déjà connue (tableau, ou même domaine que son
-    adresse trouvée). deja : (noms, domaines, sirets) ; compte : {"recherches", "maxi"} (sites fouillés).
+    adresse trouvée). deja : (noms, domaines, sirets, offres) ; compte : {"recherches", "maxi"} (sites fouillés).
     Un site fouillé il y a peu (sites_connus) n'est pas refouillé : le résultat gardé est repris, sans compter."""
     if candidatures.deja_contactee(o, *deja):
         return False

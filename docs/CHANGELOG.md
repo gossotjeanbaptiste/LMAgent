@@ -5,6 +5,13 @@ Les mentions « tour » ne concernent que l'utilisation avec un deuxième PC (la
 
 ## À venir (pas encore publié)
 
+## 2.3 — plus d'entreprises, plus de réponses suivies
+
+- **2.3.0** (21/12/2026) — Nouvelle source La Bonne Boîte (France Travail), à activer dans Paramètres → Recherche
+  d'entreprises avec tes identifiants francetravail.io : les entreprises qui recrutent souvent pour tes métiers.
+  Plusieurs offres d'une même entreprise possibles dans le tableau. « Mails reçus » lit plus de mails HelloWork, suit
+  tes candidatures quel que soit le poste et ignore celles d'un contrat que tu ne cherches pas.
+
 ## 2.2 — plusieurs recherches
 
 - **2.2.1** (18/12/2026) — Bouton « 🔄 Redémarrer » dans l'interface et dans le menu de l'icône près de l'horloge,

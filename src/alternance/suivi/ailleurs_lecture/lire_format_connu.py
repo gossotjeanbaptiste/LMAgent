@@ -6,10 +6,7 @@ def lire_format_connu(m):
     """Lu, None (rien à voir avec une candidature envoyée), ou ... (format inconnu : à confier au modèle)."""
     sujet, plateforme = m["sujet"].strip(), ailleurs_lecture._plateforme(m["de"])
     if plateforme == "HelloWork":
-        if trouve := re.match(r"Votre candidature est arrivée chez (.+)$", sujet, re.I):
-            poste = re.search(r"[\"“](.+?)[\"”] pour l'entreprise", ailleurs_lecture._texte(m["corps"]))
-            return ailleurs_lecture.Lu(ailleurs_lecture._propre(trouve.group(1)), "automatique", "HelloWork", poste.group(1).strip() if poste else "")
-        return None                       # « Finalisez votre candidature… », offres, conseils
+        return ailleurs_lecture._lire_hellowork(m, sujet)
     if plateforme == "Indeed":
         if trouve := re.match(r"Candidatures via Indeed : (.+?)(?: \| (.+))?$", sujet, re.I):
             return ailleurs_lecture.Lu(ailleurs_lecture._propre(trouve.group(2)), "automatique", "Indeed", trouve.group(1).strip()) if trouve.group(2) else None

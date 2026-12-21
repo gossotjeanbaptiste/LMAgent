@@ -10,5 +10,5 @@ from .statuts import (A_POSTULER, ADRESSE_A_TROUVER, C_AUTRE, C_FORMULAIRE, C_LB
                       COLS_A_CONTACTER, FORMULAIRE, HORS_MAIL, LBA, MAIL, PAGE_A_POSTULER, STATUTS, TRANSMISE, DISPONIBILITES,
                       ancien_statut, statut_par_canal)
 from .texte import as_date, cle_lieu, en_texte, norm, sans_formule, ville  # noqa: F401
-from .doublons import deja_contactee, retenir  # noqa: F401
+from .doublons import cle_offre, deja_contactee, retenir  # noqa: F401
 from .classeur import Suivi  # noqa: F401

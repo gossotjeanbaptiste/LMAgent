@@ -17,7 +17,12 @@ AUTRES = [("spontanée – alternance", "spontanée – {contrat}"), ("Le CV et 
 EMPLOI = [("Un étudiant", "Une personne"), ("un étudiant", "une personne"), ("l'étudiant", "la personne")]   # CDD, CDI
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par contrats.nom
+# Mots qui désignent chaque contrat dans un objet de mail ou un intitulé de poste
+MOTIFS = {"alternance": r"altern|apprenti|bonne alternance|contrat pro", "stage": r"\bstages?\b|stagiaire",
+          "CDD": r"\bcdd\b", "CDI": r"\bcdi\b", "intérim": r"int[ée]rim"}
+
 from .choisis import choisis  # noqa: E402,F401
+from .du_texte import du_texte  # noqa: E402,F401
 from .mots import mots  # noqa: E402,F401
 from .avec_lba import avec_lba  # noqa: E402,F401
 from .etudiant import etudiant  # noqa: E402,F401

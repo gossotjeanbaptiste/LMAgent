@@ -79,6 +79,15 @@ class Suivi:
             sirets |= set(re.findall(r"\b\d{14}\b", f"{self.get(r, 'Notes')} {self.get(r, 'Lien')}"))
         return noms, domaines, sirets
 
+    def offres_vues(self):
+        """Offres précises déjà dans le tableau (cle_offre), seulement pour les contrats cochés comme deja_vus."""
+        cherches, offres = set(classeur.contrats.choisis()), set()
+        for r in self.rows():
+            if cherches & {c.strip() for c in str(self.get(r, "Contrat") or classeur.contrats.ALTERNANCE).split(",")}:
+                offres.add(classeur.cle_offre(self.get(r, "Entreprise"), self.get(r, "Poste")))
+        offres.discard(None)
+        return offres
+
     def mise_en_forme(self):
         classeur.mettre_en_forme(self)
 

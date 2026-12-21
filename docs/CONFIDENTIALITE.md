@@ -1,6 +1,6 @@
 # Politique de confidentialité de LMAgent
 
-En vigueur au 17 décembre 2026.
+En vigueur au 19 décembre 2026.
 
 ## L'essentiel
 
@@ -37,6 +37,7 @@ Internet, chacun voit votre adresse IP.
 |---|---|---|
 | Votre messagerie (Outlook, Gmail ou autre) | vos identifiants de messagerie, les brouillons | lire les réponses et déposer les brouillons |
 | La Bonne Alternance | votre jeton, les métiers et les lieux recherchés | trouver des offres et des entreprises |
+| La Bonne Boîte (France Travail), si vous l'activez | l'identifiant et la clé de votre application francetravail.io, les métiers (codes ROME) et les points de départ recherchés | trouver des entreprises qui recrutent souvent pour vos métiers |
 | Annuaire des entreprises, geo.api.gouv.fr, Base Adresse Nationale (services publics) | activités, lieux, adresses d'entreprises | trouver et situer des entreprises |
 | DuckDuckGo | nom et ville d'une entreprise | trouver son site |
 | Sites des entreprises | aucune donnée sur vous en dehors de la connexion | y chercher une adresse de contact |

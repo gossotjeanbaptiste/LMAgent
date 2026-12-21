@@ -4,8 +4,9 @@ from suivi import ailleurs
 
 
 def poste_cherche(poste):
-    """Poste inconnu (candidature spontanée…) ou qui contient l'un des mots des postes cherchés (informatique par défaut)."""
-    if not poste or ailleurs._sans_accents(poste).startswith("candidature spontan"):
+    """Toutes les candidatures suivies (réglage), ou poste inconnu (candidature spontanée…) ou qui contient l'un des mots des postes cherchés (informatique par défaut)."""
+    if reglages.valeur("suivi_ailleurs.tous_les_postes") or not poste \
+            or ailleurs._sans_accents(poste).startswith("candidature spontan"):
         return True
     p = ailleurs._sans_accents(poste)
     for mot in reglages.valeur("suivi_ailleurs.mots_postes"):

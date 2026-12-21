@@ -15,7 +15,8 @@ def lire_avec_le_modele(m):
             '{"candidature": true | false, "entreprise": "entreprise ou cabinet qui recrute (pas le logiciel ni le '
             'site d\'emploi)", "poste": "intitulé du poste, vide si inconnu", '
             '"type": "automatique" | "entretien" | "disponibilites" | "positive" | "refus" | "transmise" | "autre", '
-            '"resume": "une phrase"}. ' + ailleurs_lecture.classement.SENS_TYPES
+            '"resume": "une phrase", "contrat": "alternance" | "stage" | "CDD" | "CDI" | "intérim" | "" (vide si le '
+            'mail ne le dit pas)}. ' + ailleurs_lecture.classement.SENS_TYPES
             + "Ne devine pas l'entreprise : vide si le mail ne la nomme pas.")
     except Exception as e:
         raise ailleurs_lecture.ModeleInjoignable(str(e)) from e
@@ -23,4 +24,4 @@ def lire_avec_le_modele(m):
         return None
     typ = reponse.get("type") if reponse.get("type") in ("automatique", "entretien", "disponibilites", "positive", "refus", "transmise") else "autre"
     return ailleurs_lecture.Lu(ailleurs_lecture._propre(reponse["entreprise"]), typ, "Site de l'entreprise", str(reponse.get("poste") or "").strip(),
-              resume=str(reponse.get("resume") or ""))
+              resume=str(reponse.get("resume") or ""), contrat=str(reponse.get("contrat") or "").strip())

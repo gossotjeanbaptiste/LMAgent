@@ -9,3 +9,4 @@ from tableau.texte import norm  # noqa: F401  (lu par les fonctions du paquet)
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par tableau.doublons.nom
 from .deja_contactee import deja_contactee  # noqa: E402,F401
 from .retenir import retenir  # noqa: E402,F401
+from .cle_offre import cle_offre  # noqa: E402,F401

@@ -40,6 +40,7 @@ from ._deja_lus import _deja_lus  # noqa: E402,F401
 from ._noter_lus import _noter_lus  # noqa: E402,F401
 from ._sans_accents import _sans_accents  # noqa: E402,F401
 from .poste_cherche import poste_cherche  # noqa: E402,F401
+from ._autre_contrat import _autre_contrat  # noqa: E402,F401
 from ._meme_nom import _meme_nom  # noqa: E402,F401
 from ._ligne import _ligne  # noqa: E402,F401
 from ._date_traitee import _date_traitee  # noqa: E402,F401

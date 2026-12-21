@@ -12,6 +12,7 @@ from tableau.texte import en_texte  # noqa: F401  (lu par les fonctions du paque
 from tableau.texte import norm  # noqa: F401  (lu par les fonctions du paquet)
 
 import contrats  # noqa: E402,F401  (lu par les fonctions du paquet)
+from tableau.doublons import cle_offre  # noqa: E402,F401  (lu par les fonctions du paquet)
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par tableau.classeur.nom
 from .suivi import Suivi  # noqa: E402,F401

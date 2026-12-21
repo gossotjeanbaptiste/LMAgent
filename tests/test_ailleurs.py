@@ -51,10 +51,11 @@ def test_ligne_supprimee_pas_rajoutee(tableau, messagerie, faux_modele):
     assert lignes(tableau) == []
 
 
-def test_indeed_poste_hors_informatique_ignore(tableau, messagerie, faux_modele):
+def test_indeed_poste_hors_informatique_ignore(tableau, messagerie, faux_modele, cfg):
+    cfg["suivi_ailleurs"] = {"tous_les_postes": False}
     suivi.mettre_a_jour(tableau, messagerie(recus=[
         recu("indeedapply@indeed.com", "Candidatures via Indeed : Serveur H/F | Brasserie du Port"),
-        recu("indeedapply@indeed.com", "Candidatures via Indeed : Junior Cloud Developer (CDI) | Nuvola")]),
+        recu("indeedapply@indeed.com", "Candidatures via Indeed : Junior Cloud Developer | Nuvola")]),
         relancer=False)
     assert [l["Entreprise"] for l in lignes(tableau)] == ["Nuvola"]
     assert ligne(tableau, "Nuvola")["Source"] == "Indeed"
@@ -183,3 +184,46 @@ def test_mode_essai_ne_note_pas_les_mails_lus(tableau, messagerie, faux_modele):
     commun.ESSAI = True
     suivi.mettre_a_jour(tableau, messagerie(recus=[hellowork("Vortalis", "Développeur Java H/F")]), relancer=False)
     assert not donnees.chemin("mails_candidatures.json").exists()
+
+
+def test_autre_contrat_pas_ajoute(tableau, messagerie, faux_modele, cfg):
+    """Recherche de CDI : les réponses aux anciennes candidatures d'alternance ne sont pas ajoutées (et l'inverse)."""
+    cfg["contrat"] = ["CDD", "CDI"]
+    faux_modele.reponses_json = [{"candidature": True, "entreprise": "Pixelo", "poste": "Développeur", "type": "refus",
+                                  "contrat": "alternance"}]
+    suivi.mettre_a_jour(tableau, messagerie(recus=[
+        hellowork("Comptanova", "Alternance - Développeur web H/F"),           # mot dans le poste
+        recu("rh@pixelo.fr", "Re: Candidature spontanée - Développeur", "Pas de suite."),   # contrat dit par le modèle
+        hellowork("Forgeval Dev", "Développeur Python (CDI)")]), relancer=False)
+    assert [l["Entreprise"] for l in lignes(tableau)] == ["Forgeval Dev"]
+    assert len(faux_modele.consignes) == 1 and '"contrat"' in faux_modele.consignes[0]   # Pixelo : lu par le modèle
+
+
+def test_tous_les_postes_par_defaut(tableau, messagerie, faux_modele):
+    suivi.mettre_a_jour(tableau, messagerie(recus=[
+        recu("indeedapply@indeed.com", "Candidatures via Indeed : Conseiller clientèle H/F | Comptanova")]), relancer=False)
+    assert [l["Entreprise"] for l in lignes(tableau)] == ["Comptanova"]
+
+
+def test_contrat_du_texte():
+    import contrats
+    assert contrats.du_texte("Re: Candidature spontanée - Alternance développeur") == {"alternance"}
+    assert contrats.du_texte("Développeur C# (CDI) ou intérim") == {"CDI", "intérim"}
+    assert contrats.du_texte("Développeur web") == set()
+
+
+def test_formats_hellowork(tableau, messagerie, faux_modele):
+    """Formats réels : réponse transmise, « déjà transmise », « Suite de votre candidature » (noms inventés)."""
+    faux_modele.reponses_json = [{"type": "refus", "resume": "Pas de suite."}]
+    suivi.mettre_a_jour(tableau, messagerie(recus=[
+        recu("emploi@emails.hellowork.com", 'Vous avez reçu une réponse de Pixelo pour l\'offre "Développeur Web H/F"',
+             "Le recruteur n'y donnera pas suite."),
+        recu("contact@emails.hellowork.com", "Votre candidature a déjà été transmise à l'entreprise",
+             'Vous avez déjà postulé."Développeur .Net H/F" pour l\'entreprise Comptanova.L\'entreprise…'),
+        recu("emploi@emails.hellowork.com", "Suite de votre candidature au poste de Développeur GO H/F",
+             "Vous avez postulé à l'offre :Développeur GO H/F dans l'entreprise Forgeval Dev.Avez-vous eu une réponse ?")]),
+        relancer=False)
+    l = {x["Entreprise"]: x for x in lignes(tableau)}
+    assert set(l) == {"Pixelo", "Comptanova", "Forgeval Dev"}
+    assert l["Comptanova"]["Poste"] == "Développeur .Net H/F" and l["Forgeval Dev"]["Poste"] == "Développeur GO H/F"
+    assert l["Pixelo"]["Poste"] == "Développeur Web H/F" and l["Pixelo"]["Statut"] == "Refus"

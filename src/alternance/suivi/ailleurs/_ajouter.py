@@ -8,6 +8,10 @@ def _ajouter(p, m, lu):
     if not ailleurs.poste_cherche(lu.poste):
         ailleurs.say(f"   ⏭️  {lu.entreprise} ({lu.plateforme}) : « {lu.poste} » est un poste {metiers.hors_domaine()}, pas ajouté")
         return
+    autre = ailleurs._autre_contrat(m, lu)
+    if autre:
+        ailleurs.say(f"   ⏭️  {lu.entreprise} ({lu.plateforme}) : candidature en {autre}, contrat que tu ne cherches pas, pas ajoutée")
+        return
     jour = m["date"].date()
     statut = ailleurs.CANAL.get(lu.plateforme, ailleurs.C_AUTRE) if lu.type == "automatique" else ailleurs.STATUT_DU_TYPE.get(lu.type, "Réponse à lire")
     p.suivi.add(**{"Date ajout": jour, "Entreprise": lu.entreprise, "Poste": lu.poste, "Lieu": lu.lieu,

@@ -131,8 +131,12 @@ REGLAGES = [
     _r("Candidatures faites ailleurs", A, "suivi_ailleurs.actif", "Suivre les candidatures faites ailleurs", "oui_non",
        True, "Accusés de réception et réponses reçus par mail (Indeed, HelloWork, LinkedIn, La Bonne Alternance, "
              "site d'une entreprise) : la candidature est ajoutée au tableau, ou mise à jour si elle y est déjà."),
+    _r("Candidatures faites ailleurs", A, "suivi_ailleurs.tous_les_postes", "Suivre toutes mes candidatures, quel que "
+       "soit le poste", "oui_non", True, "Coché : toute candidature reçue par mail est suivie, même hors de tes métiers "
+       "(ceux-ci ne limitent que la recherche d'entreprises). Décoché : seulement les postes qui contiennent un des "
+       "« Mots des postes cherchés »."),
     _r("Candidatures faites ailleurs", A, "suivi_ailleurs.mots_postes", "Mots des postes cherchés", "liste",
-       MOTS_POSTES, "Une candidature faite ailleurs n'est ajoutée que si son poste contient l'un de ces mots "
+       MOTS_POSTES, "Si « Suivre toutes mes candidatures » est décoché, une candidature faite ailleurs n'est ajoutée que si son poste contient l'un de ces mots "
                     "(ou si le poste est inconnu) : écarte « Serveur H/F » et autres candidatures à côté."),
     # --- rédaction par le modèle
     _r("Rédaction par le modèle", A, "reflexion", "Réflexion du modèle", "oui_non", False,
@@ -197,6 +201,16 @@ REGLAGES = [
     _r("La Bonne Alternance", A, "la_bonne_alternance.jours_recherche_site", "Jours avant de refouiller le site d'une entreprise",
        "entier", 7, "Une entreprise dont le site a été fouillé (adresse trouvée ou non) n'est pas refouillée pendant "
        "ce nombre de jours : le résultat gardé est repris. 0 : refouiller à chaque passage."),
+    # --- La Bonne Boîte (France Travail) : entreprises qui recrutent souvent pour tes métiers
+    _r("La Bonne Boîte", A, "labonneboite.actif", "Chercher les entreprises de La Bonne Boîte", "oui_non", False,
+       "Entreprises qui embauchent souvent pour tes métiers (codes ROME), autour des points de départ, même sans "
+       "offre publiée. Il faut une application sur francetravail.io avec l'API « La Bonne Boite »."),
+    _r("La Bonne Boîte", A, "labonneboite.client_id", "Identifiant client (francetravail.io)", "texte", ""),
+    _r("La Bonne Boîte", A, "labonneboite.client_secret", "Clé secrète (francetravail.io)", "secret", ""),
+    _r("La Bonne Boîte", A, "labonneboite.rayon_km", "Distance maximale (km)", "entier", 60,
+       "Autour de chaque point de départ (Entreprises proches), 199 km au plus."),
+    _r("La Bonne Boîte", A, "labonneboite.pages_max", "Pages lues par point de départ", "entier", 3,
+       "100 entreprises par page, les plus prometteuses d'abord."),
     # --- entreprises proches, qu'elles recrutent ou non (Annuaire des entreprises de l'État, sans clé)
     _r(P, A, "annuaire.actif", "Chercher aussi les entreprises qui ne publient pas d'offre", "oui_non", True,
        "Après La Bonne Alternance : toutes les entreprises actives de ces activités autour des points de départ."),

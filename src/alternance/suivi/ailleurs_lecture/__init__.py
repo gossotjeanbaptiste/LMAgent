@@ -30,6 +30,7 @@ from ._plateforme import _plateforme  # noqa: E402,F401
 from ._propre import _propre  # noqa: E402,F401
 from ._texte import _texte  # noqa: E402,F401
 from ._lire_la_bonne_alternance import _lire_la_bonne_alternance  # noqa: E402,F401
+from ._lire_hellowork import _lire_hellowork  # noqa: E402,F401
 from .lire_format_connu import lire_format_connu  # noqa: E402,F401
 from ._classee import _classee  # noqa: E402,F401
 from .lire_avec_le_modele import lire_avec_le_modele  # noqa: E402,F401

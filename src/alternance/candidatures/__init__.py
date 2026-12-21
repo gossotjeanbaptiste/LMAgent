@@ -1,5 +1,6 @@
 """Choix des nouvelles entreprises et rédaction des candidatures en brouillon."""
 import annuaire  # noqa: F401  (lu par les fonctions du paquet)
+import labonneboite  # noqa: F401  (lu par les fonctions du paquet)
 from commun import CFG  # noqa: F401  (lu par les fonctions du paquet)
 from commun import PROFIL  # noqa: F401  (lu par les fonctions du paquet)
 from commun import interdits  # noqa: F401  (lu par les fonctions du paquet)
@@ -21,6 +22,7 @@ from tableau import LBA  # noqa: F401  (lu par les fonctions du paquet)
 from tableau import deja_contactee  # noqa: F401  (lu par les fonctions du paquet)
 from tableau import norm  # noqa: F401  (lu par les fonctions du paquet)
 from tableau import retenir  # noqa: F401  (lu par les fonctions du paquet)
+from tableau import cle_offre  # noqa: F401  (lu par les fonctions du paquet)
 import sites_connus  # noqa: F401,E402  (sites déjà fouillés : lu par les fonctions du paquet)
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par candidatures.nom
